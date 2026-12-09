@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nehra Classes® | IT Trainings: Computer Networking, Linux, Cloud Computing, DevOps &amp; SRE</title>
+<meta name="description" content="Hands-on Computer Networking, Enterprise Linux System Administration, Ansible Infrastructure Automation, AWS Solution Architect Associate, Podman, Docker, Kubernetes & Git training by Vikas Nehra.">
+<meta name="theme-color" content="#1E9A10">
+
+<!-- Open Graph / Social Sharing Preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nehra Classes®">
+<meta property="og:title" content="Nehra Classes® — Igniting The Minds | Linux, Cloud, DevOps & SRE">
+<meta property="og:description" content="Practical, affordable IT training by Vikas Nehra: Enterprise Linux, Ansible, AWS, Podman, Docker, Kubernetes, Networking & Git in Hindi and English.">
+<meta property="og:image" content="logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nehra Classes® — Igniting The Minds">
+<meta name="twitter:description" content="IT Trainings: Computer Networking, Linux, Cloud Computing, DevOps & SRE in Hindi and English.">
+
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1E9A10;--green-d:#14700A;--navy:#0B1150;--navy2:#171F78;
+  --tint:#F0F7EC;--paper:#ffffff;--card:#ffffff;--line:#DCE4D8;--muted:#4B5170;
+  --hdr:rgba(255,255,255,.97);--input-bg:#ffffff;--input-bd:#BCC5B8;
+  --display:"Plus Jakarta Sans","Hind",system-ui,sans-serif;
+  --body:"Inter","Hind",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace
+}
+html.dark{
+  --green:#28B818;--green-d:#6BEA58;--navy:#F1F5F9;--navy2:#CBD5E1;
+  --tint:#0D1333;--paper:#070A21;--card:#0F1642;--line:#222C6E;--muted:#94A3B8;
+  --hdr:rgba(7,10,33,.96);--input-bg:#0B1136;--input-bd:#2E3B8E
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--navy);font:400 1rem/1.7 var(--body);transition:background .2s,color .2s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;margin-bottom:.35em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em}
+section{padding:76px 0}
+.alt{background:var(--tint)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:65ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:8px;font:600 .94rem var(--body);text-decoration:none;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--navy);color:var(--paper)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.green:hover{background:var(--green-d);border-color:var(--green-d);color:#070B34}
+.btn.sm{padding:7px 14px;font-size:.88rem}
+.btn.xs{padding:5px 11px;font-size:.82rem}
+
+/* Header - Single Line Guaranteed */
+header{position:sticky;top:0;z-index:25;background:var(--hdr);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;gap:12px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;flex-shrink:0}
+.brand img{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);object-fit:cover;background:#fff;flex-shrink:0}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+.brand-txt span{font:800 1.2rem var(--display);color:var(--navy);white-space:nowrap}
+.brand-txt b{color:var(--green)}.brand-txt sup{font-size:.58em;font-weight:700;color:var(--navy);margin-left:1px}footer .brand-txt sup{color:#fff}
+.brand-txt small{font:italic 700 .74rem var(--body);color:var(--green-d);letter-spacing:.02em;text-transform:capitalize;margin-top:2px;white-space:nowrap}
+footer .brand-txt span{color:#fff}
+footer .brand-txt small{color:#8CF07C}
+
+nav.main{display:flex;gap:11px;font-size:.83rem;font-weight:500;flex-shrink:0}
+nav.main a{text-decoration:none;color:var(--muted);white-space:nowrap}
+nav.main a:hover{color:var(--green-d)}
+.hdr-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tool-btn{background:var(--tint);border:1.5px solid var(--line);color:var(--navy);border-radius:8px;padding:6px 9px;font:700 .75rem var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
+.tool-btn:hover{border-color:var(--green);color:var(--green-d)}
+.bar>.btn{white-space:nowrap;flex-shrink:0;padding:7px 12px;font-size:.83rem}
+#menu{display:none;background:none;border:2px solid var(--navy);border-radius:8px;padding:6px 10px;font:600 .88rem var(--body);color:var(--navy);flex-shrink:0;white-space:nowrap}
+
+/* Hero */
+.hero{padding:44px 0 74px;background:linear-gradient(180deg,var(--tint),var(--paper) 88%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.14fr;gap:38px;align-items:start}
+.hero-left{padding-top:4px}
+.tag{display:inline-block;font-weight:600;font-size:.9rem;color:var(--green-d);border-left:4px solid var(--green);padding-left:10px;margin-bottom:14px;line-height:1.45}
+.hero h1{font-size:clamp(2.05rem,4.4vw,3.15rem);font-weight:800}
+.hero .lead{margin:14px 0 22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Live Countdown Strip */
+.live-bar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--green);border-radius:10px;padding:11px 15px;box-shadow:0 8px 20px -14px rgba(30,154,16,.4)}
+.live-left{display:flex;align-items:center;gap:9px;font-size:.88rem}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,154,16,.2);flex-shrink:0}
+.live-timer{font:700 .86rem var(--mono);color:var(--green-d)}
+
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.facts div{font-size:.86rem;color:var(--muted);line-height:1.4}
+.facts b{display:block;font:800 1.08rem var(--display);color:var(--navy)}
+.facts .vc-stat b{color:var(--green-d)}
+
+/* Hero Right: Founder Card + Terminal */
+.hero-right{display:grid;gap:16px}
+.hero-founder{display:flex;align-items:center;gap:15px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:13px 17px;box-shadow:0 12px 28px -18px rgba(11,17,80,.35)}
+.hero-founder img{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:top center;border:2.5px solid var(--green);flex-shrink:0;background:var(--tint)}
+.hf-info{min-width:0}
+.hf-badge{display:inline-block;font:700 .7rem var(--mono);color:var(--green-d);background:var(--tint);padding:2px 8px;border-radius:4px;margin-bottom:3px;letter-spacing:.03em}
+.hf-info h2{font-size:1.22rem;margin:0;color:var(--navy)}
+.hf-qual{font:600 .86rem var(--body);color:var(--navy2);margin:2px 0 0}
+.hf-sub{font-size:.8rem;color:var(--muted);margin:2px 0 0}
+
+/* High-Contrast Terminal */
+.term{background:#070B34;color:#F8FAFC;border-radius:12px;overflow:hidden;box-shadow:0 26px 50px -24px rgba(7,11,52,.82);border:1.5px solid #2A3499}
+.term-top{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0F165C;border-bottom:1px solid #232C85}
+.term-top i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term-top i:nth-child(1){background:#FF5F56}
+.term-top i:nth-child(2){background:#FFBD2E}
+.term-top i:nth-child(3){background:#27C93F}
+.term-top span{margin-left:8px;font:500 .78rem var(--mono);color:#CBD5E1}
+.term-top .t-hint{margin-left:auto;font:500 .7rem var(--mono);color:#8CF07C}
+#tout{height:295px;overflow-y:auto;padding:14px 18px 6px;font:400 13.5px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;color:#E2E8F0}
+#tout div{min-height:1.25em}
+#tout .pr{color:#6BEA58;font-weight:700}
+#tout .typed{color:#FFFFFF;font-weight:700}
+#tout .ok{color:#8CF07C}
+#tout .warn{color:#FDE047;font-weight:600}
+#tout .dim{color:#94A3B8}
+#tout .err{color:#FCA5A5;font-weight:500}
+#tout a{color:#7DD3FC;text-decoration:underline}
+#tf{display:flex;align-items:center;gap:8px;padding:6px 18px 12px;font:500 13.5px var(--mono);background:#070B34}
+#tf label{color:#6BEA58;font-weight:700;white-space:nowrap}
+#ti{flex:1;min-width:0;background:transparent;border:0;color:#FFFFFF;font:700 13.5px var(--mono);caret-color:#6BEA58;letter-spacing:.01em}
+#ti::placeholder{color:#64748B;font-weight:400}
+#ti:focus{outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 13px;border-top:1px solid #232C85;background:#0B114D}
+.chips span{font:.76rem var(--mono);color:#94A3B8;margin-right:2px;align-self:center}
+.chips button{background:#121A6E;border:1px solid #3B46B8;color:#F1F5F9;border-radius:6px;padding:4px 9px;font:500 .76rem var(--mono);cursor:pointer;transition:background .15s,color .15s}
+.chips button:hover{background:#6BEA58;border-color:#6BEA58;color:#070B34;font-weight:700}
+
+/* Pills & Course Cards */
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 28px}
+.pills button{padding:8px 16px;border-radius:999px;border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font:600 .88rem var(--body);cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--green);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:13px}
+.card small{font:600 .76rem var(--mono);color:var(--green-d)}
+.card p{color:var(--muted);font-size:.94rem;margin:0}
+.card .meta{font-size:.84rem;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-top:auto}
+.card .meta b{color:var(--navy)}
+.card .row{display:flex;gap:10px;flex-wrap:wrap}
+.more{margin-top:34px;padding:22px 24px;border:1px dashed var(--green);border-radius:10px;background:var(--card)}
+.more ul{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:8px 12px;flex-wrap:wrap}
+.more li{padding:5px 12px;background:var(--tint);border-radius:6px;font-size:.9rem;font-weight:500}
+.more li span{font:700 .72rem var(--mono);color:var(--green-d);margin-left:4px}
+
+/* Career Roadmap */
+.road-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:24px}
+.road-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.r-step{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:18px;position:relative}
+.r-num{display:inline-block;font:800 .75rem var(--mono);background:var(--green);color:#fff;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+.r-step h4{margin:0 0 6px;font:700 1rem var(--display)}
+.r-step p{margin:0;font-size:.88rem;color:var(--muted)}
+
+
+/* About Us Section */
+.about-lead-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font:600 .92rem var(--body);color:var(--green-d);margin:8px 0 20px;padding:10px 16px;background:var(--tint);border-left:4px solid var(--green);border-radius:8px}
+.about-lead-bar em{font-style:italic;font-weight:700}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 30px}
+.a-stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:10px;padding:16px 18px;text-align:center}
+.a-stat b{display:block;font:800 1.45rem var(--display);color:var(--navy)}
+.a-stat span{font-size:.84rem;color:var(--muted)}
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.about-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.about-box h3{font-size:1.2rem;margin-bottom:10px;color:var(--navy)}
+.about-box p{font-size:.94rem;color:var(--muted)}
+.about-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.about-list li{position:relative;padding-left:22px;font-size:.93rem;color:var(--muted);line-height:1.55}
+.about-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green-d);font-weight:800}
+.about-list li strong{color:var(--navy)}
+
+/* Mission & Vision */
+.mv-hero{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:12px;padding:22px 26px;margin:24px 0 28px;font-size:1.06rem}
+.mv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mv-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.mv-icon{width:38px;height:38px;border-radius:8px;background:var(--tint);color:var(--green-d);display:inline-flex;align-items:center;justify-content:center;font:800 1rem var(--mono);margin-bottom:12px;border:1px solid var(--line)}
+.mv-card h3{margin-bottom:8px}
+.mv-card p{margin:0;font-size:.94rem;color:var(--muted)}
+.vision-box{margin-top:24px;background:linear-gradient(135deg,#0B1150,#171F78);color:#F8FAFC;border-radius:14px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid #2A3499}
+.vision-box small{font:italic 700 .88rem var(--body);color:#8CF07C;letter-spacing:.03em;text-transform:capitalize}
+.vision-box h3{font-size:1.45rem;color:#fff;margin:4px 0 8px}
+.vision-box p{margin:0;color:#CBD5E1;max-width:66ch;font-size:.96rem}
+
+/* Testimonials & ANA Show */
+.ana-banner{background:var(--card);border:1.5px solid var(--green);border-radius:14px;padding:22px 26px;margin:22px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ana-banner h3{font-size:1.25rem;margin:4px 0}
+.ana-banner p{margin:0;color:var(--muted);font-size:.94rem;max-width:60ch}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.t-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.t-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.t-plat{font:700 .74rem var(--mono);padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--green-d);border:1px solid var(--line)}
+.t-plat.yt{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
+.t-stars{color:#EAB308;font-size:.9rem;letter-spacing:1px}
+.t-card p{margin:0;font-size:.93rem;color:var(--muted);font-style:italic}
+.t-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.t-foot b{font-size:.9rem;color:var(--navy)}
+
+/* Modals (Syllabus, Policy, Quiz) */
+dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--card);color:var(--navy);box-shadow:0 24px 60px -15px rgba(11,17,80,.55)}
+dialog::backdrop{background:rgba(11,17,80,.72)}
+.dlg{padding:28px;max-height:86vh;overflow-y:auto}
+.dlg ul{padding-left:1.2em;color:var(--muted)}
+.dlg li{margin-bottom:6px}
+.x{float:right;background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--navy)}
+
+dialog.policy-dlg{max-width:780px}
+.pol-list{display:grid;gap:14px;margin:18px 0}
+.pol-item{background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:14px 18px}
+.pol-item h4{margin:0 0 6px;font:700 1rem var(--display);color:var(--navy)}
+.pol-item p{margin:0;font-size:.93rem;color:var(--muted)}
+.pol-item ul{margin:6px 0 0;padding-left:1.25em;font-size:.93rem;color:var(--muted)}
+.pol-item li{margin-bottom:4px}
+.pol-item a{color:var(--green-d);font-weight:600;text-underline-offset:3px}
+.pol-note{font-size:.9rem;color:var(--navy);background:var(--card);border:1px dashed var(--green);border-radius:8px;padding:14px 16px;margin-top:16px}
+
+/* Quiz Modal Styling */
+.q-opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:8px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--tint);color:var(--navy);font:500 .94rem var(--body);cursor:pointer;transition:all .15s}
+.q-opt:hover{border-color:var(--green)}
+.q-opt.correct{background:#DCFCE7;border-color:#16A34A;color:#14532D;font-weight:700}
+.q-opt.wrong{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
+
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px}
+.four>div{padding:0 22px;border-left:1px solid var(--line)}
+.four>div:first-child{padding-left:0;border:0}
+.four h3{margin-bottom:.4em}
+.four p{color:var(--muted);font-size:.96rem;margin:0}
+.motto{font:700 1.05rem var(--display);color:var(--green-d);margin-top:26px}
+
+/* Community, Podcast & Mock Interviews */
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.prog>div{background:var(--card);border-radius:10px;padding:24px;border:1px solid var(--line);border-top:4px solid var(--green);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.prog p{color:var(--muted);font-size:.94rem;margin:0}
+.prog .btn{margin-top:auto}
+
+.founder{display:grid;grid-template-columns:340px 1fr;gap:54px;align-items:center}
+.founder img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:14px 14px 0 var(--green);object-fit:cover;background:var(--tint)}
+.founder p{max-width:62ch}
+.founder q{font:700 1.2rem var(--display);color:var(--green-d);quotes:none;display:block;margin:6px 0 18px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.badges span{padding:5px 12px;border-radius:6px;background:var(--tint);font-size:.88rem;font-weight:600}
+
+.faq{max-width:780px;margin-top:26px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:700 1.05rem var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--green-d);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+summary::-webkit-details-marker{display:none}
+details p{margin:12px 0 0;color:var(--muted)}
+
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:54px}
+dl{margin:26px 0 0}
+dt{font-size:.85rem;color:var(--muted);margin-top:14px}
+dd{margin:0;font-size:1.1rem;font-weight:600}
+dd a{text-underline-offset:4px;text-decoration-color:var(--green)}
+form{display:grid;gap:14px;background:var(--card);padding:26px;border-radius:12px;border:1px solid var(--line)}
+form label{font-size:.88rem;font-weight:600;display:grid;gap:5px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--input-bd);border-radius:8px;background:var(--input-bg);color:var(--navy);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(30,154,16,.35);border-color:var(--green)}
+.note{font-size:.88rem;color:var(--green-d);font-weight:600;display:none}
+.apps{margin-top:34px;padding:22px 24px;border-radius:10px;background:var(--tint);border:1px solid var(--line)}
+.apps p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#128C3E;color:#fff;font:600 .95rem var(--body);text-decoration:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.wa:hover{background:#0B6B2E}
+.soc{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:16px}
+.soc a{font-size:.92rem;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--green)}
+
+/* Footer */
+footer{background:#0B1150;color:#C9CEF5;padding:54px 0 26px;font-size:.93rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h4{color:#fff;font:700 1rem var(--display);margin:0 0 14px;letter-spacing:.01em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer ul a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;transition:color .15s,transform .15s}
+footer ul a svg{width:16px;height:16px;color:#8CF07C;flex-shrink:0;transition:transform .15s,color .15s}
+footer ul a:hover{color:#8CF07C;text-decoration:underline;transform:translateX(2px)}
+footer ul a:hover svg{color:#fff;transform:scale(1.1)}
+footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vc-badge{display:inline-flex;align-items:center;gap:7px;background:#121A6E;border:1px solid #3B46B8;color:#E2E8F0;padding:4px 12px;border-radius:999px;font:500 .82rem var(--mono)}
+.vc-badge i{width:8px;height:8px;border-radius:50%;background:#6BEA58;display:inline-block;box-shadow:0 0 8px #6BEA58}
+.vc-badge b{color:#8CF07C;font-weight:700}
+
+@media (max-width:1180px){
+ #menu{display:block}
+ nav.main{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--hdr);border-bottom:1px solid var(--line);padding:6px 20px 14px}
+ nav.main.open{display:flex}
+ nav.main a{padding:11px 0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:1040px){
+ section{padding:56px 0}
+ .hero-grid,.founder,.contact{grid-template-columns:1fr;gap:34px}
+ .grid,.prog,.mv-grid,.t-grid,.about-cols{grid-template-columns:1fr}
+ .road-steps,.four,.about-stats{grid-template-columns:1fr 1fr;gap:18px}
+ .four>div{padding:0;border:0}
+ footer .cols{grid-template-columns:1fr 1fr}
+ .founder img{max-width:320px}
+ .bar>.btn{display:none}
+}
+@media (max-width:540px){
+ .road-steps,.four,.facts,.about-stats{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr}
+ .hero-founder{flex-direction:column;align-items:flex-start;text-align:left}
+ .term-top .t-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home">
+      <img src="logo.png" alt="Nehra Classes® logo" width="46" height="46">
+      <div class="brand-txt">
+        <span>Nehra <b>Classes</b><sup>&reg;</sup></span>
+        <small>Igniting The Minds</small>
+      </div>
+    </a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#courses" data-i18n="nav_courses">Courses</a>
+      <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+      <a href="#about" data-i18n="nav_about">About Us</a>
+      <a href="#mission" data-i18n="nav_mission">Mission &amp; Vision</a>
+      <a href="#testimonials" data-i18n="nav_reviews">Testimonials</a>
+      <a href="#community" data-i18n="nav_podcast">Podcast &amp; Interviews</a>
+      <a href="#founder" data-i18n="nav_founder">Founder</a>
+      <a href="#refund" data-open-policy data-i18n="nav_refund">Refund policy</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="hdr-tools">
+      <button type="button" class="tool-btn" id="langBtn" title="Switch between English and Hindi">हिन्दी / EN</button>
+      <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle Dark/Light Theme">🌙</button>
+    </div>
+    <a class="btn green sm" href="https://web.nehraclasses.com/login?orgCode=ljeizx" target="_blank" rel="noopener">Student login</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <span class="tag">IT Trainings: Computer Networking, Linux, Cloud Computing, DevOps &amp; SRE</span>
+      <h1 data-i18n="hero_title">Learn Linux and DevOps by running real commands.</h1>
+      <p class="lead" data-i18n="hero_lead">Practical training from Vikas Nehra, with live terminal labs, free classes on YouTube and affordable memberships. Start by typing a command or solving a lab challenge in the terminal.</p>
+      <div class="cta">
+        <a class="btn green" href="#courses" data-i18n="btn_explore">Explore courses</a>
+        <button type="button" class="btn" id="openQuizBtn" data-i18n="btn_quiz">Take DevOps Mini-Quiz</button>
+        <a class="btn" href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener" data-i18n="btn_free">Free YouTube classes</a>
+      </div>
+
+      <!-- Upcoming Free Live Class Countdown -->
+      <div class="live-bar">
+        <div class="live-left">
+          <span class="live-dot"></span>
+          <span><strong id="liveLabel">Next Free Live Class (9:30 PM IST):</strong> <span class="live-timer" id="liveTimer">Calculating...</span></span>
+        </div>
+        <a class="btn green xs" href="https://www.youtube.com/@NehraClasses/streams" target="_blank" rel="noopener">Join Live</a>
+      </div>
+
+      <div class="facts">
+        <div><b>90% practical</b>hands-on terminal labs</div>
+        <div><b>Mon, Wed, Fri</b>free live class, 9:30 PM IST</div>
+        <div><b>Hindi, English &amp; more</b>regional languages</div>
+        <div class="vc-stat"><b id="vc-hero">1,025+</b>total website visits</div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Founder Snapshot Card -->
+      <div class="hero-founder">
+        <img src="vikas-nehra.png" alt="Vikas Nehra - Founder & Lead Trainer" width="74" height="74">
+        <div class="hf-info">
+          <span class="hf-badge">FOUNDER &amp; LEAD TRAINER</span>
+          <h2>Vikas Nehra</h2>
+          <p class="hf-qual">M.Tech, B.Tech &bull; Computer Networking, Linux, Cloud &amp; DevOps</p>
+          <p class="hf-sub">&ldquo;शिक्षा व्यापार नहीं सेवा है&rdquo; &mdash; Education is service, not business.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Practice Terminal with Lab Challenges -->
+      <div class="term">
+        <div class="term-top">
+          <i></i><i></i><i></i>
+          <span>student@nehra-lab: ~</span>
+          <span class="t-hint">Try: challenge &bull; quiz &bull; help</span>
+        </div>
+        <div id="tout" role="log" aria-live="polite" aria-label="Terminal output"></div>
+        <form id="tf" autocomplete="off">
+          <label for="ti">[student@nehra-lab ~]$</label>
+          <input id="ti" type="text" placeholder="type 'challenge', 'courses', or 'help'..." spellcheck="false" autocapitalize="off" aria-label="Type a command and press Enter">
+        </form>
+        <div class="chips"><span>Try:</span>
+          <button type="button" data-cmd="challenge">challenge</button>
+          <button type="button" data-cmd="courses">courses</button>
+          <button type="button" data-cmd="docker ps">docker ps</button>
+          <button type="button" data-cmd="kubectl get pods">kubectl</button>
+          <button type="button" data-cmd="quiz">quiz</button>
+          <button type="button" data-cmd="neofetch">neofetch</button>
+          <button type="button" data-cmd="refund">refund</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Courses & Syllabus -->
+<section id="courses">
+  <div class="wrap">
+    <h2 data-i18n="sec_courses">Courses and syllabus</h2>
+    <p class="lead">Open any course to view its hands-on syllabus or enrol directly on the Nehra Classes® portal. Essential for DevOps, SRE, and System Architect roles.</p>
+    <div class="pills" role="group" aria-label="Filter courses">
+      <button type="button" data-f="all" aria-pressed="true">All Courses (9)</button>
+      <button type="button" data-f="linux" aria-pressed="false">Linux &amp; Networking</button>
+      <button type="button" data-f="cloud" aria-pressed="false">Cloud &amp; Containers</button>
+      <button type="button" data-f="devops" aria-pressed="false">DevOps/SRE</button>
+    </div>
+    <div class="grid" id="cgrid"></div>
+    <div class="cta" style="margin-top:28px"><a class="btn green" href="https://www.nehraclasses.com/courses" target="_blank" rel="noopener">Browse all courses on portal</a></div>
+    <div class="more">
+      <h3>Upcoming Tools &amp; Future Roadmap</h3>
+      <ul>
+        <li>Terraform (Infrastructure as Code) <span>COMING SOON</span></li>
+        <li>Jenkins (CI/CD Pipelines) <span>COMING SOON</span></li>
+        <li>Prometheus &amp; Grafana Observability <span>COMING SOON</span></li>
+        <li>Bash Shell Scripting</li>
+        <li>Patch &amp; Lifecycle Management</li>
+      </ul>
+      <p style="margin:14px 0 0;font-size:.93rem;color:var(--muted)">Want early access or batch updates for upcoming DevOps &amp; SRE tools? <a href="#contact" style="color:var(--green-d);font-weight:600">Contact us here</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Career Roadmap -->
+<section id="roadmap" class="alt">
+  <div class="wrap">
+    <h2 data-i18n="sec_roadmap">Choose your career roadmap</h2>
+    <p class="lead">Not sure where to start? Select your target IT role below to see the recommended sequence of Nehra Classes® courses.</p>
+    <div class="pills" id="roadPills" role="group" aria-label="Select career path">
+      <button type="button" data-road="sysadmin" aria-pressed="true">System Architect &amp; Linux Admin</button>
+      <button type="button" data-road="devops" aria-pressed="false">DevOps Engineer</button>
+      <button type="button" data-road="sre" aria-pressed="false">Site Reliability Engineer (SRE)</button>
+    </div>
+    <div class="road-box">
+      <h3 id="roadTitle">Path 1: System Architect &amp; Linux Administrator</h3>
+      <p id="roadDesc" style="color:var(--muted);margin:6px 0 0;font-size:.95rem">Build deep enterprise server, networking, and security mastery from the ground up.</p>
+      <div class="road-steps" id="roadSteps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about">
+  <div class="wrap">
+    <h2 data-i18n="sec_about">About Nehra Classes&reg;</h2>
+    <div class="about-lead-bar">
+      <span><em>Igniting The Minds</em> &bull; Est. 2018 &bull; &ldquo;शिक्षा व्यापार नहीं सेवा है&rdquo; (Education is Service, Not Business)</span>
+    </div>
+    <p style="font-size:1.03rem;max-width:85ch">Established in January 2018 by <strong>Vikas Nehra (M.Tech, B.Tech)</strong> and headquartered in Modinagar, Uttar Pradesh, <strong>Nehra Classes&reg;</strong> is a premier open-source IT training institute and digital learning platform. Built on the guiding philosophy of <strong>&ldquo;शिक्षा व्यापार नहीं सेवा है&rdquo;</strong>, Nehra Classes&reg; was founded to bridge the gap between theoretical college education and real-world industry demands by making deep, practical technical education accessible to everyone&mdash;starting with free live sessions on YouTube.</p>
+    <p style="font-size:1.03rem;max-width:85ch;color:var(--muted)">Recognized as the first YouTube training platform to offer comprehensive enterprise Linux and open-source training in both <strong>Hindi and English</strong>, Nehra Classes&reg; has empowered thousands of students and working professionals globally&mdash;with thousands of certified learners, thousands of free educational videos, and a <strong>99% learner satisfaction rate</strong>.</p>
+
+    <div class="about-stats">
+      <div class="a-stat"><b>Est. Jan 2018</b><span>Headquartered in Modinagar, UP</span></div>
+      <div class="a-stat"><b>1st on YouTube</b><span>Enterprise Linux in Hindi &amp; English</span></div>
+      <div class="a-stat"><b>1,000s+</b><span>Certified Learners &amp; Free Videos</span></div>
+      <div class="a-stat"><b>99%</b><span>Learner Satisfaction Rate</span></div>
+    </div>
+
+    <div class="about-cols">
+      <div class="about-box">
+        <h3>What We Teach</h3>
+        <p>At Nehra Classes&reg;, our curriculum is built around <strong>90% practical, hands-on terminal labs</strong>, real-life troubleshooting, and production-grade scenarios across core open-source technologies:</p>
+        <ul class="about-list">
+          <li><strong>Computer Networking &amp; Network Security</strong></li>
+          <li><strong>Enterprise Linux System Administration &amp; Server Management</strong></li>
+          <li><strong>Infrastructure Automation &amp; Configuration Management</strong></li>
+          <li><strong>Cloud Computing &amp; Open Virtualization</strong></li>
+          <li><strong>Containerization &amp; Container Orchestration</strong></li>
+          <li><strong>Distributed Version Control (Git), Shell Scripting, CI/CD, DevOps &amp; Site Reliability Engineering (SRE)</strong></li>
+        </ul>
+      </div>
+
+      <div class="about-box">
+        <h3>Services &amp; Learning Ecosystem</h3>
+        <ul class="about-list">
+          <li><strong>Free Live Sessions on YouTube:</strong> Join our interactive free live classes on the Nehra Classes&reg; YouTube channel every Monday, Wednesday, and Friday at 9:30 PM IST, featuring real-time terminal demos, live doubt clearing, and our Ask Nehra Anything (ANA) live Q&amp;A show.</li>
+          <li><strong>Individual &amp; Corporate Training:</strong> Structured career roadmaps for System Architect, Linux Administrator, DevOps Engineer, and SRE roles, alongside customized corporate IT training and college campus bootcamps.</li>
+          <li><strong>Flexible Learning Modes:</strong> Alongside our free YouTube live sessions, we offer nominal-fee channel memberships, self-paced recorded courses, and personalized 1-on-1 batches.</li>
+          <li><strong>Career &amp; Community Support:</strong> Real-world 1-on-1 Mock Interviews, the Nehra Classes&reg; Podcast, remote technical consultancy, and 24x7 peer support via our web portal (nehraclasses.com), mobile apps, Telegram, and WhatsApp communities.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vision-box" style="margin-top:26px">
+      <div>
+        <small>Our Vision &mdash; Igniting The Minds</small>
+        <h3>&ldquo;Creating Inventors for the Future&rdquo;</h3>
+        <p>We don&rsquo;t just teach commands&mdash;we simplify complex open-source architectures through real-life examples to build independent thinkers who can innovate, troubleshoot, and solve real-world IT challenges.</p>
+      </div>
+      <a class="btn green" href="#courses">Explore Open-Source Courses</a>
+    </div>
+  </div>
+</section>
+
+<!-- Mission, Vision & Core Philosophy -->
+<section id="mission" class="alt">
+  <div class="wrap">
+    <h2 data-i18n="sec_mission">Mission, Vision &amp; Core Philosophy</h2>
+    <div class="mv-hero">
+      <strong>Our Mission:</strong> Nehra Classes®&rsquo; mission is to provide affordable, hands-on IT training in learners&rsquo; native languages to bridge the gap between theoretical college education and real-world industry demands.
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-icon">01</div>
+        <h3>Education as Service</h3>
+        <p>Guided by the motto <strong>&ldquo;शिक्षा व्यापार नहीं सेवा है&rdquo;</strong> (Education is not a business, it is a service), we keep high-depth technical training accessible at nominal fees rather than operating strictly for profit.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon">02</div>
+        <h3>Accessible Bilingual Learning</h3>
+        <p>Empowering students and working professionals from every background to master complex IT skills comfortably in <strong>Hindi, English, and regional languages</strong>.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon">03</div>
+        <h3>Practical, Job-Ready Skills</h3>
+        <p>Courses are built around live server labs, real-life troubleshooting, and production scenarios to boost employability in <strong>Linux, Cloud, DevOps, SRE, and System Architect</strong> roles.</p>
+      </div>
+    </div>
+    <div class="vision-box">
+      <div>
+        <small>Tagline &mdash; Igniting The Minds</small>
+        <h3>Vision: &ldquo;Creating Inventors for the Future&rdquo;</h3>
+        <p>Our trainers focus on simplifying complex technical architectures and building trainees&rsquo; confidence to think independently, innovate, and solve real-world industry challenges.</p>
+      </div>
+      <a class="btn green" href="#courses">Start Learning Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- Student Testimonials & Ask Nehra Anything Show -->
+<section id="testimonials">
+  <div class="wrap">
+    <h2 data-i18n="sec_reviews">Student Testimonials &amp; Show</h2>
+    <p class="lead">Hear directly from students and IT professionals on LinkedIn and YouTube who transformed their careers with Nehra Classes®.</p>
+
+    <!-- Ask Nehra Anything (ANA) Featured Show Card -->
+    <div class="ana-banner">
+      <div>
+        <span class="hf-badge">YOUTUBE SHOW SERIES</span>
+        <h3>Ask Nehra Anything (ANA) Show</h3>
+        <p>Watch live Q&amp;A episodes where Vikas Nehra answers real student doubts on Linux careers, DevOps/SRE interviews, certifications, and troubleshooting.</p>
+      </div>
+      <div class="cta">
+        <a class="btn green" href="https://www.youtube.com/show/VLPLOPLipPYaZZE?sbp=QAE%3D" target="_blank" rel="noopener">Watch ANA Show</a>
+        <a class="btn" href="https://www.nehraclasses.com/testimonials" target="_blank" rel="noopener">Portal Reviews</a>
+      </div>
+    </div>
+
+    <div class="pills" id="revPills" role="group" aria-label="Filter testimonials">
+      <button type="button" data-rev="all" aria-pressed="true">All Stories (12)</button>
+      <button type="button" data-rev="linkedin" aria-pressed="false">LinkedIn Posts (8)</button>
+      <button type="button" data-rev="youtube" aria-pressed="false">YouTube Shorts (4)</button>
+    </div>
+    <div class="t-grid" id="tgrid"></div>
+  </div>
+</section>
+
+<!-- Learn Your Way -->
+<section id="modes" class="alt">
+  <div class="wrap">
+    <h2>Learn the way that suits you</h2>
+    <div class="four">
+      <div><h3>Free live classes</h3><p>Join us on YouTube every Monday, Wednesday and Friday at 9:30 PM IST.</p></div>
+      <div><h3>Personal batches</h3><p>Individual attention, flexible timing and a plan built around your goal, at nominal fees.</p></div>
+      <div><h3>Recorded tutorials</h3><p>Membership gives you recordings and study material at a negligible fee, on YouTube and in our app.</p></div>
+      <div><h3>Support groups</h3><p>Telegram and WhatsApp communities for technical help. Remote support is also available.</p></div>
+    </div>
+    <div class="apps">
+      <h3 style="margin-bottom:6px">Learn on your phone or browser</h3>
+      <p>Open your courses in the app or on the web. On iPhone and iPad the app is listed as Classplus. Sign in with your Nehra Classes® account.</p>
+      <div class="cta">
+        <a class="btn green sm" href="https://play.google.com/store/apps/details?id=co.ted.thevn" target="_blank" rel="noopener">Android app</a>
+        <a class="btn green sm" href="https://apps.apple.com/us/app/classplus/id1324522260" target="_blank" rel="noopener">iPhone and iPad app</a>
+        <a class="btn sm" href="https://web.nehraclasses.com/login?orgCode=ljeizx" target="_blank" rel="noopener">Web login</a>
+        <a class="btn sm" href="https://www.nehraclasses.com/free-content" target="_blank" rel="noopener">Free demo classes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community, Podcast, Mock Interviews & Institutional Training -->
+<section id="community">
+  <div class="wrap">
+    <h2 data-i18n="sec_community">Podcast, Mock Interviews &amp; Community</h2>
+    <p class="lead">Appear on our YouTube podcast, test yourself in a real-style mock interview, or invite us for meetups and training.</p>
+    <div class="prog">
+      <div>
+        <h3>Nehra Classes® Podcast</h3>
+        <p>Have an inspiring career transition, open-source story, or DevOps/SRE journey to share? Apply to appear as a guest on the Nehra Classes® Podcast.</p>
+        <button class="btn green sm" data-topic="Appear on Nehra Classes® Podcast" data-prefill="Hi Nehra Classes®, I would like to appear on the Nehra Classes® Podcast.
+My current role / background:
+Topic I would like to discuss:">Apply for Podcast</button>
+      </div>
+      <div>
+        <h3>1-on-1 Mock Interviews</h3>
+        <p>Prepare for Linux Admin, DevOps, SRE, and System Architect interviews with realistic scenario-based mock interviews and actionable feedback.</p>
+        <button class="btn green sm" data-topic="Apply for Mock Interview" data-prefill="Hi Nehra Classes®, I want to appear for a Mock Interview.
+Target Role (Linux / DevOps / SRE / Cloud):
+Years of experience / Fresher:">Book Mock Interview</button>
+      </div>
+      <div>
+        <h3>Nehra Classes® Meetup</h3>
+        <p>Meet Vikas Nehra and fellow Linux and DevOps engineers in person. Talk about career moves, open-source trends and live troubleshooting.</p>
+        <button class="btn sm" data-topic="Monthly meetup alert">Get meetup alerts</button>
+      </div>
+      <div>
+        <h3>College campus training</h3>
+        <p>Bootcamps and seminars for B.Tech, BCA and MCA students on Linux administration, Git and GitHub workflows, and cloud basics.</p>
+        <button class="btn sm" data-topic="Campus workshop invitation">Invite us to your campus</button>
+      </div>
+      <div>
+        <h3>Corporate IT training</h3>
+        <p>Custom modules for IT operations teams: Linux administration, Ansible automation, containers and cloud security.</p>
+        <button class="btn sm" data-topic="Corporate training proposal">Request a corporate batch</button>
+      </div>
+      <div>
+        <h3>Ask Nehra Anything (ANA)</h3>
+        <p>Submit your technical or career question for upcoming episodes of the Ask Nehra Anything show on YouTube.</p>
+        <button class="btn sm" data-topic="Question for Ask Nehra Anything Show" data-prefill="My question for the Ask Nehra Anything (ANA) show:
+">Submit Question</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Meet Vikas Nehra -->
+<section id="founder" class="alt">
+  <div class="wrap founder">
+    <img src="vikas-nehra.png" alt="Vikas Nehra, founder of Nehra Classes®" width="340" height="317" loading="lazy">
+    <div>
+      <h2>Meet Vikas Nehra</h2>
+      <q>&ldquo;शिक्षा व्यापार नहीं सेवा है&rdquo;</q>
+      <p>Vikas Nehra is the founder of Nehra Classes®. With an M.Tech and B.Tech background and hands-on industry experience in enterprise Linux, cloud computing and DevOps, he aims to bridge the gap between theoretical college education and practical IT industry demands through hands-on, affordable training in Hindi, English and other regional languages.</p>
+      <p>After seeing many talented students struggle with costly training, he set out to teach the same depth and clarity, with production-style terminal labs, for learners everywhere.</p>
+      <div class="badges"><span>M.Tech &amp; B.Tech</span><span>Linux, Cloud &amp; DevOps Trainer</span><span>Open-Source Advocate</span><span>Podcast Host &amp; Mentor</span></div>
+      <div class="cta" style="margin-top:22px"><a class="btn" href="https://www.nehraclasses.com/about-us" target="_blank" rel="noopener">More about us</a><a class="btn" href="https://www.linkedin.com/in/ervikasnehra/" target="_blank" rel="noopener">Vikas on LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details open><summary>How do I access the full courses?</summary><p>Many foundation tutorials are free on our YouTube channel. For complete playlists, lab walkthroughs and Q&amp;A sessions, join the affordable channel membership, or enrol directly using the course links on our learning portal.</p></details>
+      <details><summary>Are the lessons in Hindi or English?</summary><p>Vikas Nehra teaches in Hindi, English and other regional languages, so you can follow in the language you are most comfortable with.</p></details>
+      <details><summary>Which roles do these courses prepare me for?</summary><p>Our core stack—Computer Networking, Enterprise Linux, Ansible Automation, Linux Servers, AWS Solution Architect Associate, Podman, Docker, Kubernetes, and Git &amp; GitHub—prepares you for Linux Admin, Cloud Engineer, DevOps Engineer, SRE, and System Architect roles.</p></details>
+      <details><summary>How can I appear on the Nehra Classes® Podcast or Mock Interview?</summary><p>Use the buttons in the Podcast &amp; Mock Interviews section above or select the topic in the Contact form below with your background details.</p></details>
+      <details><summary>What is the refund policy for app courses?</summary><p>Refunds can be requested in writing at nehraclasses@gmail.com within 2 days of purchase or enrolment for the unused portion of a course. <a href="#refund" data-open-policy style="color:var(--green-d);font-weight:600">Read the full Refund Policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="alt">
+  <div class="wrap contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="lead">Questions about a course, a batch, podcast appearance, mock interview, or a doubt? Send us a message.</p>
+      <dl>
+        <dt>Phone and WhatsApp</dt><dd><a href="tel:+919410219232">+91 94102 19232</a></dd>
+        <dd style="margin-top:8px"><a class="btn green sm" href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">Chat on WhatsApp</a> <a class="btn sm" href="https://t.me/NehraClasses" target="_blank" rel="noopener">Join on Telegram</a></dd>
+        <dt>Email</dt><dd><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></dd>
+        <dt>Learning portal</dt><dd><a href="https://www.nehraclasses.com" target="_blank" rel="noopener">nehraclasses.com</a></dd>
+        <dt>YouTube</dt><dd><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">@NehraClasses</a></dd>
+      </dl>
+      <div class="soc" aria-label="Social media">
+        <a href="https://www.linkedin.com/company/nehraclasses/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/nehraclasses/" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://facebook.com/nehraclasses/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/nehraclasses/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/nehraclasses" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <form id="cf">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email or phone<input name="reach" required></label>
+      <label>Topic
+        <select name="topic" id="topic">
+          <option>Course inquiry</option>
+          <option>Appear on Nehra Classes® Podcast</option>
+          <option>Apply for Mock Interview</option>
+          <option>Question for Ask Nehra Anything Show</option>
+          <option>Student doubt or support</option>
+          <option>Monthly meetup alert</option>
+          <option>Campus workshop invitation</option>
+          <option>Corporate training proposal</option>
+          <option>Refund request</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message<textarea name="msg" rows="4" required></textarea></label>
+      <div class="cta"><button class="btn green" type="submit">Send by email</button><button class="btn" type="button" id="waSend">Send on WhatsApp</button></div>
+      <p class="note" id="note" role="status">Your email app or WhatsApp should open with the message ready. If it does not, write to nehraclasses@gmail.com.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#home">
+          <img src="logo.png" alt="Nehra Classes® logo" width="48" height="48">
+          <div class="brand-txt">
+            <span>Nehra <b>Classes</b><sup>&reg;</sup></span>
+            <small>Igniting The Minds</small>
+          </div>
+        </a>
+        <p style="margin-top:14px;max-width:34ch">Practical Computer Networking, Linux, Cloud Computing, DevOps &amp; SRE training in Hindi, English and regional languages.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Courses</a></li>
+        <li><a href="#roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Career Roadmap</a></li>
+        <li><a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About Us</a></li>
+        <li><a href="#mission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Mission &amp; Vision</a></li>
+        <li><a href="#testimonials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Testimonials</a></li>
+        <li><a href="#community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>Podcast &amp; Interviews</a></li>
+        <li><a href="#founder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Founder</a></li>
+      </ul></div>
+      <div><h4>Learning portal</h4><ul>
+        <li><a href="https://web.nehraclasses.com/login?orgCode=ljeizx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Student login</a></li>
+        <li><a href="https://www.nehraclasses.com/courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>All courses</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=co.ted.thevn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.468-1.278V3.092c0-.502.182-.96.468-1.278zm11.242 11.246l2.847 2.847-11.27 6.44 8.423-9.287zm3.896-2.226l2.587 1.478c.738.422.738 1.11 0 1.532l-2.587 1.478-3.098-3.098 3.098-1.39zM6.429 1.653l11.27 6.44-2.847 2.847-8.423-9.287z"/></svg>Android app</a></li>
+        <li><a href="https://apps.apple.com/us/app/classplus/id1324522260" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.97 1.07.08 2.16-.53 2.83-1.34z"/></svg>iPhone app</a></li>
+        <li><a href="https://www.youtube.com/show/VLPLOPLipPYaZZE?sbp=QAE%3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>ANA Show</a></li>
+        <li><a href="https://www.nehraclasses.com/free-content" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Free content</a></li>
+        <li><a href="#refund" data-open-policy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Refund policy</a></li>
+      </ul></div>
+      <div><h4>Connect</h4><ul>
+        <li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
+        <li><a href="https://whatsapp.com/channel/0029Va53a1SAYlUHpZltnY2z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>WhatsApp Channel</a></li>
+        <li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a></li>
+        <li><a href="https://github.com/nehraclasses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/company/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+        <li><a href="https://twitter.com/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X (Twitter)</a></li>
+        <li><a href="https://facebook.com/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></li>
+        <li><a href="https://www.instagram.com/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>Instagram</a></li>
+        <li><a href="mailto:nehraclasses@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>nehraclasses@gmail.com</a></li>
+      </ul></div>
+    </div>
+    <div class="copy">
+      <span>&copy; <span id="yr">2026</span> Nehra Classes®. All rights reserved.</span>
+      <span class="vc-badge" title="Live website visitor counter"><i></i>Visitors: <b id="vc-foot">1,025</b></span>
+      <span>शिक्षा व्यापार नहीं सेवा है</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener" aria-label="Chat with Nehra Classes® on WhatsApp">Chat on WhatsApp</a>
+
+<!-- Course Syllabus Modal -->
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg">
+  <button class="x" id="dx" aria-label="Close">&times;</button>
+  <small id="db" style="font:600 .8rem var(--mono);color:var(--green-d)"></small>
+  <h3 id="dt" style="font-size:1.5rem;margin:6px 0 8px"></h3>
+  <p id="ds" style="color:var(--muted)"></p>
+  <h4 style="margin:18px 0 6px;font:700 1rem var(--display)">What you will practise</h4>
+  <ul id="dm"></ul>
+  <div class="cta" style="margin-top:20px">
+    <a class="btn green" id="dPortal" href="https://www.nehraclasses.com/courses" target="_blank" rel="noopener">Enrol on Portal</a>
+    <button class="btn" id="da" type="button">Ask about this course</button>
+  </div>
+</div></dialog>
+
+<!-- Linux & DevOps Mini-Quiz Modal -->
+<dialog id="quizDlg" aria-labelledby="qTitle"><div class="dlg">
+  <button class="x" id="qX" aria-label="Close">&times;</button>
+  <small id="qStep" style="font:600 .8rem var(--mono);color:var(--green-d)">DEVOPS &amp; LINUX SKILL CHECK</small>
+  <h3 id="qTitle" style="font-size:1.4rem;margin:6px 0 14px"></h3>
+  <div id="qOpts"></div>
+  <p id="qFeed" style="font-size:.92rem;font-weight:600;margin:12px 0 0;min-height:1.4em"></p>
+  <div class="cta" style="margin-top:18px">
+    <button class="btn green sm" id="qNext" type="button" style="display:none">Next Question</button>
+    <button class="btn sm" id="qRestart" type="button" style="display:none">Restart Quiz</button>
+  </div>
+</div></dialog>
+
+<!-- Application Course Refund Policy Modal -->
+<dialog id="polDlg" class="policy-dlg" aria-labelledby="polTitle"><div class="dlg">
+  <button class="x" id="polX" aria-label="Close">&times;</button>
+  <small style="font:600 .8rem var(--mono);color:var(--green-d)">NEHRA CLASSES &bull; IGNITING THE MINDS</small>
+  <h3 id="polTitle" style="font-size:1.55rem;margin:6px 0 8px">Nehra Classes® Application Course Refund Policy</h3>
+  <p style="color:var(--muted);font-size:.95rem;margin-bottom:14px">Please read our refund policy carefully to understand the terms and conditions governing course purchases and enrolments.</p>
+  <div class="pol-list">
+    <div class="pol-item"><h4>1. General Policy</h4><p>Nehra Classes® is committed to providing high-quality educational services to our students. We understand that circumstances may arise where a refund is necessary. Please read our refund policy carefully to understand the terms and conditions.</p></div>
+    <div class="pol-item"><h4>2. Refund Eligibility</h4><ul><li><strong>a)</strong> Refunds are eligible within <strong>2 days</strong> from the date of purchase or enrolment.</li><li><strong>b)</strong> Refunds are applicable only to the unused portion of the course or service.</li><li><strong>c)</strong> Refunds will not be granted if the course or service has been completed or significantly accessed.</li><li><strong>d)</strong> Refund requests must be submitted in writing to <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a> within the specified refund period with reason and purchase receipt.</li></ul></div>
+    <div class="pol-item"><h4>3. Grounds for Refund</h4><ul><li><strong>a)</strong> Inability to access the course or service due to technical issues from our end.</li><li><strong>b)</strong> Dissatisfaction with the course content or quality, subject to verification by our support team.</li><li><strong>c)</strong> In case of double payment or overcharge errors.</li></ul></div>
+    <div class="pol-item"><h4>4. Non-Refundable Items</h4><ul><li><strong>a)</strong> Registration or enrolment fees.</li><li><strong>b)</strong> Shipping and handling charges, if applicable.</li><li><strong>c)</strong> Any portion of the course or service already accessed or utilized.</li></ul></div>
+    <div class="pol-item"><h4>5. Refund Process</h4><ul><li><strong>a)</strong> To request a refund, students must contact our support team at <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a> within the specified refund period.</li><li><strong>b)</strong> Refunds will be processed within <strong>7 business days</strong> upon approval.</li><li><strong>c)</strong> Refunds will be issued using the original method of payment unless otherwise specified.</li><li><strong>d)</strong> Once processed, refunds may take several business days to reflect in the account, depending on the payment method and financial institution.</li></ul></div>
+    <div class="pol-item"><h4>6. Exceptions</h4><p>Refunds may be granted on a case-by-case basis for extenuating circumstances such as medical emergencies or unforeseen personal situations. Documentation may be required for verification.</p></div>
+    <div class="pol-item"><h4>7. Policy Changes</h4><p>Our refund policy is subject to change without prior notice. Any updates or modifications will be communicated through our official website or via email to enrolled students.</p></div>
+    <div class="pol-item"><h4>8. Contact Information</h4><p>For refund inquiries or assistance, please contact our support team at <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a> or on WhatsApp at <a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes%2C%20I%20have%20a%20refund%20inquiry" target="_blank" rel="noopener">+91-9410219232</a>.</p></div>
+  </div>
+  <div class="pol-note">By enrolling in our courses or using our services, you agree to abide by the terms and conditions outlined in this refund policy. We reserve the right to refuse or limit refunds in cases of suspected abuse or fraudulent activity. Thank you for choosing Nehra Classes® for your educational needs.</div>
+  <div class="cta" style="margin-top:20px"><button class="btn green" id="polReq" type="button">Request a refund</button><button class="btn" id="polClose" type="button">Close</button></div>
+</div></dialog>
+
+<script>
+(function(){
+var YT='https://www.youtube.com/@NehraClasses',PORTAL='https://www.nehraclasses.com',LOGIN='https://web.nehraclasses.com/login?orgCode=ljeizx',MAIL='nehraclasses@gmail.com',TEL='+91 94102 19232';
+var WA='https://api.whatsapp.com/send?phone=919410219232&text=Hi%20Nehra%20Classes',TG='https://t.me/NehraClasses',GH='https://github.com/nehraclasses',LI='https://www.linkedin.com/company/nehraclasses/',TW='https://twitter.com/nehraclasses/',FB='https://facebook.com/nehraclasses/',IG='https://www.instagram.com/nehraclasses/',ANDROID='https://play.google.com/store/apps/details?id=co.ted.thevn',IOS='https://apps.apple.com/us/app/classplus/id1324522260',ALL=PORTAL+'/courses';
+var LK={youtube:YT,whatsapp:WA,telegram:TG,github:GH,linkedin:LI,twitter:TW,x:TW,facebook:FB,instagram:IG};
+document.getElementById('yr').textContent=new Date().getFullYear();
+var $=function(i){return document.getElementById(i)};
+
+/* ---------- PWA Manifest Injection ---------- */
+try{
+  var m={name:'Nehra Classes® — Igniting The Minds',short_name:'Nehra Classes®',start_url:'.',display:'standalone',background_color:'#ffffff',theme_color:'#1E9A10',icons:[{src:'logo.png',sizes:'192x192',type:'image/png'}]};
+  var ml=document.createElement('link');ml.rel='manifest';ml.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(ml);
+}catch(e){}
+
+/* ---------- Dark Mode Toggle ---------- */
+var themeBtn=$('themeBtn');
+if(localStorage.getItem('nc_theme')==='dark'){document.documentElement.classList.add('dark');themeBtn.textContent='☀️'}
+themeBtn.onclick=function(){
+  var isDark=document.documentElement.classList.toggle('dark');
+  themeBtn.textContent=isDark?'☀️':'🌙';
+  localStorage.setItem('nc_theme',isDark?'dark':'light');
+};
+
+/* ---------- Bilingual Hindi / English Toggle ---------- */
+var I18N={
+  en:{
+    nav_courses:'Courses',nav_roadmap:'Roadmap',nav_about:'About Us',nav_mission:'Mission & Vision',nav_reviews:'Testimonials',nav_podcast:'Podcast & Interviews',nav_founder:'Founder',nav_refund:'Refund policy',nav_contact:'Contact',
+    hero_title:'Learn Linux and DevOps by running real commands.',
+    hero_lead:'Practical training from Vikas Nehra, with live terminal labs, free classes on YouTube and affordable memberships. Start by typing a command or solving a lab challenge in the terminal.',
+    btn_explore:'Explore courses',btn_quiz:'Take DevOps Mini-Quiz',btn_free:'Free YouTube classes',
+    sec_courses:'Courses and syllabus',sec_roadmap:'Choose your career roadmap',sec_about:'About Nehra Classes®',sec_mission:'Mission, Vision & Core Philosophy',sec_reviews:'Student Testimonials & Show',sec_community:'Podcast, Mock Interviews & Community'
+  },
+  hi:{
+    nav_courses:'कोर्सेज',nav_roadmap:'रोडमैप',nav_about:'हमारे बारे में',nav_mission:'मिशन और विज़न',nav_reviews:'स्टूडेंट रिव्यू',nav_podcast:'पॉडकास्ट व इंटरव्यू',nav_founder:'फाउंडर',nav_refund:'रिफंड पॉलिसी',nav_contact:'संपर्क करें',
+    hero_title:'असली कमांड्स चलाकर Linux और DevOps सीखें।',
+    hero_lead:'विकास नेहरा के साथ प्रैक्टिकल ट्रेनिंग — लाइव टर्मिनल लैब्स, YouTube पर फ्री क्लासेज और किफायती मेंबरशिप के साथ। अभी टर्मिनल में कमांड टाइप करके शुरुआत करें।',
+    btn_explore:'कोर्सेज देखें',btn_quiz:'DevOps मिनी-क्विज़ खेलें',btn_free:'फ्री YouTube क्लासेज',
+    sec_courses:'कोर्सेज और सिलेबस',sec_roadmap:'अपना करियर रोडमैप चुनें',sec_about:'Nehra Classes® के बारे में',sec_mission:'मिशन, विज़न और सिद्धांत',sec_reviews:'स्टूडेंट्स के अनुभव और शो',sec_community:'पॉडकास्ट, मॉक इंटरव्यू और कम्युनिटी'
+  }
+};
+var curLang='en';
+$('langBtn').onclick=function(){
+  curLang=curLang==='en'?'hi':'en';
+  var dict=I18N[curLang];
+  document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(dict[k])el.textContent=dict[k]});
+};
+
+/* ---------- Upcoming Free Live Class Countdown (Mon/Wed/Fri 9:30 PM IST) ---------- */
+(function(){
+  function updateCountdown(){
+    var now=new Date();
+    var utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
+    var ist=new Date(utcMs+(5.5*3600000));
+    var days=[1,3,5];
+    var target=null;
+    for(var add=0;add<7;add++){
+      var d=new Date(ist.getTime()+add*86400000);
+      if(days.indexOf(d.getDay())!==-1){
+        var start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),21,30,0);
+        var end=new Date(d.getFullYear(),d.getMonth(),d.getDate(),22,45,0);
+        if(ist>=start&&ist<=end){
+          $('liveLabel').textContent='YouTube Live Class is ON AIR NOW!';
+          $('liveTimer').textContent='9:30 PM IST';
+          return;
+        }
+        if(start>ist){target=start;break}
+      }
+    }
+    if(target){
+      var diff=Math.floor((target-ist)/1000);
+      var dd=Math.floor(diff/86400);
+      var hh=Math.floor((diff%86400)/3600);
+      var mm=Math.floor((diff%3600)/60);
+      var ss=diff%60;
+      $('liveLabel').textContent='Next Free Live Class (9:30 PM IST):';
+      $('liveTimer').textContent=(dd>0?dd+'d ':'')+String(hh).padStart(2,'0')+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+})();
+
+/* ---------- Live Visitor Counter (PHP primary + Abacus API fallback) ---------- */
+(function(){
+  var BASE=1024;
+  function showCount(n){
+    var fmt=Number(n).toLocaleString('en-IN');
+    if($('vc-hero'))$('vc-hero').textContent=fmt+'+';
+    if($('vc-foot'))$('vc-foot').textContent=fmt;
+  }
+  var saved=localStorage.getItem('nc_vc_last');
+  if(saved)showCount(parseInt(saved,10));
+  var isNew=!sessionStorage.getItem('nc_vc_s');
+  sessionStorage.setItem('nc_vc_s','1');
+
+  function fallbackApi(){
+    var url='https://abacus.jasoncameron.dev/'+(isNew?'hit':'get')+'/nehraclasses.in/visits';
+    fetch(url).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(d&&typeof d.value==='number'){
+        var total=BASE+d.value;
+        localStorage.setItem('nc_vc_last',String(total));
+        showCount(total);
+      }
+    }).catch(function(){});
+  }
+
+  fetch('counter.php'+(isNew?'?hit=1':''),{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():Promise.reject()})
+    .then(function(d){
+      if(d&&typeof d.count==='number'){
+        localStorage.setItem('nc_vc_last',String(d.count));
+        showCount(d.count);
+      }else{fallbackApi()}
+    }).catch(fallbackApi);
+})();
+
+/* ---------- Mobile Menu ---------- */
+var nav=$('nav'),mb=$('menu');
+mb.onclick=function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+/* ---------- Refund Policy Modal ---------- */
+var polDlg=$('polDlg');
+function openPolicy(e){if(e)e.preventDefault();if(polDlg.showModal)polDlg.showModal();else polDlg.setAttribute('open','')}
+document.querySelectorAll('[data-open-policy]').forEach(function(el){el.addEventListener('click',openPolicy)});
+$('polX').onclick=function(){polDlg.close()};
+$('polClose').onclick=function(){polDlg.close()};
+polDlg.addEventListener('click',function(e){if(e.target===polDlg)polDlg.close()});
+$('polReq').onclick=function(){
+  polDlg.close();
+  toContact('Refund request','Course name:\nDate of purchase/enrolment:\nReason for refund:\n(Please attach your purchase receipt when sending email)');
+};
+if(window.location.hash==='#refund')openPolicy();
+
+/* ---------- Courses (9 Core Courses Mapped to Official Portal Links & Final Categories) ---------- */
+var C=[
+  {id:'networking',cats:['linux'],badge:'NETWORKING',t:'Computer Networking',url:'https://www.nehraclasses.com/courses/864070',s:'Master OSI & TCP/IP layers, IPv4/IPv6 subnetting, routing, switching, VLANs, DNS, DHCP, and network troubleshooting.',f:'Live & recorded labs',l:'Foundation',m:['OSI & TCP/IP models, MAC & IP addressing','IPv4 & IPv6 subnetting, CIDR and supernetting','Switching, VLANs, trunking and static/dynamic routing','DNS, DHCP, NAT, ARP and HTTP/HTTPS protocols','Network diagnostics with ping, traceroute, tcpdump & ss']},
+  {id:'linux-admin',cats:['linux'],badge:'ENTERPRISE LINUX',t:'Enterprise Linux System Administration',url:'https://www.nehraclasses.com/courses/747109',s:'Complete Enterprise Linux administration (AlmaLinux / Rocky Linux): CLI mastery, storage & LVM, users, permissions, networking, SELinux, and systemd.',f:'Live & recorded labs',l:'Beginner to pro',m:['Command line essentials, file permissions and ACLs','Disk partitioning, LVM and Stratis storage management','Users, groups, sudo and password aging policies','Networking with nmcli, SSH hardening and firewalld','SELinux modes, file contexts, booleans and port labels','Process management, systemd units, cron and boot recovery']},
+  {id:'ansible',cats:['linux','devops'],badge:'AUTOMATION • ANSIBLE',t:'Ansible Infrastructure Automation',url:'https://www.nehraclasses.com/courses/603032',s:'Automate enterprise Linux infrastructure at scale using Ansible inventories, YAML playbooks, roles, Vault, and Jinja2 templates.',f:'Live & recorded labs',l:'Intermediate',m:['Ansible architecture, control node and static/dynamic inventories','Ad-hoc commands and multi-play YAML playbooks','Variables, facts, Ansible Vault and Jinja2 templates','Conditionals, loops, handlers, blocks and error handling','Building, testing and reusing Ansible roles','Automating storage, users, web servers and scheduled tasks']},
+  {id:'servers',cats:['linux'],badge:'ENTERPRISE SERVERS',t:'Linux Servers Training',url:'https://www.nehraclasses.com/courses/460425',s:'Deploy, configure, and harden production Linux network services including Apache/Nginx, DNS, NFS, Samba, MariaDB, and Kickstart.',f:'Hands-on server labs',l:'Intermediate',m:['Web servers with Apache (httpd) and Nginx reverse proxy','File sharing across Linux & Windows with NFS and Samba','Authoritative & caching DNS server configuration','Database administration basics with MariaDB','Automated OS provisioning and server hardening']},
+  {id:'aws',cats:['cloud'],badge:'CLOUD • AWS',t:'AWS Solution Architect Associate',url:'https://www.nehraclasses.com/courses/442557',s:'Design fault-tolerant, scalable, and cost-optimized cloud architectures on AWS covering VPC, EC2, IAM, S3, RDS, ELB, and Auto Scaling.',f:'Cloud architecture labs',l:'Beginner to pro',m:['IAM users, groups, roles, policies and security best practices','VPC design: subnets, route tables, NAT gateways & security groups','EC2 instances, AMI lifecycle, EBS volumes and EFS storage','Elastic Load Balancing (ALB/NLB) and Auto Scaling Groups','S3 storage classes, lifecycle policies, RDS and CloudWatch']},
+  {id:'podman',cats:['cloud'],badge:'CONTAINERS',t:'Podman Containers',url:'https://www.nehraclasses.com/courses/441573',s:'Run rootless, daemonless enterprise containers on RHEL & AlmaLinux using Podman, Buildah, Skopeo, and systemd integration.',f:'Hands-on labs',l:'Intermediate',m:['Podman architecture vs Docker: daemonless & rootless security','Managing container images, registries and custom Containerfiles','Persistent storage volumes and rootless container networking','Creating multi-container Pods and generating Kubernetes YAML','Managing containers as systemd services']},
+  {id:'docker',cats:['cloud','devops'],badge:'CONTAINERS',t:'Docker',url:'https://www.nehraclasses.com/courses/440006',s:'Package, ship, and run applications consistently with Docker Engine, multi-stage Dockerfiles, Compose, volumes, and bridge/overlay networks.',f:'Hands-on labs',l:'All levels',m:['Docker architecture, CLI workflow and container lifecycle','Writing optimized multi-stage Dockerfiles','Docker bridge, host and custom user-defined networks','Persistent data management with bind mounts and volumes','Multi-container application stacks with Docker Compose']},
+  {id:'k8s',cats:['cloud','devops'],badge:'ORCHESTRATION',t:'Kubernetes',url:'https://www.nehraclasses.com/courses/439704',s:'Orchestrate containerized workloads in production: Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, and cluster administration.',f:'Cluster labs',l:'Intermediate to pro',m:['Kubernetes cluster architecture: Control Plane & Worker nodes','Pods, ReplicaSets, Deployments, rolling updates & rollbacks','Services (ClusterIP, NodePort, LoadBalancer) and Ingress','ConfigMaps, Secrets and PersistentVolumes (PV/PVC)','Namespaces, RBAC security, resource limits and troubleshooting']},
+  {id:'git',cats:['devops'],badge:'DEVOPS / SRE • GIT',t:'Git & GitHub',url:'https://www.nehraclasses.com/courses/439643',s:'Master modern version control and collaborative DevOps workflows: branching, merging, rebasing, SSH signing, pull requests, and GitHub Actions.',f:'Self-paced labs',l:'All levels',m:['Git internals, working tree, staging area and commit history','Branching strategies, fast-forward/3-way merges and rebasing','Resolving merge conflicts, cherry-pick, stash and reflog','GitHub pull requests, forks, code reviews and issue workflows','SSH key authentication, GPG commit signing and CI basics']}
+];
+
+var cg=$('cgrid');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function render(f){
+  cg.innerHTML=C.filter(function(c){return f==='all'||c.cats.indexOf(f)!==-1}).map(function(c){
+    return '<article class="card"><small>'+esc(c.badge)+'</small><h3>'+esc(c.t)+'</h3><p>'+esc(c.s)+'</p><div class="meta"><span><b>Format:</b> '+esc(c.f)+'</span><span><b>Level:</b> '+esc(c.l)+'</span></div><div class="row"><a class="btn green sm" href="'+c.url+'" target="_blank" rel="noopener">Enrol / Details</a><button class="btn sm" data-sy="'+c.id+'">Syllabus</button></div></article>';
+  }).join('');
+}
+render('all');
+document.querySelectorAll('.pills button[data-f]').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.pills button[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render(b.dataset.f)}});
+var dlg=$('dlg'),cur=null;
+function openSy(id){
+  var c=C.filter(function(x){return x.id===id})[0];if(!c)return;cur=c;
+  $('db').textContent=c.badge;$('dt').textContent=c.t;$('ds').textContent=c.s+' Format: '+c.f+'. Level: '+c.l+'.';
+  $('dm').innerHTML=c.m.map(function(m){return '<li>'+esc(m)+'</li>'}).join('');
+  $('dPortal').href=c.url;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+cg.addEventListener('click',function(e){var b=e.target.closest('[data-sy]');if(b)openSy(b.dataset.sy)});
+$('dx').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+/* ---------- Career Roadmap Data ---------- */
+var ROADS={
+  sysadmin:{
+    title:'Path 1: System Architect & Linux Administrator',
+    desc:'Build deep enterprise server, networking, and security mastery from the ground up.',
+    steps:[
+      {n:'STEP 1',t:'Computer Networking',p:'Master IPv4/IPv6 subnetting, routing, switching, DNS, DHCP, and packet diagnostics.'},
+      {n:'STEP 2',t:'Enterprise Linux System Administration',p:'Command line, LVM storage, users, firewalld, SELinux, and systemd service management.'},
+      {n:'STEP 3',t:'Linux Servers & Ansible Automation',p:'Configure production network services and automate server fleets with Ansible playbooks.'},
+      {n:'STEP 4',t:'AWS Cloud & Mock Interviews',p:'Architect hybrid/cloud workloads on AWS and validate skills in 1-on-1 mock interviews.'}
+    ]
+  },
+  devops:{
+    title:'Path 2: DevOps Engineer',
+    desc:'Automate code delivery, configuration management, and containerized deployments.',
+    steps:[
+      {n:'STEP 1',t:'Linux (Enterprise Linux) & Git/GitHub',p:'Solidify Linux CLI fundamentals alongside Git branching, rebasing, and PR workflows.'},
+      {n:'STEP 2',t:'Ansible Infrastructure Automation',p:'Write reusable YAML playbooks, roles, and Vault secrets for zero-touch provisioning.'},
+      {n:'STEP 3',t:'Docker & Podman Containers',p:'Build multi-stage container images, rootless pods, and multi-service Compose stacks.'},
+      {n:'STEP 4',t:'Kubernetes & Upcoming CI/CD',p:'Orchestrate containers on Kubernetes and prepare for upcoming Jenkins & Terraform modules.'}
+    ]
+  },
+  sre:{
+    title:'Path 3: Site Reliability Engineer (SRE)',
+    desc:'Design resilient, scalable, automated cloud-native systems with high availability.',
+    steps:[
+      {n:'STEP 1',t:'Networking & Linux Internals',p:'Deep-dive into TCP/IP troubleshooting, kernel tuning, systemd, and server reliability.'},
+      {n:'STEP 2',t:'AWS Solution Architect',p:'Design multi-AZ high-availability architectures with VPC, ELB, Auto Scaling, and IAM.'},
+      {n:'STEP 3',t:'Kubernetes & Containers',p:'Manage production Kubernetes clusters, rolling deployments, ingress, and self-healing pods.'},
+      {n:'STEP 4',t:'GitOps & Infrastructure Automation',p:'Combine Git & GitHub with Ansible automation and upcoming Terraform & observability tools.'}
+    ]
+  }
+};
+function renderRoad(key){
+  var r=ROADS[key];if(!r)return;
+  $('roadTitle').textContent=r.title;
+  $('roadDesc').textContent=r.desc;
+  $('roadSteps').innerHTML=r.steps.map(function(s){
+    return '<div class="r-step"><span class="r-num">'+s.n+'</span><h4>'+s.t+'</h4><p>'+s.p+'</p></div>';
+  }).join('');
+}
+renderRoad('sysadmin');
+document.querySelectorAll('#roadPills button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#roadPills button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});renderRoad(b.dataset.road)}});
+
+/* ---------- Student Testimonials (LinkedIn + YouTube Shorts) ---------- */
+var REVIEWS=[
+  {type:'linkedin',plat:'LinkedIn Post',name:'Linux & DevOps Learner',quote:'Practical, clear, and straight from real production servers. Vikas Sir explains complex Linux concepts in Hindi and English so effortlessly.',url:'https://lnkd.in/p/gqK-dpmK'},
+  {type:'linkedin',plat:'LinkedIn Post',name:'Cloud & Server Trainee',quote:'Best platform for hands-on terminal practice. Every concept from LVM to SELinux and Ansible is taught with live commands.',url:'https://lnkd.in/p/gWYtvaji'},
+  {type:'youtube',plat:'YouTube Short',name:'Student Video Review',quote:'Watch how learners share their real experience with Nehra Classes® hands-on Linux and DevOps training.',url:'https://youtube.com/shorts/SdkVQH1kJU0'},
+  {type:'linkedin',plat:'LinkedIn Post',name:'IT Infrastructure Engineer',quote:'True to the motto "Education is service, not business" — unmatched depth and mentorship at an affordable cost.',url:'https://lnkd.in/p/gN6iVMZh'},
+  {type:'linkedin',plat:'LinkedIn Post',name:'DevOps & Git Student',quote:'The step-by-step lab approach helped me gain confidence in troubleshooting and real-world IT workflows.',url:'https://lnkd.in/p/gQH9fRER'},
+  {type:'youtube',plat:'YouTube Short',name:'Student Success Story',quote:'Hear directly from a Nehra Classes® student on how practical labs bridged the gap between college theory and industry.',url:'https://youtube.com/shorts/6KSZS6p0OHo'},
+  {type:'linkedin',plat:'LinkedIn Post',name:'Enterprise Linux Learner',quote:'Vikas Nehra Sir simplifies tough topics like networking, security, and automation so anyone can master them.',url:'https://lnkd.in/p/g-ZeEgTp'},
+  {type:'linkedin',plat:'LinkedIn Post',name:'System Admin Aspirant',quote:'Highly recommended for anyone preparing for Linux and DevOps interviews. The Q&A and community support are phenomenal.',url:'https://lnkd.in/p/gqtPjj6h'},
+  {type:'linkedin',plat:'LinkedIn Post',name:'Nehra Classes® Community Member',quote:'Grateful for the guidance, live terminal sessions, and career mentorship provided by Nehra Classes®.',url:'https://lnkd.in/p/gRjVS7da'},
+  {type:'youtube',plat:'YouTube Short',name:'Student Video Testimonial',quote:'Watch how practical labs and clear Hindi-English explanations helped this learner build real-world Linux & DevOps confidence.',url:'https://youtube.com/shorts/LHrafhTQYc8'},
+  {type:'linkedin',plat:'LinkedIn Post',name:'DevOps & Linux Trainee',quote:'Hands-on terminal practice and genuine mentorship from Vikas Nehra Sir make complex enterprise technologies easy to master.',url:'https://lnkd.in/p/g8BH8cff'},
+  {type:'youtube',plat:'YouTube Short',name:'Learner Feedback Short',quote:'Hear directly from a Nehra Classes® student about their learning experience and career growth.',url:'https://youtube.com/shorts/8hrkNAy5tY4'}
+];
+function renderReviews(filter){
+  $('tgrid').innerHTML=REVIEWS.filter(function(r){return filter==='all'||r.type===filter}).map(function(r){
+    return '<article class="t-card"><div class="t-top"><span class="t-plat '+(r.type==='youtube'?'yt':'')+'">'+r.plat+'</span><span class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><p>&ldquo;'+esc(r.quote)+'&rdquo;</p><div class="t-foot"><b>'+esc(r.name)+'</b><a class="btn xs" href="'+r.url+'" target="_blank" rel="noopener">'+(r.type==='youtube'?'Watch Short':'Read on LinkedIn')+'</a></div></article>';
+  }).join('');
+}
+renderReviews('all');
+document.querySelectorAll('#revPills button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#revPills button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});renderReviews(b.dataset.rev)}});
+
+/* ---------- Contact Form Helper ---------- */
+function toContact(topic,msg){
+  var s=$('topic');for(var i=0;i<s.options.length;i++)if(s.options[i].text===topic)s.selectedIndex=i;
+  if(msg)document.querySelector('[name=msg]').value=msg;
+  document.getElementById('contact').scrollIntoView();document.querySelector('[name=name]').focus({preventScroll:true});
+}
+$('da').onclick=function(){dlg.close();toContact('Course inquiry','I would like to know more about: '+cur.t)};
+document.querySelectorAll('[data-topic]').forEach(function(b){b.onclick=function(){toContact(b.dataset.topic,b.dataset.prefill||'')}});
+
+$('cf').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;
+  var body='Name: '+f.name.value+'\nContact: '+f.reach.value+'\nTopic: '+f.topic.value+'\n\n'+f.msg.value;
+  $('note').style.display='block';
+  window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Nehra Classes®: '+f.topic.value)+'&body='+encodeURIComponent(body);
+});
+$('waSend').onclick=function(){
+  var f=$('cf');if(!f.reportValidity())return;
+  var t='Hi Nehra Classes®,\nName: '+f.name.value+'\nContact: '+f.reach.value+'\nTopic: '+f.topic.value+'\n'+f.msg.value;
+  $('note').style.display='block';window.open(WA.split('&text=')[0]+'&text='+encodeURIComponent(t),'_blank','noopener');
+};
+
+/* ---------- Linux & DevOps Mini-Quiz ---------- */
+var QUIZ=[
+  {q:'1. Which command displays the current SELinux enforcing mode on AlmaLinux / RHEL?',opts:['getenforce','chmod -l','sysctl -a','selinux --status'],ans:0,exp:'getenforce prints Enforcing, Permissive, or Disabled.'},
+  {q:'2. In LVM, which command lists all Logical Volumes?',opts:['pvs','vgs','lvs','lsblk -lvm'],ans:2,exp:'lvs displays Logical Volumes, vgs displays Volume Groups, and pvs displays Physical Volumes.'},
+  {q:'3. Which Git command safely reapplies commits on top of another base tip without creating a merge commit?',opts:['git stash','git rebase','git cherry','git reset --hard'],ans:1,exp:'git rebase moves or combines a sequence of commits to a new base commit.'},
+  {q:'4. In Ansible Automation, which command encrypts sensitive variable files like passwords?',opts:['ansible-galaxy','ansible-vault','ansible-doc','ansible-pull'],ans:1,exp:'ansible-vault encrypts and decrypts sensitive YAML files and variables.'},
+  {q:'5. Which command shows all listening TCP and UDP sockets on modern Linux systems?',opts:['ss -tulnp','ip route','df -hT','free -m'],ans:0,exp:'ss -tulnp (Socket Statistics) replaces legacy netstat for viewing listening ports.'},
+  {q:'6. In Kubernetes, which command lists all pods across every namespace?',opts:['kubectl get pods -A','kubectl describe nodes','kubectl logs --all','kubectl top pod'],ans:0,exp:'-A (or --all-namespaces) lists resources across all namespaces.'}
+];
+var qi=0,qScore=0,qDlg=$('quizDlg');
+function renderQuiz(){
+  var item=QUIZ[qi];
+  $('qStep').textContent='QUESTION '+(qi+1)+' OF '+QUIZ.length+' • SCORE: '+qScore;
+  $('qTitle').textContent=item.q;
+  $('qFeed').textContent='';
+  $('qNext').style.display='none';
+  $('qRestart').style.display='none';
+  $('qOpts').innerHTML=item.opts.map(function(o,idx){
+    return '<button type="button" class="q-opt" data-idx="'+idx+'">'+esc(o)+'</button>';
+  }).join('');
+}
+function openQuiz(){qi=0;qScore=0;renderQuiz();if(qDlg.showModal)qDlg.showModal();else qDlg.setAttribute('open','')}
+$('openQuizBtn').onclick=openQuiz;
+$('qX').onclick=function(){qDlg.close()};
+qDlg.addEventListener('click',function(e){if(e.target===qDlg)qDlg.close()});
+$('qOpts').addEventListener('click',function(e){
+  var b=e.target.closest('.q-opt');if(!b||b.disabled)return;
+  var picked=parseInt(b.dataset.idx,10),item=QUIZ[qi];
+  document.querySelectorAll('.q-opt').forEach(function(x){x.disabled=true});
+  if(picked===item.ans){b.classList.add('correct');qScore++;$('qFeed').style.color='var(--green-d)';$('qFeed').textContent='Correct! '+item.exp}
+  else{b.classList.add('wrong');document.querySelectorAll('.q-opt')[item.ans].classList.add('correct');$('qFeed').style.color='#DC2626';$('qFeed').textContent='Not quite. '+item.exp}
+  if(qi<QUIZ.length-1){$('qNext').style.display='inline-flex'}
+  else{
+    $('qStep').textContent='QUIZ COMPLETED • FINAL SCORE: '+qScore+' / '+QUIZ.length;
+    $('qRestart').style.display='inline-flex';
+  }
+});
+$('qNext').onclick=function(){qi++;renderQuiz()};
+$('qRestart').onclick=function(){qi=0;qScore=0;renderQuiz()};
+
+/* ---------- Enhanced Interactive Terminal with Guided Lab Challenges ---------- */
+var out=$('tout'),inp=$('ti'),hist=[],hi=0,solvedLabs={};
+var SECTIONS={about:'about',courses:'courses',roadmap:'roadmap',mission:'mission',vision:'mission',testimonials:'testimonials',reviews:'testimonials',modes:'modes',community:'community',podcast:'community',founder:'founder',faq:'faq',contact:'contact',home:'home'};
+var FILES={
+ 'README.md':'Nehra Classes® — Igniting The Minds\nIT Trainings: Computer Networking, Linux, Cloud Computing, DevOps & SRE.\nType "challenge" to try a hands-on terminal lab!',
+ 'mission.txt':'शिक्षा व्यापार नहीं सेवा है (Education is not a business, it is a service)\nMission: Provide affordable, hands-on IT training in learners\' native languages.\nVision: Creating inventors for the future.',
+ 'courses.txt':C.map(function(c){return c.id.padEnd(13)+c.t+' -> '+c.url}).join('\n'),
+ 'schedule.txt':'Free Live Classes on YouTube (@NehraClasses):\n  Days : Monday, Wednesday & Friday\n  Time : 9:30 PM IST\n  Lang : Hindi, English & regional languages',
+ 'refund.txt':'Nehra Classes® Application Course Refund Policy\n- Eligible within 2 days of purchase/enrolment (unused portion only).\n- Submit written request with reason & receipt to: '+MAIL+'\n- Processed within 7 business days upon approval.',
+ 'secret.conf':'# Nehra Lab Configuration\nAPP_ENV=production\nLAB1_FLAG=FLAG{NEHRA_LINUX_PRO}\n# Great job inspecting config files!',
+ 'contact.txt':'Phone and WhatsApp: '+TEL+'\nEmail: '+MAIL+'\nTelegram: '+TG+'\nPortal: '+PORTAL+'\nYouTube: '+YT
+};
+function link(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
+function say(t,cls){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=link(t);out.appendChild(d);out.scrollTop=out.scrollHeight}
+function go(id){var el=$(id);if(el)el.scrollIntoView()}
+var STATIC={
+ whoami:'student',pwd:'/home/student',hostname:'nehra-lab',id:'uid=1000(student) gid=1000(student) groups=1000(student),10(wheel)',
+ date:null,uptime:' up 14 days, 6:42,  1 user,  load average: 0.06, 0.04, 0.01',
+ free:'              total        used        free      shared  buff/cache   available\nMem:          7.7Gi       1.2Gi       5.4Gi        18Mi       1.1Gi       6.3Gi\nSwap:         2.0Gi          0B       2.0Gi',
+ df:'Filesystem             Size  Used Avail Use% Mounted on\n/dev/mapper/vg0-root    20G  4.2G   16G  21% /\n/dev/mapper/vg0-data    10G  1.1G  8.9G  11% /data\n/dev/vda1             1014M  260M  755M  26% /boot',
+ getenforce:'Enforcing',
+ sestatus:'SELinux status:                 enabled\nSELinuxfs mount:                /sys/fs/selinux\nCurrent mode:                   enforcing\nPolicy from config file:        enforcing',
+ lsblk:'NAME          MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nvda           252:0    0   30G  0 disk\n├─vda1        252:1    0    1G  0 part /boot\n└─vda2        252:2    0   29G  0 part\n  ├─vg0-root  253:0    0   20G  0 lvm  /\n  └─vg0-data  253:1    0   10G  0 lvm  /data',
+ lvs:'  LV   VG  Attr       LSize  Pool Origin Data%\n  data vg0 -wi-ao---- 10.00g\n  root vg0 -wi-ao---- 20.00g',
+ vgs:'  VG  #PV #LV #SN Attr   VSize   VFree\n  vg0   1   2   0 wz--n- <29.00g    0 ',
+ pvs:'  PV         VG  Fmt  Attr PSize   PFree\n  /dev/vda2  vg0 lvm2 a--  <29.00g    0 ',
+ ps:'    PID TTY          TIME CMD\n   1042 pts/0    00:00:00 bash\n   1189 pts/0    00:00:00 ps',
+ top:'top - up 14 days,  1 user,  load average: 0.06, 0.04, 0.01\nTasks:  98 total,   1 running,  97 sleeping\n%Cpu(s):  1.2 us,  0.4 sy, 98.4 id\nMiB Mem :   7892.4 total,   5530.1 free,   1228.8 used',
+ ss:'Netid  State   Local Address:Port   Peer Address:Port\ntcp    LISTEN  0.0.0.0:22           0.0.0.0:*\ntcp    LISTEN  0.0.0.0:80           0.0.0.0:*\ntcp    LISTEN  0.0.0.0:443          0.0.0.0:*\n# FLAG{PORT_80_NGINX_ACTIVE}',
+ ls:'README.md  contact.txt  courses.txt  mission.txt  refund.txt  schedule.txt  secret.conf',
+ history:null,exit:'logout\nThere is no escape from learning. Type "help" to continue.',
+ about:'Nehra Classes® — Igniting The Minds\nIT Trainings: Computer Networking, Linux, Cloud Computing, DevOps & SRE.\nFounder: Vikas Nehra (M.Tech, B.Tech).',
+ founder:'Vikas Nehra — Founder & Lead Trainer, Nehra Classes®\nQualifications: M.Tech, B.Tech\nLinkedIn: https://www.linkedin.com/in/ervikasnehra/',
+ qualifications:'Vikas Nehra: M.Tech, B.Tech | Computer Networking, Linux, Cloud & DevOps Trainer.',
+ motto:'"शिक्षा व्यापार नहीं सेवा है" — Education is service, not business.',
+ schedule:'Free Live Classes on YouTube (@NehraClasses):\n  Days : Monday, Wednesday & Friday\n  Time : 9:30 PM IST\n  Lang : Hindi, English & regional languages'
+};
+var CMDS=['help','challenge','lab1','lab2','submit','quiz','ls','pwd','cat','whoami','id','hostname','uname','date','uptime','free','df','lsblk','lvs','vgs','pvs','ip','ss','ps','top','echo','history','clear','neofetch','courses','syllabus','about','founder','qualifications','motto','schedule','refund','policy','youtube','telegram','whatsapp','github','linkedin','twitter','x','facebook','instagram','social','apps','store','login','portal','contact','email','call','open','git','ansible','podman','docker','kubectl','aws','systemctl','getenforce','sestatus','cowsay','sudo','rm','man','ping','exit'];
+function run(raw){
+  var line=raw.trim();
+  var e=document.createElement('div');
+  e.innerHTML='<span class="pr">[student@nehra-lab ~]$</span> <span class="typed"></span>';
+  e.querySelector('.typed').textContent=raw;
+  out.appendChild(e);
+  if(!line){out.scrollTop=out.scrollHeight;return}
+  hist.push(line);hi=hist.length;
+  var a=line.split(/\s+/),c=a[0],arg=a.slice(1);
+  if(c==='clear'){out.innerHTML='';return}
+  if(c==='challenge'||c==='lab1'){say('=== Guided Lab Challenge 1: Config Inspection ===\nTask: List the files in your home directory and read the hidden secret config file to find the flag.\nHint: Use "ls" and "cat <filename>", then run: submit FLAG{...}','warn');return}
+  if(c==='lab2'){say('=== Guided Lab Challenge 2: Network & Socket Audit ===\nTask: Check which listening TCP ports are open on this server to reveal the network flag.\nHint: Run "ss" and submit the flag using: submit FLAG{...}','warn');return}
+  if(c==='submit'){
+    var f=(arg[0]||'').trim();
+    if(f==='FLAG{NEHRA_LINUX_PRO}'){solvedLabs.l1=true;say('🎉 Challenge 1 Solved! You mastered config inspection. Now try "lab2"!','ok');return}
+    if(f==='FLAG{PORT_80_NGINX_ACTIVE}'){solvedLabs.l2=true;say('🎉 Challenge 2 Solved! You are ready for Nehra Classes® DevOps & SRE labs!','ok');return}
+    say('Invalid flag. Run "challenge" or "lab2" to view task instructions.','err');return}
+  if(c==='quiz'){say('Opening Linux & DevOps Mini-Quiz...','ok');openQuiz();return}
+  if(c==='help'){say('Nehra Lab Shell — Available Commands:\n  challenge / lab2   guided hands-on Linux & network lab tasks\n  submit <FLAG>      submit a flag found during a lab challenge\n  quiz               launch interactive Linux & DevOps Mini-Quiz\n  courses            list all 9 courses (syllabus <id> for details)\n  open <section>     jump to: about, courses, roadmap, mission, testimonials, community, founder, contact\n  schedule / founder / refund / neofetch / cat <file>\n  DevOps & Linux:    podman, docker, kubectl, aws, git, ansible, systemctl, lvs, vgs, pvs,\n                     getenforce, sestatus, lsblk, df, free, ss, top, ps, ip, cowsay');return}
+  if(c==='refund'||c==='policy'){say('Opening Application Course Refund Policy...','ok');openPolicy();return}
+  if(c==='ls'&&arg.length&&arg[0][0]!=='-'){say('ls: cannot access \''+arg[0]+'\': No such file or directory','err');return}
+  if(c==='cat'){
+    if(!arg.length){say('cat: missing file name. Try: cat mission.txt','err');return}
+    if(arg[0]==='/etc/os-release'){say('NAME="AlmaLinux"\nVERSION="9.4 (Seafoam Ocelot)"\nID="almalinux"\nPRETTY_NAME="AlmaLinux 9.4 (Seafoam Ocelot)"');return}
+    if(FILES[arg[0]]){say(FILES[arg[0]]);return}
+    say('cat: '+arg[0]+': No such file or directory','err');return}
+  if(c==='courses'){say(C.map(function(x){return x.id.padEnd(13)+x.t}).join('\n')+'\n\nRun "syllabus <id>" (e.g. syllabus linux-admin) or "open courses".');return}
+  if(c==='syllabus'){
+    var k=C.filter(function(x){return x.id===arg[0]})[0];
+    if(!k){say('Usage: syllabus <id>. Available: '+C.map(function(x){return x.id}).join(', '),'err');return}
+    say(k.t+'\n'+k.s+'\nPortal Link: '+k.url+'\n\n'+k.m.map(function(m){return ' - '+m}).join('\n'));return}
+  if(c==='open'){
+    if(arg[0]==='refund'||arg[0]==='policy'){say('Opening Refund Policy...','ok');openPolicy();return}
+    var id=SECTIONS[arg[0]];
+    if(id){say('Scrolling to '+arg[0]+'...','ok');go(id)}else say('Usage: open <section>. Sections: '+Object.keys(SECTIONS).join(', ')+', refund','err');return}
+  if(LK[c]){say('Opening '+LK[c],'ok');window.open(LK[c],'_blank','noopener');return}
+  if(c==='apps'){say('Android: '+ANDROID+'\niPhone and iPad (listed as Classplus): '+IOS+'\nWeb login: '+LOGIN);return}
+  if(c==='social'){say('YouTube    '+YT+'\nTelegram   '+TG+'\nWhatsApp   '+WA+'\nGitHub     '+GH+'\nLinkedIn   '+LI+'\nX          '+TW+'\nFacebook   '+FB+'\nInstagram  '+IG);return}
+  if(c==='login'){say('Opening student login '+LOGIN,'ok');window.open(LOGIN,'_blank','noopener');return}
+  if(c==='portal'){say('Opening learning portal '+PORTAL,'ok');window.open(PORTAL,'_blank','noopener');return}
+  if(c==='store'){say('Opening all courses '+ALL,'ok');window.open(ALL,'_blank','noopener');return}
+  if(c==='contact'||c==='email'||c==='call'){say('Phone and WhatsApp: '+TEL+'\nEmail: '+MAIL+'\nWhatsApp chat: '+WA+'\nOr run "open contact" to use the form.');return}
+  if(c==='echo'){say(arg.join(' '));return}
+  if(c==='date'){say(new Date().toString());return}
+  if(c==='history'){say(hist.map(function(h,i){return (' '+(i+1)).slice(-4)+'  '+h}).join('\n'));return}
+  if(c==='uname'){say(arg[0]==='-a'?'Linux nehra-lab 5.14.0-nehra.el9.x86_64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux':'Linux');return}
+  if(c==='ip'){say('2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP\n    inet 192.168.10.21/24 brd 192.168.10.255 scope global eth0');return}
+  if(c==='ping'){say('PING '+(arg[0]||'nehraclasses.in')+': 64 bytes, time=12.4 ms\n64 bytes, time=11.9 ms\n(simulated output)');return}
+  if(c==='git'){
+    if(arg[0]==='--version'){say('git version 2.43.0');return}
+    if(arg[0]==='status'){say('On branch main\nYour branch is up to date with \'origin/main\'.\n\nnothing to commit, working tree clean');return}
+    if(arg[0]==='log'){say('commit 8f4a21c\nAuthor: Vikas Nehra <nehraclasses@gmail.com>\n\n    Add lab: Enterprise Linux, Ansible & Kubernetes');return}
+    say('Try: git --version, git status, git log. Enrol in Git & GitHub: https://www.nehraclasses.com/courses/439643','dim');return}
+  if(c==='ansible'){
+    if(arg[0]==='--version'){say('ansible [core 2.16]\n  python version = 3.11');return}
+    say('node1.nehraclasses.in | SUCCESS => {"ping": "pong"}\nnode2.nehraclasses.in | SUCCESS => {"ping": "pong"}','ok');return}
+  if(c==='podman'||c==='docker'){
+    if(arg[0]==='images'){say('REPOSITORY          TAG       IMAGE ID       SIZE\nalmalinux           9.4       a1b2c3d4e5f6   198MB\nnginx               alpine    9f8e7d6c5b4a   42MB');return}
+    say('CONTAINER ID   IMAGE           STATUS         PORTS                  NAMES\n7c9a12b4e801   nginx:alpine    Up 4 hours     0.0.0.0:8080->80/tcp   nehra-web\n3f1d89c2a410   almalinux:9.4   Up 2 hours                            lab-node1');return}
+  if(c==='kubectl'){
+    if(arg[0]==='get'&&arg[1]==='nodes'){say('NAME                   STATUS   ROLES           AGE   VERSION\nmaster.nehraclasses    Ready    control-plane   14d   v1.30.0\nworker1.nehraclasses   Ready    <none>          14d   v1.30.0');return}
+    say('NAME                        READY   STATUS    RESTARTS   AGE\nnehra-portal-6d8f9c-x7k2p   1/1     Running   0          3d\nlab-runner-5b4c8d-m9n4q     1/1     Running   0          3d');return}
+  if(c==='aws'){say('aws-cli/2.17.0 Python/3.11.8 Linux/5.14.0-nehra.el9.x86_64');return}
+  if(c==='systemctl'){say('● sshd.service - OpenSSH server daemon\n     Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled)\n     Active: active (running)');return}
+  if(c==='cowsay'){
+    var msg=arg.join(' ')||'Igniting The Minds!';
+    var bar='-'.repeat(msg.length+2);
+    say(' '+bar+'\n< '+msg+' >\n '+bar+'\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||');return}
+  if(c==='sudo'){say('student is not in the sudoers file. Learn sudoers in our Enterprise Linux course!','err');return}
+  if(c==='rm'&&/-\w*r/.test(line)&&/\s\/(\s|$|\*)/.test(line+' ')){say('rm: it is dangerous to operate recursively on \'/\'\nWe teach you to fix servers, not break them.','err');return}
+  if(c==='man'){say('No manual entry for '+(arg[0]||'nothing')+'. Run "help" for our commands.');return}
+  if(c==='neofetch'){say('   N    student@nehra-lab\n  NNN   -----------------\n NN NN  OS: AlmaLinux 9.4 (Enterprise Linux)\n NN NN  Shell: bash 5.1\n  NNN   Founder: Vikas Nehra (M.Tech, B.Tech)\n   N    Tagline: Igniting The Minds');return}
+  if(STATIC[c]!=null){say(STATIC[c]);return}
+  say('bash: '+c+': command not found. Type "help" or "challenge" to begin.','err');
+}
+$('tf').addEventListener('submit',function(e){e.preventDefault();var v=inp.value;inp.value='';run(v)});
+inp.addEventListener('keydown',function(e){
+  if(e.key==='ArrowUp'){e.preventDefault();if(hi>0){hi--;inp.value=hist[hi]}}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=''}}
+  else if(e.key==='Tab'){
+    e.preventDefault();var p=inp.value.split(/\s+/),pool,last=p[p.length-1];
+    if(p.length===1)pool=CMDS;
+    else if(p[0]==='cat')pool=Object.keys(FILES);
+    else if(p[0]==='syllabus')pool=C.map(function(x){return x.id});
+    else if(p[0]==='open')pool=Object.keys(SECTIONS).concat(['refund']);else return;
+    var m=pool.filter(function(x){return x.indexOf(last)===0});
+    if(m.length===1){p[p.length-1]=m[0];inp.value=p.join(' ')+(p.length===1?' ':'')}
+    else if(m.length>1)say(m.join('  '),'dim');
+  }
+});
+document.querySelector('.chips').addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(b){run(b.dataset.cmd);inp.focus({preventScroll:true})}});
+document.querySelector('.term').addEventListener('click',function(e){if(!e.target.closest('a,button')&&!window.getSelection().toString())inp.focus({preventScroll:true})});
+say('Welcome to Nehra Classes® Lab 🐧 — Igniting The Minds\nType "challenge" for a hands-on terminal task, "quiz" for a skill check, or "help".','dim');
+})();
+</script>
+</body>
+</html>

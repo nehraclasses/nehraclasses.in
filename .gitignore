@@ -1,0 +1,23 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Environment / Secret files
+.env
+*.pem
+*.key
+
+# Node / Build artifacts (if applicable)
+node_modules/
+dist/
