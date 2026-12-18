@@ -12,7 +12,7 @@
                       "type":  "exe",
                       "label":  "Windows Setup (.exe)",
                       "note":  "Recommended for most users (Auto-updater enabled)",
-                      "url":  "/releases/download/v0.4.0/NehraXterm_0.4.0_x64-setup.exe",
+                      "url":  "https://github.com/nehraclasses/NehraXterm/releases/download/v0.4.0/NehraXterm_0.4.0_x64-setup.exe",
                       "size":  "5.1 MB",
                       "sha256":  "8a9e99ebb18de2d38476e807d72170337de4e59e086d3c26ff48f09f9c8913da"
                   },
@@ -21,7 +21,7 @@
                       "type":  "msi",
                       "label":  "Windows Installer (.msi)",
                       "note":  "For IT admins and managed deployment",
-                      "url":  "/releases/download/v0.4.0/NehraXterm_0.4.0_x64_en-US.msi",
+                      "url":  "https://github.com/nehraclasses/NehraXterm/releases/download/v0.4.0/NehraXterm_0.4.0_x64_en-US.msi",
                       "size":  "6.5 MB",
                       "sha256":  "55d07872db86400ced258389d0d1a5a1a38274c246770bae94b1439fb5146336"
                   },
@@ -30,7 +30,7 @@
                       "type":  "deb",
                       "label":  "Linux Debian / Ubuntu (.deb)",
                       "note":  "For Debian, Ubuntu and other DEB-based distributions (v0.4.0)",
-                      "url":  "/releases/download/v0.4.0/NehraXterm_0.4.0_amd64.deb",
+                      "url":  "https://github.com/nehraclasses/NehraXterm/releases/download/v0.4.0/NehraXterm_0.4.0_amd64.deb",
                       "size":  "8.0 MB",
                       "sha256":  "aec99d7c7785021770f51dd14c04ecba7c56310fe5d11be9ac2866a741ac6b34"
                   },
@@ -39,7 +39,7 @@
                       "type":  "rpm",
                       "label":  "Linux Fedora / RHEL (.rpm)",
                       "note":  "For Fedora, RHEL and other RPM-based distributions (v0.4.0)",
-                      "url":  "/releases/download/v0.4.0/NehraXterm-0.4.0-1.x86_64.rpm",
+                      "url":  "https://github.com/nehraclasses/NehraXterm/releases/download/v0.4.0/NehraXterm-0.4.0-1.x86_64.rpm",
                       "size":  "8.0 MB",
                       "sha256":  "b8e802ec83617fed7de232a94f8f840f223b45f8f958a1df118a835a02a3d21b"
                   },
@@ -48,7 +48,7 @@
                       "type":  "dmg",
                       "label":  "macOS Disk Image (.dmg)",
                       "note":  "macOS installer (Apple Silicon, v0.4.0)",
-                      "url":  "/releases/download/v0.4.0/NehraXterm_0.4.0_aarch64.dmg",
+                      "url":  "https://github.com/nehraclasses/NehraXterm/releases/download/v0.4.0/NehraXterm_0.4.0_aarch64.dmg",
                       "size":  "6.9 MB",
                       "sha256":  "ae178f68d0637d5a6c753cc06169416e9a0233abd24b591bc7af554e4245b4cc"
                   },
@@ -57,9 +57,10 @@
                       "type":  "zip",
                       "label":  "macOS Application (.app.zip)",
                       "note":  "Compressed macOS app bundle (v0.4.0)",
-                      "url":  "/releases/download/v0.4.0/NehraXterm-0.4.0-macos.app.zip",
+                      "url":  "https://github.com/nehraclasses/NehraXterm/releases/download/v0.4.0/NehraXterm-0.4.0-macos.app.zip",
                       "size":  "6.6 MB",
                       "sha256":  "5a004ace9d0cbb274863d29d7655309a10414238f7c6c484f40c9f54615af6a1"
                   }
               ]
 }
+
