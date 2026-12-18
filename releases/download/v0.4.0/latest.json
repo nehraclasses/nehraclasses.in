@@ -1,0 +1,39 @@
+{
+  "version": "0.4.0",
+  "notes": "NehraXterm installers: Windows (.exe, .msi), Linux (.deb, .rpm), and macOS (.app.zip, .dmg).",
+  "pub_date": "2026-12-18T12:24:52.402Z",
+  "platforms": {
+    "linux-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUFpVlNoSVVaVzdpS1JSQWNNM25oenBoRWpwaXIxNGpoZTRpcFROSktjNjd6NDU5NUtsSy9SNXpyd2ZHMDVSYnZmSUN0OG1qb1VQMlp3ODAxMnN2VWdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2NjQ2CWZpbGU6TmVocmFYdGVybV8wLjQuMF9hbWQ2NC5kZWIJdmVyc2lvbjowLjQuMApYKzV6Syt6cm42OWQ0bnJRdFN5eGpqUTQxaXRwS0VLdWxLZzhzM1l1emdCbU9jcDNOTXNTNENBY3lWQ1VwT3pmQ1hLdTNSVFB3VUx2QXBoNHFsVDFCUT09Cg==",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900987760"
+    },
+    "linux-x86_64-deb": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUFpVlNoSVVaVzdpS1JSQWNNM25oenBoRWpwaXIxNGpoZTRpcFROSktjNjd6NDU5NUtsSy9SNXpyd2ZHMDVSYnZmSUN0OG1qb1VQMlp3ODAxMnN2VWdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2NjQ2CWZpbGU6TmVocmFYdGVybV8wLjQuMF9hbWQ2NC5kZWIJdmVyc2lvbjowLjQuMApYKzV6Syt6cm42OWQ0bnJRdFN5eGpqUTQxaXRwS0VLdWxLZzhzM1l1emdCbU9jcDNOTXNTNENBY3lWQ1VwT3pmQ1hLdTNSVFB3VUx2QXBoNHFsVDFCUT09Cg==",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900987760"
+    },
+    "linux-x86_64-rpm": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUJqNHJjdlRIdzhWY1dMd0JIeUczZmI1KzBjR1Z2bXBBWGF3clBJWTlPRHdsVWlxbVFlcERyQWtmQ29IVE82QU41K2xEajVDekY1Znphb0FBMFNZOFFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2NjQ2CWZpbGU6TmVocmFYdGVybS0wLjQuMC0xLng4Nl82NC5ycG0JdmVyc2lvbjowLjQuMApyU0NzSDB2YlppL0ZGT0VkMG81c1RnRFNRMkdyRGdQU1F5Njk3VXdaa1pNeDdsMEJmbGVSTC9udG5PTGV4U1RnM1J1TnJlWVVPeTZNcGFqdm9yUE5CQT09Cg==",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900987971"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUJlS1FhbEg1VXJwZGYzSHBybFYzY2pkR0h0bXU4WFZHRlNiWXBGbElqeHA4VW4zQ0NZRHVRUEErZHFBQkRZQzQ1VHcxSGt5ZGNkb3A0ajBGWjhlK1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2NjgxCWZpbGU6TmVocmFYdGVybV8wLjQuMF94NjRfZW4tVVMubXNpCXZlcnNpb246MC40LjAKQzR2L05lS1ZhRjV5R0ZoNzd0RHlldTZyZy9BNk1IZFNBOEZnWk5MWm9UdEY5ODVxY1ZYRXowc0dRZ0gvWG5IUG41Q2lIM04xaHNROXVQTEN4VmlIQnc9PQo=",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900990307"
+    },
+    "windows-x86_64-msi": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUJlS1FhbEg1VXJwZGYzSHBybFYzY2pkR0h0bXU4WFZHRlNiWXBGbElqeHA4VW4zQ0NZRHVRUEErZHFBQkRZQzQ1VHcxSGt5ZGNkb3A0ajBGWjhlK1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2NjgxCWZpbGU6TmVocmFYdGVybV8wLjQuMF94NjRfZW4tVVMubXNpCXZlcnNpb246MC40LjAKQzR2L05lS1ZhRjV5R0ZoNzd0RHlldTZyZy9BNk1IZFNBOEZnWk5MWm9UdEY5ODVxY1ZYRXowc0dRZ0gvWG5IUG41Q2lIM04xaHNROXVQTEN4VmlIQnc9PQo=",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900990307"
+    },
+    "windows-x86_64-nsis": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUtiNmFBZmNOTG82cFF2RmNCUzhqdllGSkxhMGZQVGRuQ0EzUEswMU1sNEc0NC9WVjhKbTNiT2lJSklQczljL1hhRlJ5d1JTUDliK1lSeWxBTjNWa3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2NjgxCWZpbGU6TmVocmFYdGVybV8wLjQuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC40LjAKenZVdVl5SnhTNVBOSWROWjQvenhySUtWTTNxVVBCQUJYTVpxaFR2dytrbGtJZzY0bVNVUlRRb3FwcUw3ZEdNd0YvMWhmTUsyY3RMajlTdENrSVJsQ2c9PQo=",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900990547"
+    },
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUpJNWhUN3kyYmU5Y25GaS9Ea2RRaVh4RjZQanYxY3EyYTdSRnBDMTNoWExSQ3cvMmNEaWlISU5LQlgrN2VGeUtGTSszTnVsSmJNZVVkZ2l5YXZvc3djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2Njg1CWZpbGU6TmVocmFYdGVybS5hcHAudGFyLmd6CXZlcnNpb246MC40LjAKV2J3NzdUdEh4eUxQaktkUnlHRDRMTmFmVFQ3YXJuaU5HRW8yWUNuN2FXNFEvZThtSkwzc2Rmc20wVC9ydlZyT0VDd0d1MnlxNXMrTk1aS3hkTlFpRFE9PQo=",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900990645"
+    },
+    "darwin-aarch64-app": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdzVJUlBxeTY3YUpJNWhUN3kyYmU5Y25GaS9Ea2RRaVh4RjZQanYxY3EyYTdSRnBDMTNoWExSQ3cvMmNEaWlISU5LQlgrN2VGeUtGTSszTnVsSmJNZVVkZ2l5YXZvc3djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTk2Njg1CWZpbGU6TmVocmFYdGVybS5hcHAudGFyLmd6CXZlcnNpb246MC40LjAKV2J3NzdUdEh4eUxQaktkUnlHRDRMTmFmVFQ3YXJuaU5HRW8yWUNuN2FXNFEvZThtSkwzc2Rmc20wVC9ydlZyT0VDd0d1MnlxNXMrTk1aS3hkTlFpRFE9PQo=",
+      "url": "https://api.github.com/repos/nehraclasses/NehraXterm/releases/assets/900990645"
+    }
+  }
+}
