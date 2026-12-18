@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -537,7 +537,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
         <div class="term-top">
           <i></i><i></i><i></i>
           <span id="termTitleTxt">student@nehra-lab: ~</span>
-          <button type="button" class="term-mode-btn" id="vmToggleBtn" title="Boot real Alpine Linux shell in browser via WebAssembly (v86)">Boot Real Linux (v86)</button>
+          <button type="button" class="term-mode-btn" id="vmToggleBtn" title="Boot real Alpine Linux shell in browser via WebAssembly (v86)">Boot x86 WASM (v86)</button>
           <span class="t-hint">Try: challenge &bull; help</span>
         </div>
         <div id="simWrap">
@@ -1203,7 +1203,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
   <div class="ai-head">
     <div class="ai-head-title">
       <b>Nehra Classes&reg; AI Assistant</b>
-      <small id="aiModeBadge">Built-in Knowledge Mode (Free)</small>
+      <small id="aiModeBadge">Nehra AI · Gemini Server</small>
     </div>
     <div class="ai-head-btns">
       <button type="button" class="ai-icon-btn" id="aiCfgBtn" title="Configure Optional Free Gemini API Key">⚙️</button>
@@ -1211,23 +1211,18 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
     </div>
   </div>
   <div class="ai-cfg" id="aiCfg">
-    <div style="font-weight:600;color:var(--navy)">AI Engine Settings (Server AI + Optional Personal Key)</div>
-    <div style="color:var(--muted)">Nehra AI uses the site's built-in Gemini backend automatically. Optionally paste your own free <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:600">Google AI Studio Key</a> below to use your personal quota.</div>
-    <div class="ai-cfg-row">
-      <input type="password" id="aiKeyInput" placeholder="Optional Personal Gemini Key (AIza...)" aria-label="Gemini API Key">
-      <button type="button" class="btn green xs" id="aiKeySave">Save</button>
-      <button type="button" class="btn xs" id="aiKeyClear">Clear</button>
-    </div>
+    <div style="font-weight:600;color:var(--navy)">Nehra AI — Secure Server Mode</div>
+    <div style="color:var(--muted)">All questions are sent to the Nehra Classes server and answered by Gemini AI. The API credential is stored server-side and is never requested in this browser.</div>
   </div>
   <div class="ai-msgs" id="aiMsgs" role="log" aria-live="polite"></div>
   <div class="ai-quick" id="aiQuick">
-    <button type="button" data-dbkey="courses" data-aiq="Show all 9 Nehra Classes® courses">All Courses (9)</button>
-    <button type="button" data-dbkey="roadmap" data-aiq="Which course should I start with?">Career Roadmap</button>
-    <button type="button" data-dbkey="schedule" data-aiq="Free live class schedule & timing?">Live Class Timing</button>
-    <button type="button" data-dbkey="selinux" data-aiq="Explain SELinux getenforce & setenforce">SELinux Commands</button>
-    <button type="button" data-dbkey="lvm" data-aiq="Explain LVM extend command">LVM Extend</button>
-    <button type="button" data-dbkey="refund" data-aiq="What is the course refund policy?">Refund Policy</button>
-    <button type="button" data-dbkey="contact" data-aiq="How to contact or book Mock Interview / Podcast?">Contact &amp; Mock Interview</button>
+    <button type="button" data-aiq="Show all 9 Nehra Classes® courses">All Courses (9)</button>
+    <button type="button" data-aiq="Which course should I start with?">Career Roadmap</button>
+    <button type="button" data-aiq="Free live class schedule & timing?">Live Class Timing</button>
+    <button type="button" data-aiq="Explain SELinux getenforce & setenforce">SELinux Commands</button>
+    <button type="button" data-aiq="Explain LVM extend command">LVM Extend</button>
+    <button type="button" data-aiq="What is the course refund policy?">Refund Policy</button>
+    <button type="button" data-aiq="How to contact or book Mock Interview / Podcast?">Contact &amp; Mock Interview</button>
   </div>
   <form class="ai-form" id="aiForm" autocomplete="off">
     <input type="text" id="aiInput" placeholder="Ask about courses, Linux, DevOps..." required aria-label="Ask AI Assistant">
@@ -1447,7 +1442,7 @@ var I18N={
     pol6_h:'6. अपवाद',pol6_p:'चिकित्सा आपातकाल या अप्रत्याशित व्यक्तिगत परिस्थितियों में दस्तावेज़ सत्यापन के आधार पर रिफंड पर विचार किया जा सकता है।',
     pol7_h:'7. नीति में परिवर्तन',pol7_p:'हमारी रिफंड पॉलिसी बिना पूर्व सूचना के परिवर्तन के अधीन है। कोई भी अपडेट आधिकारिक वेबसाइट या ईमेल द्वारा सूचित किया जाएगा।',
     pol8_h:'8. संपर्क जानकारी',pol8_p:'रिफंड संबंधी सहायता के लिए nehraclasses@gmail.com पर ईमेल करें या WhatsApp (+91-9410219232) पर संपर्क करें।',
-    pol_note:'हमारे कोर्सेज में नामांकन करके आप इस रिफंड पॉलिसी की शर्तों से सहमत होते होते हैं। दुरुपयोग या धोखाधड़ी की स्थिति में रिफंड अस्वीकार करने का अधिकार सुरक्षित है। Nehra Classes® चुनने के लिए धन्यवाद।',
+    pol_note:'हमारे कोर्सेज में नामांकन करके आप इस रिफंड पॉलिसी की शर्तों से सहमत होते हैं। दुरुपयोग या धोखाधड़ी की स्थिति में रिफंड अस्वीकार करने का अधिकार सुरक्षित है। Nehra Classes® चुनने के लिए धन्यवाद।',
     btn_req_ref:'रिफंड का अनुरोध करें',btn_close:'बंद करें',
     tt_all:'सभी टूल्स (9)',tt_linux:'Linux और परमिशन',tt_devops:'DevOps और वैलिडेटर',tt_git:'Git विज़ुअलाइज़र',tt_yt:'YouTube और नोट्स इंडेक्स',
     perm_h:'Linux chmod, chown और umask कैलकुलेटर',perm_p:'ऑक्टल/सिंबॉलिक परमिशन जनरेट करने और umask के साथ नई फ़ाइल/डायरेक्टरी की डिफ़ॉल्ट परमिशन देखने के लिए चेकबॉक्स चुनें।',
@@ -3435,7 +3430,11 @@ function startBuiltInPosixShell(){
         function vmFocus(){try{vmEmulator.keyboard_set_status(true)}catch(e){}vmKey.focus({preventScroll:true})}
         vmWrapEl.addEventListener('pointerdown',function(){setTimeout(vmFocus,0)});
         vmKey.addEventListener('input',function(){vmKey.value=''});
-        setInterval(function(){vmScr.scrollTop=vmScr.scrollHeight},400);
+        var vmUserScrolledUp=false;
+        vmScr.addEventListener('scroll',function(){
+          vmUserScrolledUp=(vmScr.scrollHeight-vmScr.scrollTop-vmScr.clientHeight)>36;
+        });
+        setInterval(function(){if(!vmUserScrolledUp)vmScr.scrollTop=vmScr.scrollHeight;},400);
         vmFocus();
       }).catch(function(err){
         isoBtn.textContent='Using POSIX Shell';
@@ -3463,7 +3462,7 @@ if(vmBtn){
       simWrap.style.display='none';
       if(simChips)simChips.style.display='none';
       vmWrap.style.display='block';
-      $('termTitleTxt').textContent='root@alpine-vm: ~ (Real x86 Linux)';
+      $('termTitleTxt').textContent='root@alpine-vm: ~ (x86 WASM v86)';
       vmBtn.textContent='Back to Simulated Lab';
       vmBtn.classList.add('vm-active');
       bootRealLinuxVM();
@@ -3472,7 +3471,7 @@ if(vmBtn){
       simWrap.style.display='block';
       if(simChips)simChips.style.display='flex';
       $('termTitleTxt').textContent='student@nehra-lab: ~';
-      vmBtn.textContent='Boot Real Linux (v86)';
+      vmBtn.textContent='Boot x86 WASM (v86)';
       vmBtn.classList.remove('vm-active');
       if(inp)inp.focus();
     }
@@ -3487,7 +3486,7 @@ function refreshAiMode(){
     if(aiBadge)aiBadge.textContent='Personal Gemini API Active ✨';
     if(aiKeyInp)aiKeyInp.value=userGeminiKey;
   }else{
-    if(aiBadge)aiBadge.textContent='Nehra AI Live + Knowledge Mode';
+    if(aiBadge)aiBadge.textContent='Nehra AI · Gemini Server';
   }
 }
 refreshAiMode();
@@ -3503,9 +3502,19 @@ function appendAiMsg(htmlText,who){
   return d;
 }
 
+/* Language of the user's QUESTION (not the website toggle): 'hi' | 'hinglish' | 'en' */
+function aiQuestionLang(q){
+  var t=String(q||'');
+  if(/[\u0900-\u097f]/.test(t))return 'hi';
+  var hw=['kya','hai','hain','kaise','kyu','kyun','kyon','mujhe','mera','meri','mere','batao','bata','karo','karna','kare','nahi','nhi','aur','kaun','kahan','kab','kitna','kitne','chahiye','samjhao','samjha','hota','hoga','sakta','sakte','toh','bhi','ko','ka','ki','ke','hum','aap','tum','wala','wali','liye','matlab','seekhna','sikhna'];
+  var hits=0;
+  t.toLowerCase().split(/[^a-z]+/).forEach(function(w){if(w&&hw.indexOf(w)!==-1)hits++;});
+  return hits>=2?'hinglish':'en';
+}
+
 function searchLocalKnowledgeDB(q){
   var s=q.toLowerCase().trim();
-  var isHi=curLang==='hi';
+  var isHi=aiQuestionLang(q)!=='en';
 
   // 1. Founder / About / Mission / Motto
   if(/\b(founder|vikas|nehra|about|mission|vision|motto|modinagar|history|est|2018)\b/.test(s)){
@@ -3542,27 +3551,49 @@ function searchLocalKnowledgeDB(q){
       :'<strong>Portal, Apps &amp; Support:</strong><br>&bull; Web Login: <a href="'+LOGIN+'" target="_blank" rel="noopener">Student Portal</a><br>&bull; Android App: <a href="'+ANDROID+'" target="_blank" rel="noopener">Google Play</a> | iOS: Classplus<br>&bull; For 1-on-1 Mock Interviews, Podcast, or batch details, message on WhatsApp: <a href="'+WA+'" target="_blank" rel="noopener">+91 94102 19232</a>';
   }
 
-  // 6. Search Courses Database (`C` array) with relevance scoring
-  var stopWords=['what','how','explain','tell','course','courses','training','about','give','show','the','and','for','with','kaise','kya','hai','mein','me','please','help','need','want','details','syllabus'];
-  var cleanTokens=s.replace(/[?.,!()/]/g,' ').split(/\s+/).filter(function(w){return w.length>=2&&stopWords.indexOf(w)===-1});
+  // 6. Linux command topics must be resolved before course matching.
+  // This prevents generic syllabus words such as "command" or "extend"
+  // from accidentally returning an unrelated course.
+  if (/\b(lvm|logical volume manager|lvextend|lvresize|lvdisplay|vgextend|pvcreate|lvcreate)\b/.test(s)) {
+    return '<strong>LVM Extend (Logical Volume Manager):</strong><br>'
+      + 'First identify the volume group and logical volume:<pre>sudo lvs\nsudo vgs\nsudo pvs</pre>'
+      + 'To add 5 GB to the logical volume and resize its filesystem:<pre>sudo lvextend -r -L +5G /dev/&lt;VG_NAME&gt;/&lt;LV_NAME&gt;</pre>'
+      + 'Replace <code>&lt;VG_NAME&gt;</code> and <code>&lt;LV_NAME&gt;</code> with the names shown by <code>lvs</code>. '
+      + '<code>-L +5G</code> adds 5 GB (it does not set the total size to 5 GB), and <code>-r</code> also resizes the filesystem. '
+      + 'Verify with:<pre>sudo lvs\ndf -h</pre>';
+  }
+
+  if (/\b(selinux|getenforce|setenforce|sestatus|restorecon)\b/.test(s)) {
+    return '<strong>SELinux Quick Guide:</strong><br>'
+      + 'Check the current mode:<pre>getenforce\nsestatus</pre>'
+      + 'Temporarily switch to permissive mode (runtime only):<pre>sudo setenforce 0</pre>'
+      + 'Switch back to enforcing mode:<pre>sudo setenforce 1</pre>'
+      + '<code>setenforce</code> does not make the change persistent across reboot. '
+      + 'Use <code>restorecon</code> to restore default file security contexts when required.';
+  }
+
+  // 7. Search Courses Database (`C` array) with relevance scoring
+  // Ignore common question words so they cannot create accidental substring matches.
+  var stopWords=['what','who','whom','whose','which','when','where','why','how','is','are','was','were','am','be','been','being','do','does','did','the','a','an','and','or','of','to','in','on','at','for','from','with','about','tell','explain','give','show','please','help','need','want','me','my','your','you','we','they','he','she','it','this','that','these','those','course','courses','training','details','syllabus','kaise','kya','hai','hain','mein','ke','ki','ka'];
+  var cleanTokens=s.replace(/[^a-z0-9\u0900-\u097f]+/gi,' ').split(/\s+/).filter(function(w){return w.length>=3&&stopWords.indexOf(w)===-1});
 
   if(/\b(all courses|list courses|how many courses|available courses|kaun se course)\b/.test(s)||(cleanTokens.length===0&&/\b(course|courses|syllabus)\b/.test(s))){
     return '<strong>Nehra Classes&reg; Core Courses (9):</strong><br>'+C.map(function(c){return '&bull; <a href="'+c.url+'" target="_blank" rel="noopener">'+esc(isHi?c.t_hi:c.t)+'</a>'}).join('<br>');
   }
 
   var scoredCourses=C.map(function(c){
-    var score=0;
+    var titleHits=0,bodyHits=0;
     var idLow=c.id.toLowerCase();
     var titleLow=(c.t+' '+c.t_hi+' '+c.badge).toLowerCase();
     var bodyLow=(c.s+' '+c.m.join(' ')).toLowerCase();
     cleanTokens.forEach(function(tok){
-      if(idLow===tok||titleLow.indexOf(tok)!==-1)score+=5;
-      else if(bodyLow.indexOf(tok)!==-1)score+=1;
+      if(idLow===tok||titleLow.indexOf(tok)!==-1)titleHits++;
+      else if(bodyLow.indexOf(tok)!==-1)bodyHits++;
     });
-    return {c:c,score:score};
-  }).filter(function(x){return x.score>0}).sort(function(a,b){return b.score-a.score});
+    return {c:c,score:titleHits*5+bodyHits,titleHits:titleHits,bodyHits:bodyHits};
+  }).filter(function(x){return x.titleHits>=1||(x.bodyHits>=2&&x.score>=2)}).sort(function(a,b){return b.score-a.score});
 
-  if(scoredCourses.length&&(scoredCourses[0].score>=5||(scoredCourses.length===1&&scoredCourses[0].score>=2))){
+  if(cleanTokens.length&&scoredCourses.length){
     var cm=scoredCourses[0].c;
     var topMods=(isHi?cm.m_hi:cm.m).slice(0,4).map(function(m){return '&bull; '+esc(m)}).join('<br>');
     return '<strong>'+esc(isHi?cm.t_hi:cm.t)+'</strong> ('+esc(isHi?cm.f_hi:cm.f)+')<br>'+esc(isHi?cm.s_hi:cm.s)+'<br><br><strong>Syllabus Highlights:</strong><br>'+topMods+'<br><a href="'+cm.url+'" target="_blank" rel="noopener">'+(isHi?'कोर्स / प्लेलिस्ट खोलें &rarr;':'Open Course / Playlist &rarr;')+'</a>';
@@ -3571,8 +3602,8 @@ function searchLocalKnowledgeDB(q){
   // 7. Search YouTube Video & Command Notes DB (`YT_INDEX`) + Cheat-Sheet (`CHEATS`)
   var ytMatches=(typeof YT_INDEX!=='undefined'?YT_INDEX:[]).filter(function(item){
     var hay=(item.cat+' '+item.t+' '+item.t_hi+' '+item.desc+' '+item.cmd).toLowerCase();
-    var tokens=s.split(/\s+/).filter(function(w){return w.length>=3&&['what','how','explain','command','commands','example','help','the','and','for','with','kaise','kya','hai'].indexOf(w)===-1});
-    return tokens.some(function(tok){return hay.indexOf(tok)!==-1});
+    var tokens=cleanTokens.filter(function(w){return w.length>=3});
+    return tokens.length>0&&tokens.every(function(tok){return hay.indexOf(tok)!==-1});
   });
   if(ytMatches.length){
     var topYt=ytMatches.slice(0,2);
@@ -3583,8 +3614,8 @@ function searchLocalKnowledgeDB(q){
 
   var cheatMatches=(typeof CHEATS!=='undefined'?CHEATS:[]).filter(function(item){
     var hay=(item.cmd+' '+item.en+' '+item.hi).toLowerCase();
-    var tokens=s.split(/\s+/).filter(function(w){return w.length>=3&&['what','how','explain','command','commands','the','and','for','with','kaise','kya','hai'].indexOf(w)===-1});
-    return tokens.some(function(tok){return hay.indexOf(tok)!==-1});
+    var tokens=cleanTokens.filter(function(w){return w.length>=3});
+    return tokens.length>0&&tokens.every(function(tok){return hay.indexOf(tok)!==-1});
   });
   if(cheatMatches.length){
     return cheatMatches.slice(0,2).map(function(item){
@@ -3628,17 +3659,63 @@ async function askServerAiProxy(promptText){
     method:'POST',
     credentials:'same-origin',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({prompt:promptText,lang:curLang,context:buildDynamicSiteContext()})
+    body:JSON.stringify({prompt:promptText,lang:aiQuestionLang(promptText),context:buildDynamicSiteContext()})
   });
-  if(!res.ok)throw new Error('Proxy HTTP '+res.status);
-  var data=await res.json();
-  if(!data||!data.ok||!data.reply)throw new Error((data&&data.error)||'Proxy unavailable');
+  var data=null;
+  try{data=await res.json();}catch(e){}
+  if(!res.ok||!data||!data.ok||!data.reply){
+    var detail=(data&&data.error)||('Proxy HTTP '+res.status);
+    if(data&&data.provider_http_code){
+      detail+=' | Gemini HTTP '+data.provider_http_code;
+    }
+    if(data&&data.provider_message){
+      detail+=' | '+String(data.provider_message).slice(0,300);
+    }
+    if(data&&data.curl_errno){
+      detail+=' | cURL errno '+data.curl_errno;
+    }
+    throw new Error(detail);
+  }
   return formatAiMarkdown(data.reply);
 }
 
+async function handleAiSubmit(text){
+  text=String(text||'').trim();
+  if(!text)return;
+  appendAiMsg(text,'usr');
+
+  var waitEl=appendAiMsg('<em>Searching Nehra Classes Knowledge DB...</em>','bot');
+
+  // First use the website's built-in Knowledge DB. This works even when
+  // the Gemini API or the hosting server's outbound connection is unavailable.
+  try{
+    var localReply=searchLocalKnowledgeDB(text);
+    if(localReply){
+      waitEl.innerHTML=localReply;
+      if(aiMsgs)aiMsgs.scrollTop=aiMsgs.scrollHeight;
+      return;
+    }
+  }catch(dbErr){
+    console.error('Nehra AI local Knowledge DB error:',dbErr);
+  }
+
+  // Only questions not covered by the local DB are sent to Gemini.
+  waitEl.innerHTML='<em>Knowledge DB match not found. Connecting to Nehra AI Gemini Server...</em>';
+  try{
+    waitEl.innerHTML=await askServerAiProxy(text);
+  }catch(err){
+    console.error('Nehra AI server error:',err);
+    waitEl.innerHTML='<strong>Gemini is temporarily unavailable.</strong><br>'
+      +'<small>'+esc(err.message||String(err))+'</small><br><br>'
+      +'<strong>Meanwhile, Nehra Classes can help with:</strong><br>'
+      +builtInFallbackNote();
+  }
+  if(aiMsgs)aiMsgs.scrollTop=aiMsgs.scrollHeight;
+}
+
 async function askGeminiDirect(promptText){
-  var sysPrompt='You are the official AI Study Assistant for Nehra Classes®. Always prioritize the official Nehra Classes database facts provided below when answering questions about courses, links, schedules, founder, or policies. For general Linux, Networking, Cloud, and DevOps technical questions, give concise, accurate, practical answers with commands. Reply in the same language (Hindi, Hinglish, or English) the user uses.\n\n'+buildDynamicSiteContext();
-  var models=['gemini-2.5-flash','gemini-3.5-flash-lite'];
+  var sysPrompt='You are the official AI Study Assistant for Nehra Classes®. Always prioritize the official Nehra Classes database facts provided below when answering questions about courses, links, schedules, founder, or policies. For general Linux, Networking, Cloud, and DevOps technical questions, give concise, accurate, practical answers with commands. REPLY LANGUAGE RULE: reply strictly in the language of the user\'s question: '+({hi:'Hindi (Devanagari)',hinglish:'Hinglish (Roman script)',en:'English only, with no Hindi or Hinglish words'}[aiQuestionLang(promptText)])+'. The database context below may contain Hindi text; it must not change your reply language. Technical terms and commands stay in English.\n\n'+buildDynamicSiteContext();
+  var models=['gemini-3.5-flash-lite'];
   var lastErr=null;
   for(var i=0;i<models.length;i++){
     var endpoint='https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent?key='+encodeURIComponent(userGeminiKey);
@@ -3661,7 +3738,7 @@ async function askGeminiDirect(promptText){
 }
 
 function getPresetDbReply(dbKey,text){
-  var isHi=curLang==='hi';
+  var isHi=aiQuestionLang(text)!=='en';
   if(dbKey==='courses'){
     return '<strong>Nehra Classes&reg; Core Courses (9):</strong><br>'+C.map(function(c){return '&bull; <a href="'+c.url+'" target="_blank" rel="noopener">'+esc(isHi?c.t_hi:c.t)+'</a>'}).join('<br>');
   }
@@ -3694,37 +3771,12 @@ function getPresetDbReply(dbKey,text){
   return searchLocalKnowledgeDB(text)||builtInFallbackNote();
 }
 
-async function handleAiSubmit(text,dbKey){
-  if(!text.trim())return;
-  appendAiMsg(text,'usr');
-
-  // Rule 1: If user clicked a quick option button (`dbKey`), answer strictly from Built-in Database!
-  if(dbKey){
-    appendAiMsg(getPresetDbReply(dbKey,text),'bot');
-    return;
-  }
-
-  // Rule 2: If user typed a custom question in the chat input, ALWAYS use Live Gemini AI!
-  var waitEl=appendAiMsg('<em>Thinking with Nehra AI...</em>','bot');
-  try{
-    if(userGeminiKey){
-      waitEl.innerHTML=await askGeminiDirect(text);
-    }else{
-      waitEl.innerHTML=await askServerAiProxy(text);
-    }
-  }catch(err){
-    var offlineDb=searchLocalKnowledgeDB(text);
-    waitEl.innerHTML=offlineDb||builtInFallbackNote();
-  }
-  if(aiMsgs)aiMsgs.scrollTop=aiMsgs.scrollHeight;
-}
-
 if(aiFab&&aiBox){
   aiFab.onclick=function(){
     var open=aiBox.classList.toggle('open');
     aiFab.setAttribute('aria-expanded',open);
     if(open&&aiMsgs&&!aiMsgs.children.length){
-      appendAiMsg('Namaste! 👋 Welcome to <strong>Nehra Classes&reg; AI Assistant</strong>. Ask me about courses, Linux/DevOps commands, or click <strong>⚙️</strong> to connect your free Gemini API key!','bot');
+      appendAiMsg('Namaste! 👋 Welcome to <strong>Nehra Classes&reg; AI Assistant</strong>. Ask me about courses, Linux/DevOps commands, Nehra AI uses the secure Gemini server.','bot');
     }
     if(open&&$('aiInput'))$('aiInput').focus();
   };
@@ -3740,10 +3792,10 @@ if($('aiKeySave'))$('aiKeySave').onclick=function(){
 if($('aiKeyClear'))$('aiKeyClear').onclick=function(){
   userGeminiKey='';if(aiKeyInp)aiKeyInp.value='';
   refreshAiMode();
-  appendAiMsg('Switched back to Built-in Knowledge Mode.','bot');
+  appendAiMsg('Switched back to Nehra AI · Gemini Server.','bot');
 };
 if($('aiQuick'))$('aiQuick').addEventListener('click',function(e){
-  var b=e.target.closest('[data-aiq]');if(b)handleAiSubmit(b.getAttribute('data-aiq'),b.getAttribute('data-dbkey')||'preset');
+  var b=e.target.closest('[data-aiq]');if(b)handleAiSubmit(b.getAttribute('data-aiq'));
 });
 if($('aiForm'))$('aiForm').addEventListener('submit',function(e){
   e.preventDefault();

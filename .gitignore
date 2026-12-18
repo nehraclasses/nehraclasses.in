@@ -18,3 +18,7 @@ visits_count.txt
 *.log
 *.tmp
 *.bak
+
+# Private AI credentials
+/private/ai-config.php
+/private/ai-rate-limit.json
