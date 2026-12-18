@@ -1,0 +1,2 @@
+d8d0f1c7d5021daa99120f5bb7ccabf77be7861b5a78ca8b9ccf6f1509fb40e4  NehraXterm_0.3.0_aarch64.dmg
+5fe3e938732b2a2fffac5a1d5e4e98752647fffc182803659ddb42740953d261  NehraXterm-0.3.0-macos.app.zip

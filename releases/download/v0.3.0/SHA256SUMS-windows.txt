@@ -1,0 +1,2 @@
+0439995ec4a04bb4f7a1ae3dfed968485588f7dd7ab7580d027b76a16b99b616 *NehraXterm_0.3.0_x64-setup.exe
+593a2eb06d8390c6f6ac3d900247709c0ff0e5b119f7533dd9f5085addfb569a *NehraXterm_0.3.0_x64_en-US.msi
