@@ -1,120 +1,35 @@
-\# Nehra Classes® — Official Website \& NehraXterm Releases
+# Nehra Classes® — Official Website
 
+Copyright © 2027 Nehra Classes. Official website and NehraXterm release-download metadata.
 
+## Website
 
-Official website repository for \*\*Nehra Classes®\*\* (\*Igniting The Minds\*), founded by \*\*Vikas Nehra\*\* (M.Tech, B.Tech) in Modinagar, Uttar Pradesh, India. This repository hosts the web portal source files along with compiled \*\*NehraXterm v0.1.0\*\* desktop installers for Windows, Linux, and macOS.
+The site is a bilingual (English/Hindi) static HTML/CSS/JavaScript application with PHP endpoints for the optional AI assistant and visitor counter. The interactive practice terminal, course catalogue, roadmaps, calculators, quizzes and knowledge-base assistant are implemented in `index.html`.
 
+## Deployment
 
+1. Upload the repository contents to the website document root.
+2. Use a PHP-enabled host with cURL and mbstring enabled for the live AI proxy.
+3. Copy `config.example.php` to `config.php` on the server only. Set a valid Gemini API key and two independent long random secrets. Never commit `config.php`. Alternatively set `NEHRA_GEMINI_API_KEY` and `NEHRA_RATE_LIMIT_SECRET` in the hosting environment.
+4. Ensure PHP can write `ai_ratelimit.json`, `visits_count.txt`, `visits_ips.json`, and `.counter_secret`. The `.htaccess` rules deny public reads of these files on Apache-compatible hosting. If the host does not support `.htaccess`, move runtime data outside the web root or configure equivalent access restrictions before enabling the endpoints.
+5. Confirm HTTPS is enabled. The AI proxy verifies TLS certificates and does not accept browser-provided context as system instructions.
 
-\- \*\*Website:\*\* \[https://nehraclasses.in](https://nehraclasses.in)
+## AI assistant configuration
 
-\- \*\*Learning Portal:\*\* \[https://www.nehraclasses.com](https://www.nehraclasses.com)
+The AI endpoint accepts POST requests only. The server-side API key is never sent to the browser. User-supplied personal API keys are kept in page memory only and are not written to `localStorage`; they are cleared on reload. The endpoint rate-limits requests using a locked file. By default, it uses `REMOTE_ADDR`; do not enable forwarded-IP headers unless your reverse proxy is explicitly trusted and configured.
 
-\- \*\*YouTube:\*\* \[@NehraClasses](https://www.youtube.com/@NehraClasses)
+## NehraXterm downloads
 
-\- \*\*Contact:\*\* nehraclasses@gmail.com | +91 94102 19232
+`downloads.json` is the live download manifest. It is kept in sync with the embedded offline fallback in `index.html`. The repository currently contains published v0.3.0 installers; the website does not advertise v0.4.0 until matching release artifacts and verified checksums have actually been published. Download URLs point to GitHub Releases.
 
+## Security and privacy notes
 
+- Keep `config.php`, `.counter_secret`, `ai_ratelimit.json`, and visitor IP-hash data private.
+- Runtime visitor hashes use HMAC with a private secret; raw IP addresses are not stored by this code.
+- Forwarded client-IP headers are not trusted by default.
+- The site still uses inline JavaScript and styles, so a strict Content-Security-Policy requires a separate nonce/hash migration and is not enabled by this patch.
+- Review third-party scripts, embeds, and all dynamic HTML sinks before adding untrusted content.
 
-\---
+## Release verification
 
-
-
-\## Website Features
-
-
-
-\- \*\*Bilingual Support:\*\* Instant English / Hindi (`EN` / `हिन्दी`) toggle across all sections.
-
-\- \*\*Dark \& Light Themes:\*\* Persistent theme switcher stored in `localStorage`.
-
-\- \*\*Interactive Practice Terminal:\*\* Simulated Linux/DevOps lab shell with guided challenges (`challenge`, `lab2`), flag submission, and an optional browser-based Alpine POSIX Virtual File System (55+ commands + v86 WebAssembly boot).
-
-\- \*\*Interactive Lab Tools Hub:\*\*
-
-&#x20; - Linux `chmod`, `chown` \& `umask` Calculator
-
-&#x20; - IPv4 Subnetting \& CIDR Calculator
-
-&#x20; - Crontab Schedule Generator \& Explainer
-
-&#x20; - YAML, Dockerfile \& Kubernetes Manifest Linter
-
-&#x20; - Interactive Git Branching Visualizer (`merge`, `rebase`, `cherry-pick`, `reset`)
-
-&#x20; - Course Recommendation Wizard \& Searchable Command Cheat-Sheet
-
-&#x20; - YouTube Video \& Command Notes Search Index
-
-\- \*\*Courses \& Roadmaps:\*\* 9 structured courses across Computer Networking, Enterprise Linux (RHCSA v10), Ansible, Linux Servers, AWS SAA, Podman, Docker, Kubernetes (CKA), and Git/GitHub with syllabus modals and career roadmaps.
-
-\- \*\*Downloads Center:\*\* Dynamically reads `downloads.json` to display OS-aware installer cards, file sizes, SHA-256 checksums, and direct download links.
-
-\- \*\*AI Study Assistant:\*\* Built-in knowledge base with optional live Gemini backend / personal API key support.
-
-\- \*\*Community \& Policy:\*\* Live class countdown (Mon/Wed/Fri, 9:30 PM IST), testimonials, Podcast/Mock Interview forms, Quiz modal, and Refund Policy modal.
-
-
-
-\---
-
-
-
-\## NehraXterm v0.1.0 Downloads
-
-
-
-All installers are stored in `releases/download/v0.1.0/` and indexed by `downloads.json`:
-
-
-
-| Platform | File | Size |
-
-| :--- | :--- | :--- |
-
-| Windows (NSIS Setup) | `nehraxterm\_0.1.0\_x64-setup.exe` | 4.0 MB |
-
-| Windows (MSI Installer) | `nehraxterm\_0.1.0\_x64\_en-US.msi` | 5.0 MB |
-
-| Linux (Debian / Ubuntu) | `nehraxterm\_0.1.0\_amd64.deb` | 6.3 MB |
-
-| Linux (Fedora / RHEL) | `nehraxterm-0.1.0-1.x86\_64.rpm` | 6.3 MB |
-
-| macOS (Apple Silicon) | `nehraxterm\_0.1.0\_aarch64.dmg` | 5.3 MB |
-
-| macOS (App Archive) | `NehraXterm-0.1.0.app.zip` | 5.0 MB |
-
-
-
-\---
-
-
-
-\## Repository Structure
-
-
-
-```text
-
-nehraclasses.in/
-
-├── index.html          # Main bilingual website
-
-├── downloads.json      # Installer metadata \& download URLs
-
-├── logo.png            # Nehra Classes® brand logo
-
-├── vikas-nehra.png     # Founder portrait
-
-├── releases/
-
-│   └── download/
-
-│       └── v0.1.0/     # Compiled NehraXterm installers (Win / Linux / macOS)
-
-├── LICENSE             # Proprietary All Rights Reserved license
-
-├── README.md           # Project documentation
-
-└── .gitignore          # Ignored local/editor/temp files
-
+Run `php -l ai.php` and `php -l counter.php` on a PHP host. Test the site over HTTPS, confirm the AI endpoint returns a controlled configuration error until configured, and verify that private runtime files return HTTP 403/404.

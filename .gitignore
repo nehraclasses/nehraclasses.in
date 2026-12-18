@@ -1,20 +1,20 @@
-```gitignore
-# OS & System files
+# OS / editor
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Editor & IDE directories
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Logs & temporary files
+# Runtime data and secrets (never commit)
+.env
+.env.*
+config.php
+.counter_secret
+ai_ratelimit.json
+visits_ips.json
+visits_count.txt
 *.log
 *.tmp
 *.bak
-
-# Local environment / secrets
-.env
-.env.local

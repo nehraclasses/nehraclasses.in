@@ -1135,7 +1135,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
       </ul></div>
     </div>
     <div class="copy">
-      <span>&copy; <span id="yr">2026</span> Nehra Classes®. All rights reserved.</span>
+      <span>&copy; <span id="yr">2027</span> Nehra Classes®. All rights reserved.</span>
       <span class="vc-badge" title="Live website visitor counter"><i></i><span data-i18n="visitors_lbl">Visitors</span>: <b id="vc-foot">0</b></span>
       <span>शिक्षा व्यापार नहीं सेवा है</span>
     </div>
@@ -1241,7 +1241,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
 var YT='https://www.youtube.com/@NehraClasses',PORTAL='https://www.nehraclasses.com',LOGIN='https://web.nehraclasses.com/login?orgCode=ljeizx',MAIL='nehraclasses@gmail.com',TEL='+91 94102 19232';
 var WA='https://api.whatsapp.com/send?phone=919410219232&text=Hi%20Nehra%20Classes',TG='https://t.me/NehraClasses',GH='https://github.com/nehraclasses',LI='https://www.linkedin.com/company/nehraclasses/',TW='https://twitter.com/nehraclasses/',FB='https://facebook.com/nehraclasses/',IG='https://www.instagram.com/nehraclasses/',ANDROID='https://play.google.com/store/apps/details?id=co.ted.thevn',IOS='https://apps.apple.com/us/app/classplus/id1324522260',ALL=PORTAL+'/courses';
 var LK={youtube:YT,whatsapp:WA,telegram:TG,github:GH,linkedin:LI,twitter:TW,x:TW,facebook:FB,instagram:IG};
-var yrEl=document.getElementById('yr');if(yrEl)yrEl.textContent=new Date().getFullYear();
+var yrEl=document.getElementById('yr');if(yrEl)yrEl.textContent='2027';
 var $=function(i){return document.getElementById(i)};
 
 function openModalSafe(d){
@@ -3481,8 +3481,7 @@ if(vmBtn){
 
 /* ---------- 7. Smart AI Study Assistant (Server ai.php Proxy + Optional User Gemini Key + Built-in KB) ---------- */
 var aiFab=$('aiFab'),aiBox=$('aiBox'),aiMsgs=$('aiMsgs'),aiCfg=$('aiCfg'),aiKeyInp=$('aiKeyInput'),aiBadge=$('aiModeBadge');
-var userGeminiKey='';
-try{userGeminiKey=localStorage.getItem('nc_gemini_key')||''}catch(e){}
+var userGeminiKey=''; // Personal API keys are memory-only; they are never persisted in browser storage.
 function refreshAiMode(){
   if(userGeminiKey){
     if(aiBadge)aiBadge.textContent='Personal Gemini API Active ✨';
@@ -3734,14 +3733,12 @@ if($('aiCloseBtn'))$('aiCloseBtn').onclick=function(){aiBox.classList.remove('op
 if($('aiCfgBtn'))$('aiCfgBtn').onclick=function(){if(aiCfg)aiCfg.classList.toggle('open')};
 if($('aiKeySave'))$('aiKeySave').onclick=function(){
   userGeminiKey=(aiKeyInp.value||'').trim();
-  try{localStorage.setItem('nc_gemini_key',userGeminiKey)}catch(e){}
   refreshAiMode();
   if(aiCfg)aiCfg.classList.remove('open');
   appendAiMsg(userGeminiKey?'✅ Free Gemini API key saved in your browser! Ask any Linux or DevOps question now.':'Cleared API key. Switched to Built-in Knowledge Mode.','bot');
 };
 if($('aiKeyClear'))$('aiKeyClear').onclick=function(){
   userGeminiKey='';if(aiKeyInp)aiKeyInp.value='';
-  try{localStorage.removeItem('nc_gemini_key')}catch(e){}
   refreshAiMode();
   appendAiMsg('Switched back to Built-in Knowledge Mode.','bot');
 };
@@ -3794,7 +3791,7 @@ function renderDownloads(){
     var soon=!!f.coming_soon;
     var rec=!soon&&!recDone&&os===platform;
     if(rec)recDone=true;
-    var isExt=/^https?:\/\//i.test(f.url);
+    var safeUrl='';try{var parsedUrl=new URL(String(f.url),location.href);if(parsedUrl.protocol==='https:')safeUrl=parsedUrl.href;}catch(e){}if(!safeUrl)return '';var isExt=/^https:\/\//i.test(safeUrl);
     return '<div class="dl-card'+(rec?' rec':'')+(soon?' soon':'')+'">'
       +'<div class="dl-top"><span class="dl-ico">'+(DL_ICON[platform==='linux'?'linux':(platform==='macos'?'macos':'windows')])+'</span>'
       +'<span class="dl-badge">.'+dlEsc(ext)+'</span>'
@@ -3804,7 +3801,7 @@ function renderDownloads(){
       +'<p class="dl-info">'+plat+(f.size?' &middot; '+d.dl_size+': '+dlEsc(f.size):'')+'</p>'
       +(f.sha256?'<p class="dl-sha">SHA-256: '+dlEsc(f.sha256)+'</p>':'')
       +(soon?'<span class="btn dl-disabled" aria-disabled="true">'+d.dl_soon+'</span>'
-        :'<a class="btn green" href="'+dlEsc(f.url)+'"'+(isExt?' target="_blank" rel="noopener"':' download')+'>&#11015; '+d.dl_btn+'</a>')
+        :'<a class="btn green" href="'+dlEsc(safeUrl)+'"'+(isExt?' target="_blank" rel="noopener"':' download')+'>&#11015; '+d.dl_btn+'</a>')
       +'</div>';
   }).join('');
 }

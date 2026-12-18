@@ -1,67 +1,54 @@
 <?php
-// Nehra Classes® — Accurate Unique Visitor Counter (Starts from 0)
-// Upload this file alongside index.html on InfinityFree
+declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('X-Content-Type-Options: nosniff');
 
 $countFile = __DIR__ . '/visits_count.txt';
-$logFile   = __DIR__ . '/visits_ips.json';
-
-// Initialize count file at 0 if it does not exist
-if (!file_exists($countFile)) {
-    @file_put_contents($countFile, "0", LOCK_EX);
+$logFile = __DIR__ . '/visits_ips.json';
+$secret = (string)(getenv('NEHRA_COUNTER_SECRET') ?: '');
+$configFile = __DIR__ . '/config.php';
+if (is_file($configFile)) {
+    $cfg = require $configFile;
+    if (is_array($cfg)) $secret = (string)($cfg['counter_secret'] ?? $secret);
+}
+// Persist a random private secret when hosting environment variables are unavailable.
+if ($secret === '') {
+    $secretFile = __DIR__ . '/.counter_secret';
+    if (is_file($secretFile)) $secret = trim((string)@file_get_contents($secretFile));
+    if ($secret === '') {
+        try { $secret = bin2hex(random_bytes(32)); } catch (Throwable $e) { $secret = hash('sha256', uniqid('', true) . microtime(true)); }
+        @file_put_contents($secretFile, $secret, LOCK_EX);
+        @chmod($secretFile, 0600);
+    }
 }
 
 $fp = @fopen($countFile, 'c+');
-if (!$fp) {
-    echo json_encode(['count' => 0, 'error' => 'Storage unavailable']);
-    exit;
-}
-
-flock($fp, LOCK_EX);
-$raw = stream_get_contents($fp);
-$count = max(0, (int)trim($raw));
-
+if (!$fp) { http_response_code(503); echo json_encode(['count' => 0, 'error' => 'Storage unavailable']); exit; }
+if (!flock($fp, LOCK_EX)) { fclose($fp); http_response_code(503); echo json_encode(['count' => 0, 'error' => 'Storage unavailable']); exit; }
+rewind($fp);
+$count = max(0, (int)trim((string)stream_get_contents($fp)));
 $isHit = isset($_GET['hit']) && $_GET['hit'] === '1';
-$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
 $isBot = ($ua === '' || preg_match('/bot|crawl|spider|slurp|curl|wget|python|headless|monitor|lighthouse/i', $ua));
-
 if ($isHit && !$isBot) {
-    $ip = $_SERVER['HTTP_CF_CONNECTING_IP']
-        ?? $_SERVER['HTTP_X_FORWARDED_FOR']
-        ?? $_SERVER['REMOTE_ADDR']
-        ?? 'unknown';
-    $ip = trim(explode(',', $ip)[0]);
-    $ipHash = hash('sha256', $ip . '_nehra_salt_2026');
-
+    // Do not trust X-Forwarded-For / CF-Connecting-IP unless a trusted proxy is configured.
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    $hash = hash_hmac('sha256', $ip, $secret);
     $now = time();
-    $daySeconds = 86400;
     $ips = [];
-
-    if (file_exists($logFile)) {
-        $decoded = json_decode((string)@file_get_contents($logFile), true);
-        if (is_array($decoded)) {
-            foreach ($decoded as $k => $ts) {
-                if (($now - (int)$ts) < $daySeconds) {
-                    $ips[$k] = (int)$ts;
-                }
-            }
-        }
+    $raw = @file_get_contents($logFile);
+    $decoded = json_decode($raw === false ? '' : $raw, true);
+    if (is_array($decoded)) {
+        foreach ($decoded as $key => $ts) if (($now - (int)$ts) < 86400) $ips[$key] = (int)$ts;
     }
-
-    // Count only 1 visit per unique IP per 24 hours
-    if (!isset($ips[$ipHash])) {
+    if (!isset($ips[$hash])) {
         $count++;
-        $ips[$ipHash] = $now;
-        ftruncate($fp, 0);
-        rewind($fp);
-        fwrite($fp, (string)$count);
-        fflush($fp);
-        @file_put_contents($logFile, json_encode($ips), LOCK_EX);
+        $ips[$hash] = $now;
+        rewind($fp); ftruncate($fp, 0); fwrite($fp, (string)$count); fflush($fp);
+        $tmp = $logFile . '.tmp';
+        if (@file_put_contents($tmp, json_encode($ips), LOCK_EX) !== false) @rename($tmp, $logFile);
     }
 }
-
-flock($fp, LOCK_UN);
-fclose($fp);
-
+flock($fp, LOCK_UN); fclose($fp);
 echo json_encode(['count' => $count]);
