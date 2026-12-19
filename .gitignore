@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Runtime data and secrets (never commit)
+.env
+.env.*
+config.php
+.counter_secret
+ai_ratelimit.json
+visits_ips.json
+visits_count.txt
+*.log
+*.tmp
+*.bak
+
+# Private AI credentials
+/private/ai-config.php
+/private/ai-rate-limit.json
