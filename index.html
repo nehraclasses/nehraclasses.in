@@ -194,7 +194,7 @@ nav.main a:hover{color:var(--green-d)}
 .term-mode-btn:hover{background:#6BEA58;color:#070B34}
 .term-mode-btn.vm-active{background:#EAB308;border-color:#FDE047;color:#070B34}
 .term-top .t-hint{margin-left:8px}
-#vmWrap{display:none;background:#000;padding:8px 10px;height:368px;overflow:hidden;position:relative}
+#vmWrap{display:none;background:#000;padding:0;height:368px;overflow:hidden;position:relative;flex-direction:column;}
 #vmScreen{white-space:pre;font:13px/1.15 var(--mono);color:#E2E8F0;outline:none;height:100%;overflow:auto}
 #vmStatus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(7,11,52,.94);color:#8CF07C;font:600 .86rem var(--mono);text-align:center;padding:20px;gap:10px;z-index:5}
 .vm-prog{width:220px;height:8px;background:#1E293B;border-radius:999px;overflow:hidden;border:1px solid #3B46B8}
@@ -492,7 +492,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       <a href="#refund" data-open-policy data-i18n="nav_refund">Refund policy</a>
       <a href="#nc-dynamic-quiz">IT Quiz</a>
       <a href="#nc-it-games">Games</a>
-      <a href="#nc-faq-hub">FAQs</a>
+      <a href="#faq">FAQs</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="hdr-tools">
@@ -513,7 +513,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       <p class="lead" data-i18n="hero_lead">Practical training from Vikas Nehra, with live terminal labs, free classes on YouTube and affordable memberships. Start by typing a command or solving a lab challenge in the terminal.</p>
       <div class="cta">
         <a class="btn green" href="#courses" data-i18n="btn_explore">Explore courses</a>
-        <button type="button" class="btn" id="openQuizBtn" data-i18n="btn_quiz">Take DevOps Mini-Quiz</button>
+        <a class="btn" href="#nc-dynamic-quiz" data-i18n="btn_quiz">IT Quiz</a>
         <a class="btn" href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener" data-i18n="btn_free">Free YouTube classes</a>
       </div>
 
@@ -787,6 +787,42 @@ spec:
       <div class="cheat-list" id="cheatList"></div>
     </div>
   </div>
+</section>
+
+<!-- Interactive IT Quiz & Learning Games (Below Lab Tools) -->
+<section id="nc-dynamic-quiz" class="nc-enh-section" aria-label="Dynamic IT Quiz">
+  <div class="nc-enh-head">
+    <h3>Interactive IT Quiz (10 Questions in 60 Seconds)</h3>
+    <div class="nc-enh-controls">
+      <select id="nc-q-topic" aria-label="Quiz Topic">
+        <option value="all">All Topics (Mixed)</option>
+        <option value="linux">Linux Admin</option>
+        <option value="net">Networking</option>
+        <option value="devops">Docker / Git / K8s / Ansible</option>
+        <option value="cloud">Cloud &amp; AWS</option>
+        <option value="security">Security &amp; Hardening</option>
+        <option value="scripting">Bash &amp; Python Scripting</option>
+        <option value="db">Databases &amp; SQL</option>
+        <option value="web">Web Servers &amp; HTTP</option>
+        <option value="server">Servers &amp; Hardware</option>
+      </select>
+      <button type="button" class="nc-btn nc-btn-primary" id="nc-q-new">New Set</button>
+    </div>
+  </div>
+  <div id="nc-q-start-box" style="margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <input type="text" id="nc-q-name" placeholder="Enter your name / अपना नाम दर्ज करें" maxlength="30" autocomplete="name" aria-label="Your name">
+    <button type="button" class="nc-btn nc-btn-primary" id="nc-q-start-btn">Start 1-Min Quiz (10 Qs)</button>
+  </div>
+  <div id="nc-q-stage"></div>
+  <div id="nc-q-result" hidden></div>
+</section>
+
+<section id="nc-it-games" class="nc-enh-section" aria-label="IT Learning Games">
+  <div class="nc-enh-head">
+    <h3>IT Student Game: Linux Command Blitz (60s)</h3>
+    <button type="button" class="nc-btn nc-btn-primary" id="nc-g-start">Start 60s Blitz</button>
+  </div>
+  <div id="nc-game-stage"><p>Test your Linux &amp; DevOps speed. Beat your personal best!</p></div>
 </section>
 
 <!-- Interactive Career Roadmap -->
@@ -1160,6 +1196,26 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
       <details><summary data-i18n="faq4_q">How can I appear on the Nehra Classes® Podcast or Mock Interview?</summary><p data-i18n="faq4_a">Use the buttons in the Podcast &amp; Mock Interviews section above or select the topic in the Contact form below with your background details.</p></details>
       <details><summary data-i18n="faq5_q">What is the refund policy for app courses?</summary><p><span data-i18n="faq5_a">Refunds can be requested in writing at nehraclasses@gmail.com within 2 days of purchase or enrolment for the unused portion of a course.</span> <a href="#refund" data-open-policy style="color:var(--green-d);font-weight:600" data-i18n="read_full_pol">Read the full Refund Policy</a>.</p></details>
     </div>
+    <div id="nc-faq-hub" class="nc-enh-section" style="margin-top:28px;" aria-label="Extended FAQs and Support">
+  <div class="nc-enh-head">
+    <h3>FAQs &amp; Support Hub</h3>
+    <div class="nc-enh-controls">
+      <input type="search" id="nc-faq-search" placeholder="Search FAQs..." aria-label="Search FAQs">
+    </div>
+  </div>
+  <div class="nc-enh-controls" style="margin-bottom:12px;">
+    <button type="button" class="nc-btn active" data-faq-cat="All">All</button>
+    <button type="button" class="nc-btn" data-faq-cat="Courses">Courses</button>
+    <button type="button" class="nc-btn" data-faq-cat="Admission">Admission</button>
+    <button type="button" class="nc-btn" data-faq-cat="NehraXterm">NehraXterm</button>
+    <button type="button" class="nc-btn" data-faq-cat="Lab">Lab</button>
+    <button type="button" class="nc-btn" data-faq-cat="Quiz">Quiz</button>
+    <button type="button" class="nc-btn" data-faq-cat="AI">AI</button>
+    <button type="button" class="nc-btn" data-faq-cat="Career">Career</button>
+    <button type="button" class="nc-btn" data-faq-cat="Support">Support</button>
+  </div>
+  <div id="nc-faq-list"></div>
+</div>
   </div>
 </section>
 
@@ -1279,19 +1335,6 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
   </div>
 </div></dialog>
 
-<!-- Linux & DevOps Mini-Quiz Modal -->
-<dialog id="quizDlg" aria-labelledby="qTitle"><div class="dlg">
-  <button type="button" class="x" id="qX" aria-label="Close">&times;</button>
-  <small id="qStep" style="font:600 .8rem var(--mono);color:var(--green-d)">DEVOPS &amp; LINUX SKILL CHECK</small>
-  <h3 id="qTitle" style="font-size:1.4rem;margin:6px 0 14px"></h3>
-  <div id="qOpts"></div>
-  <p id="qFeed" style="font-size:.92rem;font-weight:600;margin:12px 0 0;min-height:1.4em"></p>
-  <div class="cta" style="margin-top:18px">
-    <button class="btn green sm" id="qNext" type="button" style="display:none" data-i18n="btn_next_q">Next Question</button>
-    <button class="btn sm" id="qRestart" type="button" style="display:none" data-i18n="btn_restart_q">Restart Quiz</button>
-  </div>
-</div></dialog>
-
 <!-- Application Course Refund Policy Modal -->
 <dialog id="polDlg" class="policy-dlg" aria-labelledby="polTitle"><div class="dlg">
   <button type="button" class="x" id="polX" aria-label="Close">&times;</button>
@@ -1335,15 +1378,6 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
     <div style="color:var(--muted)">All questions are sent to the Nehra Classes server and answered by Gemini AI. The API credential is stored server-side and is never requested in this browser.</div>
   </div>
   <div class="ai-msgs" id="aiMsgs" role="log" aria-live="polite"></div>
-  <div class="ai-quick" id="aiQuick">
-    <button type="button" data-aiq="Show all 9 Nehra Classes® courses">All Courses (9)</button>
-    <button type="button" data-aiq="Which course should I start with?">Career Roadmap</button>
-    <button type="button" data-aiq="Free live class schedule & timing?">Live Class Timing</button>
-    <button type="button" data-aiq="Explain SELinux getenforce & setenforce">SELinux Commands</button>
-    <button type="button" data-aiq="Explain LVM extend command">LVM Extend</button>
-    <button type="button" data-aiq="What is the course refund policy?">Refund Policy</button>
-    <button type="button" data-aiq="How to contact or book Mock Interview / Podcast?">Contact &amp; Mock Interview</button>
-  </div>
   <form class="ai-form" id="aiForm" autocomplete="off">
     <input type="text" id="aiInput" placeholder="Ask about courses, Linux, DevOps..." required aria-label="Ask AI Assistant">
     <button type="submit" class="btn green xs">Send</button>
@@ -2183,46 +2217,7 @@ if($('waSend'))$('waSend').onclick=function(){
   window.open(WA.split('&text=')[0]+'&text='+encodeURIComponent(t),'_blank','noopener');
 };
 
-/* ---------- Linux & DevOps Mini-Quiz (Bilingual EN + HI) ---------- */
-var QUIZ=[
-  {q:'1. Which command displays the current SELinux enforcing mode on AlmaLinux / RHEL?',q_hi:'1. AlmaLinux / RHEL पर वर्तमान SELinux एनफोर्सिंग मोड देखने के लिए कौन-सा कमांड उपयोग होता है?',opts:['getenforce','chmod -l','sysctl -a','selinux --status'],ans:0,exp:'getenforce prints Enforcing, Permissive, or Disabled.',exp_hi:'getenforce कमांड Enforcing, Permissive या Disabled मोड दिखाता है।'},
-  {q:'2. In LVM, which command lists all Logical Volumes?',q_hi:'2. LVM में सभी लॉजिकल वॉल्यूम्स (Logical Volumes) की सूची देखने का कमांड कौन-सा है?',opts:['pvs','vgs','lvs','lsblk -lvm'],ans:2,exp:'lvs displays Logical Volumes, vgs displays Volume Groups, and pvs displays Physical Volumes.',exp_hi:'lvs लॉजिकल वॉल्यूम्स, vgs वॉल्यूम ग्रुप्स और pvs फिजिकल वॉल्यूम्स दिखाता है।'},
-  {q:'3. Which Git command safely reapplies commits on top of another base tip without creating a merge commit?',q_hi:'3. बिना मर्ज कमिट बनाए दूसरे बेस टिप पर कमिट्स को फिर से लागू करने वाला Git कमांड कौन-सा है?',opts:['git stash','git rebase','git cherry','git reset --hard'],ans:1,exp:'git rebase moves or combines a sequence of commits to a new base commit.',exp_hi:'git rebase कमिट्स की श्रृंखला को एक नए बेस कमिट पर ले जाता है।'},
-  {q:'4. In Ansible Automation, which command encrypts sensitive variable files like passwords?',q_hi:'4. Ansible ऑटोमेशन में पासवर्ड जैसी संवेदनशील वेरिएबल फ़ाइलों को एन्क्रिप्ट करने का कमांड कौन-सा है?',opts:['ansible-galaxy','ansible-vault','ansible-doc','ansible-pull'],ans:1,exp:'ansible-vault encrypts and decrypts sensitive YAML files and variables.',exp_hi:'ansible-vault संवेदनशील YAML फ़ाइलों और वेरिएबल्स को एन्क्रिप्ट और डिक्रिप्ट करता है।'},
-  {q:'5. Which command shows all listening TCP and UDP sockets on modern Linux systems?',q_hi:'5. आधुनिक Linux सिस्टम पर सभी सक्रिय (Listening) TCP और UDP सॉकेट्स दिखाने वाला कमांड कौन-सा है?',opts:['ss -tulnp','ip route','df -hT','free -m'],ans:0,exp:'ss -tulnp (Socket Statistics) replaces legacy netstat for viewing listening ports.',exp_hi:'ss -tulnp सक्रिय पोर्ट्स देखने के लिए पुराने netstat कमांड की जगह उपयोग होता है।'},
-  {q:'6. In Kubernetes, which command lists all pods across every namespace?',q_hi:'6. Kubernetes में सभी नेमस्पेस के सभी पॉड्स (Pods) की सूची देखने वाला कमांड कौन-सा है?',opts:['kubectl get pods -A','kubectl describe nodes','kubectl logs --all','kubectl top pod'],ans:0,exp:'-A (or --all-namespaces) lists resources across all namespaces.',exp_hi:'-A (या --all-namespaces) सभी नेमस्पेस में संसाधनों को सूचीबद्ध करता है।'}
-];
-var qi=0,qScore=0,qDlg=$('quizDlg');
-function renderQuiz(){
-  var item=QUIZ[qi],isHi=curLang==='hi';
-  $('qStep').textContent=(isHi?'प्रश्न ':'QUESTION ')+(qi+1)+(isHi?' / ':' OF ')+QUIZ.length+' • '+(isHi?'स्कोर: ':'SCORE: ')+qScore;
-  $('qTitle').textContent=isHi?item.q_hi:item.q;
-  $('qFeed').textContent='';
-  $('qNext').style.display='none';
-  $('qRestart').style.display='none';
-  $('qOpts').innerHTML=item.opts.map(function(o,idx){
-    return '<button type="button" class="q-opt" data-idx="'+idx+'">'+esc(o)+'</button>';
-  }).join('');
-}
-function openQuiz(){qi=0;qScore=0;renderQuiz();openModalSafe(qDlg)}
-if($('openQuizBtn'))$('openQuizBtn').onclick=openQuiz;
-if($('qX'))$('qX').onclick=function(){closeModalSafe(qDlg)};
-if(qDlg)qDlg.addEventListener('click',function(e){if(e.target===qDlg)closeModalSafe(qDlg)});
-if($('qOpts'))$('qOpts').addEventListener('click',function(e){
-  var b=e.target.closest('.q-opt');if(!b||b.disabled)return;
-  var picked=parseInt(b.dataset.idx,10),item=QUIZ[qi],isHi=curLang==='hi';
-  document.querySelectorAll('.q-opt').forEach(function(x){x.disabled=true});
-  var expTxt=isHi?item.exp_hi:item.exp;
-  if(picked===item.ans){b.classList.add('correct');qScore++;$('qFeed').style.color='var(--green-d)';$('qFeed').textContent=(isHi?'सही जवाब! ':'Correct! ')+expTxt}
-  else{b.classList.add('wrong');document.querySelectorAll('.q-opt')[item.ans].classList.add('correct');$('qFeed').style.color='#DC2626';$('qFeed').textContent=(isHi?'गलत जवाब। ':'Not quite. ')+expTxt}
-  if(qi<QUIZ.length-1){$('qNext').style.display='inline-flex'}
-  else{
-    $('qStep').textContent=(isHi?'क्विज़ पूरा हुआ • अंतिम स्कोर: ':'QUIZ COMPLETED • FINAL SCORE: ')+qScore+' / '+QUIZ.length;
-    $('qRestart').style.display='inline-flex';
-  }
-});
-if($('qNext'))$('qNext').onclick=function(){qi++;renderQuiz()};
-if($('qRestart'))$('qRestart').onclick=function(){qi=0;qScore=0;renderQuiz()};
+function openQuiz(){var el=document.getElementById("nc-dynamic-quiz");if(el)el.scrollIntoView();}
 
 /* ---------- Apply Language Function (Translates Entire Page) ---------- */
 function applyLanguage(lang){
@@ -2311,7 +2306,7 @@ function run(raw){
     if(f==='FLAG{NEHRA_LINUX_PRO}'){solvedLabs.l1=true;say('🎉 Challenge 1 Solved! You mastered config inspection. Now try "lab2"!','ok');return}
     if(f==='FLAG{PORT_80_NGINX_ACTIVE}'){solvedLabs.l2=true;say('🎉 Challenge 2 Solved! You are ready for Nehra Classes® DevOps & SRE labs!','ok');return}
     say('Invalid flag. Run "challenge" or "lab2" to view task instructions.','err');return}
-  if(c==='quiz'){say('Opening Linux & DevOps Mini-Quiz...','ok');openQuiz();return}
+  if(c==='quiz'){say('Scrolling to IT Quiz...','ok');go('nc-dynamic-quiz');return}
   if(c==='help'){say('Nehra Lab Shell — Available Commands:\n  challenge / lab2   guided hands-on Linux & network lab tasks\n  submit <FLAG>      submit a flag found during a lab challenge\n  quiz               launch interactive Linux & DevOps Mini-Quiz\n  courses            list all 9 courses (syllabus <id> for details)\n  open <section>     jump to: about, courses, tools, roadmap, mission, testimonials, community, founder, contact\n  schedule / founder / refund / neofetch / cat <file>\n  DevOps & Linux:    podman, docker, kubectl, aws, git, ansible, systemctl, lvs, vgs, pvs,\n                     getenforce, sestatus, lsblk, df, free, ss, top, ps, ip, cowsay');return}
   if(c==='refund'||c==='policy'){say('Opening Application Course Refund Policy...','ok');openPolicy();return}
   if(c==='ls'&&arg.length&&arg[0][0]!=='-'){say('ls: cannot access \''+arg[0]+'\': No such file or directory','err');return}
@@ -3523,137 +3518,9 @@ function startBuiltInPosixShell(){
     isoBtn.onclick=function(){
       isoBtn.disabled=true;
       isoBtn.textContent='Booting x86...';
-      var ISO_URL='v86/linux4.iso'; /* same-origin: no CORS needed */
-      loadScriptOnce('v86/libv86.js').then(function(){
-        if(typeof window.V86==='undefined')throw new Error('libv86.js unavailable');
-        return fetch(ISO_URL,{method:'HEAD',cache:'no-store'}).then(function(r){
-          if(!r.ok)return fetch(ISO_URL,{headers:{Range:'bytes=0-0'},cache:'no-store'});
-          return r;
-        }).then(function(r){
-          if(!r||!r.ok)throw new Error('ISO not reachable on host');
-          var t=(r.headers.get('content-type')||'').toLowerCase();
-          if(t.indexOf('text/html')!==-1)throw new Error('Host returned HTML instead of ISO');
-          return ISO_URL;
-        });
-      }).then(function(validIso){
-        vmWrapEl.style.height='450px';
-        vmWrapEl.innerHTML='<div style="display:flex;flex-direction:column;height:100%"><div id="vmScreen" tabindex="0" style="flex:1;min-height:0;overflow:auto;outline:none;cursor:text"><div style="white-space:pre;font:12px/1.2 var(--mono);color:#E2E8F0"></div><canvas style="display:none"></canvas></div><input id="vmKeyCap" class="phone_keyboard" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="\u2328 Keyboard capture: click here and type (Tab, arrows, Ctrl+C work)" style="margin-top:6px;background:#0B1020;color:#E2E8F0;border:1px solid #6BEA58;border-radius:4px;padding:6px 8px;font:12px var(--mono)"></div>';
-        vmEmulator=new window.V86({
-          wasm_path:'v86/v86.wasm',
-          memory_size:128*1024*1024,
-          vga_memory_size:2*1024*1024,
-          screen_container:$('vmScreen'),
-          bios:{url:'v86/seabios.bin'},
-          vga_bios:{url:'v86/vgabios.bin'},
-          cdrom:{url:validIso},
-          autostart:true
-        });
-        vmEmulator.add_listener('download-progress',function(e){console.log('v86 download',e.file_name,e.loaded,'/',e.total)});
-        var vmKey=$('vmKeyCap'),vmScr=$('vmScreen');
-        function vmFocus(){try{vmEmulator.keyboard_set_status(true)}catch(e){}vmKey.focus({preventScroll:true})}
-        vmWrapEl.addEventListener('pointerdown',function(){setTimeout(vmFocus,0)});
-        vmKey.addEventListener('input',function(){vmKey.value=''});
-        var vmUserScrolledUp=false;
-        vmScr.addEventListener('scroll',function(){
-          vmUserScrolledUp=(vmScr.scrollHeight-vmScr.scrollTop-vmScr.clientHeight)>36;
-        });
-        setInterval(function(){if(!vmUserScrolledUp)vmScr.scrollTop=vmScr.scrollHeight;},400);
-        vmFocus();
-      }).catch(function(){
-        isoBtn.disabled=false;
-        isoBtn.textContent='POSIX VFS Active';
-        pPrint('Alpine POSIX VFS shell is ready (55+ commands: ls, grep, awk, sed, chmod, tar, sh).','#8CF07C');
-        pIn.focus();
-      });
-    };
-  }
-  updatePrompt();
-  pIn.focus();
-}
-function bootRealLinuxVM(){
-  if(vmBooted)return;
-  vmBooted=true;
-  var stTxt=$('vmStatusTxt'),pBar=$('vmProgBar'),vmWrapEl=$('vmWrap');
-  if(stTxt)stTxt.textContent='Loading v86 x86 WebAssembly VM (v86/linux4.iso)...';
-  if(pBar)pBar.style.width='30%';
-
-  loadScriptOnce('v86/libv86.js').then(function(){
-    if(typeof window.V86==='undefined')throw new Error('libv86.js missing');
-    if(pBar)pBar.style.width='55%';
-    return new Promise(function(resolve,reject){
-      var xhr=new XMLHttpRequest();
-      xhr.open('GET','v86/linux4.iso',true);
-      xhr.responseType='arraybuffer';
-      xhr.onprogress=function(e){
-        if(e.lengthComputable&&pBar){
-          var pct=55+Math.round((e.loaded/e.total)*40);
-          pBar.style.width=pct+'%';
-          if(stTxt)stTxt.textContent='Downloading Linux ISO... '+Math.round(e.loaded/1048576*10)/10+' / '+Math.round(e.total/1048576*10)/10+' MB';
-        }
-      };
-      xhr.onload=function(){
-        var ct=(xhr.getResponseHeader('content-type')||'').toLowerCase();
-        if(xhr.status===200&&xhr.response&&xhr.response.byteLength>100000&&ct.indexOf('text/html')===-1){
-          resolve(xhr.response);
-        }else{
-          reject(new Error('ISO blocked or invalid (HTTP '+xhr.status+')'));
-        }
-      };
-      xhr.onerror=function(){reject(new Error('Network error loading v86/linux4.iso'))};
-      xhr.send();
-    });
-  }).then(function(isoBuffer){
-    if(stTxt)stTxt.textContent='Booting Alpine Linux shell...';
-    if(pBar)pBar.style.width='100%';
-    vmWrapEl.style.height='450px';
-    vmWrapEl.innerHTML='<div style="display:flex;flex-direction:column;height:100%"><div id="vmScreen" tabindex="0" style="flex:1;min-height:0;overflow:auto;outline:none;cursor:text"><div style="white-space:pre;font:12px/1.2 var(--mono);color:#E2E8F0"></div><canvas style="display:none"></canvas></div><input id="vmKeyCap" class="phone_keyboard" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="⌨ Click here and type (Tab, arrows, Ctrl+C work)" style="margin-top:6px;background:#0B1020;color:#E2E8F0;border:1px solid #6BEA58;border-radius:4px;padding:6px 8px;font:12px var(--mono)"></div>';
-    vmEmulator=new window.V86({
-      wasm_path:'v86/v86.wasm',
-      memory_size:128*1024*1024,
-      vga_memory_size:2*1024*1024,
-      screen_container:$('vmScreen'),
-      bios:{url:'v86/seabios.bin'},
-      vga_bios:{url:'v86/vgabios.bin'},
-      cdrom:{buffer:isoBuffer},
-      autostart:true
-    });
-    var vmKey=$('vmKeyCap'),vmScr=$('vmScreen');
-    function vmFocus(){try{vmEmulator.keyboard_set_status(true)}catch(e){}vmKey.focus({preventScroll:true})}
-    vmWrapEl.addEventListener('pointerdown',function(){setTimeout(vmFocus,0)});
-    vmKey.addEventListener('input',function(){vmKey.value=''});
-    var vmUserScrolledUp=false;
-    vmScr.addEventListener('scroll',function(){
-      vmUserScrolledUp=(vmScr.scrollHeight-vmScr.scrollTop-vmScr.clientHeight)>36;
-    });
-    setInterval(function(){if(!vmUserScrolledUp)vmScr.scrollTop=vmScr.scrollHeight;},400);
-    vmFocus();
-  }).catch(function(err){
-    console.warn('v86 auto-boot fallback to POSIX VFS:',err);
-    if(stTxt)stTxt.textContent='Starting built-in Alpine POSIX VFS shell...';
-    if(pBar)pBar.style.width='100%';
-    setTimeout(startBuiltInPosixShell,150);
-  });
-}
-if(vmBtn){
-  vmBtn.onclick=function(){
-    vmActive=!vmActive;
-    if(vmActive){
-      simWrap.style.display='none';
-      if(simChips)simChips.style.display='none';
-      vmWrap.style.display='block';
-      $('termTitleTxt').textContent='root@alpine-vm: ~ (x86 WASM v86)';
-      vmBtn.textContent='Back to Simulated Lab';
-      vmBtn.classList.add('vm-active');
+      vmBooted=false;
       bootRealLinuxVM();
-    }else{
-      vmWrap.style.display='none';
-      simWrap.style.display='block';
-      if(simChips)simChips.style.display='flex';
-      $('termTitleTxt').textContent='student@nehra-lab: ~';
-      vmBtn.textContent='Boot x86 WASM (v86)';
-      vmBtn.classList.remove('vm-active');
-      if(inp)inp.focus();
-    }
+    };
   };
 }
 
@@ -3863,31 +3730,13 @@ async function handleAiSubmit(text){
   if(!text)return;
   appendAiMsg(text,'usr');
 
-  var waitEl=appendAiMsg('<em>Searching Nehra Classes Knowledge DB...</em>','bot');
-
-  // First use the website's built-in Knowledge DB. This works even when
-  // the Gemini API or the hosting server's outbound connection is unavailable.
-  try{
-    var localReply=searchLocalKnowledgeDB(text);
-    if(localReply){
-      waitEl.innerHTML=localReply;
-      if(aiMsgs)aiMsgs.scrollTop=aiMsgs.scrollHeight;
-      return;
-    }
-  }catch(dbErr){
-    console.error('Nehra AI local Knowledge DB error:',dbErr);
-  }
-
-  // Only questions not covered by the local DB are sent to Gemini.
-  waitEl.innerHTML='<em>Knowledge DB match not found. Connecting to Nehra AI Gemini Server...</em>';
+  var waitEl=appendAiMsg('<em>Connecting to Nehra AI Server...</em>','bot');
   try{
     waitEl.innerHTML=await askServerAiProxy(text);
   }catch(err){
     console.error('Nehra AI server error:',err);
-    waitEl.innerHTML='<strong>Gemini is temporarily unavailable.</strong><br>'
-      +'<small>'+esc(err.message||String(err))+'</small><br><br>'
-      +'<strong>Meanwhile, Nehra Classes can help with:</strong><br>'
-      +builtInFallbackNote();
+    waitEl.innerHTML='<strong>AI Server is temporarily unavailable.</strong><br>'
+      +'<small>'+esc(err.message||String(err))+'</small>';
   }
   if(aiMsgs)aiMsgs.scrollTop=aiMsgs.scrollHeight;
 }
@@ -3962,20 +3811,6 @@ if(aiFab&&aiBox){
 }
 if($('aiCloseBtn'))$('aiCloseBtn').onclick=function(){aiBox.classList.remove('open');if(aiFab)aiFab.setAttribute('aria-expanded','false')};
 if($('aiCfgBtn'))$('aiCfgBtn').onclick=function(){if(aiCfg)aiCfg.classList.toggle('open')};
-if($('aiKeySave'))$('aiKeySave').onclick=function(){
-  userGeminiKey=(aiKeyInp.value||'').trim();
-  refreshAiMode();
-  if(aiCfg)aiCfg.classList.remove('open');
-  appendAiMsg(userGeminiKey?'✅ Free Gemini API key saved in your browser! Ask any Linux or DevOps question now.':'Cleared API key. Switched to Built-in Knowledge Mode.','bot');
-};
-if($('aiKeyClear'))$('aiKeyClear').onclick=function(){
-  userGeminiKey='';if(aiKeyInp)aiKeyInp.value='';
-  refreshAiMode();
-  appendAiMsg('Switched back to Nehra AI · Gemini Server.','bot');
-};
-if($('aiQuick'))$('aiQuick').addEventListener('click',function(e){
-  var b=e.target.closest('[data-aiq]');if(b)handleAiSubmit(b.getAttribute('data-aiq'));
-});
 if($('aiForm'))$('aiForm').addEventListener('submit',function(e){
   e.preventDefault();
   var v=$('aiInput').value;
@@ -4044,82 +3879,475 @@ if(typeof runLinter==='function')runLinter();
 
 <!-- Nehra Classes Enhancements: Dynamic Quiz, Extended FAQ Hub, IT Learning Games & Back-to-Top -->
 <style>
-  .nc-enh-section { max-width: 1100px; margin: 28px auto; padding: 20px; border-radius: 14px; border: 1px solid rgba(148,163,184,.28); background: rgba(15,23,42,.04); }
-  body.dark .nc-enh-section, [data-theme="dark"] .nc-enh-section { background: rgba(15,23,42,.65); border-color: rgba(148,163,184,.22); color: #f8fafc; }
+  /* Quiz / Games / FAQ hubs - themed with the site's own colour variables (light + dark) */
+  .nc-enh-section { max-width: 1100px; margin: 28px auto; padding: 20px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--navy); }
   .nc-enh-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
   .nc-enh-controls { display: flex; flex-wrap: wrap; gap: 8px; }
-  .nc-btn, .nc-enh-controls select, #nc-faq-search { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,.4); background: transparent; color: inherit; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; }
-  .nc-btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .nc-btn, .nc-enh-controls select, #nc-faq-search, #nc-q-name { padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--input-bd); background: var(--input-bg); color: var(--navy); cursor: pointer; font: 600 .9rem var(--body); text-decoration: none; display: inline-flex; align-items: center; transition: border-color .15s, background .15s; }
+  .nc-btn:hover { border-color: var(--green); }
+  .nc-btn-primary { background: var(--green); border-color: var(--green); color: #fff; }
+  .nc-btn-primary:hover { background: var(--green-d); border-color: var(--green-d); color: #fff; }
+  html.dark .nc-btn-primary:hover { color: #070B34; }
   .nc-btn-wa { background: #16a34a; border-color: #16a34a; color: #fff; }
-  .nc-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-  .nc-q-meta { font-size: 13px; opacity: .8; margin-bottom: 8px; }
-  .nc-q-text { font-size: 17px; font-weight: 600; margin: 8px 0 12px; }
-  .nc-q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-  .nc-q-opt { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,.35); background: transparent; color: inherit; cursor: pointer; }
+  .nc-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+  #nc-faq-search, #nc-q-name { cursor: text; font-weight: 500; }
+  #nc-q-name { flex: 1; min-width: 220px; display: block; }
+  #nc-q-name::placeholder, #nc-faq-search::placeholder { color: var(--muted); }
+
+  /* Topic dropdown: matches the theme (card colours, green accent, custom arrow, dark-mode popup) */
+  #nc-dynamic-quiz .nc-enh-controls select {
+    -webkit-appearance: none; appearance: none; color-scheme: light;
+    min-width: 230px; padding-right: 38px;
+    background-color: var(--input-bg); color: var(--navy); border: 1.5px solid var(--green);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%231E9A10' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 13px center; background-size: 14px 9px;
+  }
+  html.dark #nc-dynamic-quiz .nc-enh-controls select { color-scheme: dark; }
+  #nc-dynamic-quiz .nc-enh-controls select:hover { border-color: var(--green-d); }
+  #nc-dynamic-quiz .nc-enh-controls select:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  #nc-dynamic-quiz .nc-enh-controls select:disabled { opacity: .6; cursor: not-allowed; }
+  #nc-dynamic-quiz .nc-enh-controls select option { background-color: var(--card); color: var(--navy); font-weight: 500; padding: 8px 12px; }
+  #nc-dynamic-quiz .nc-enh-controls select option:checked { background: var(--green); color: #fff; }
+
+  /* Quiz */
+  .nc-q-intro p { margin: 0 0 8px; }
+  .nc-q-hint { color: var(--muted); font-size: .88rem; }
+  .nc-q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .nc-q-meta { font: 600 .82rem var(--mono); color: var(--muted); }
+  .nc-q-timer { font: 800 1.15rem var(--mono); color: var(--green-d); min-width: 3.2em; text-align: right; }
+  .nc-q-timer.is-low { color: #dc2626; animation: ncPulse .8s ease-in-out infinite; }
+  @keyframes ncPulse { 50% { opacity: .45; } }
+  .nc-q-bar { height: 7px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); overflow: hidden; margin-bottom: 10px; }
+  .nc-q-fill { display: block; height: 100%; width: 100%; background: var(--green); transition: width .2s linear; }
+  .nc-q-text { font-size: 1.1rem; font-weight: 600; margin: 8px 0 14px; line-height: 1.45; }
+  .nc-q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .nc-q-opt { text-align: left; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--input-bg); color: var(--navy); cursor: pointer; font: 500 .93rem var(--mono); display: flex; align-items: center; gap: 10px; transition: border-color .15s, background .15s; }
+  .nc-q-opt:hover:not(:disabled) { border-color: var(--green); background: var(--tint); }
+  .nc-q-opt:disabled { cursor: default; }
+  .nc-q-key { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 6px; background: var(--tint); border: 1px solid var(--line); color: var(--green-d); font: 700 .75rem var(--mono); display: inline-flex; align-items: center; justify-content: center; }
   .nc-q-opt.is-right { background: rgba(22,163,74,.2); border-color: #16a34a; }
   .nc-q-opt.is-wrong { background: rgba(220,38,38,.2); border-color: #dc2626; }
   .nc-q-fb, .nc-share-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .nc-faq-item { border: 1px solid rgba(148,163,184,.25); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+  .nc-q-fb { min-height: 1.6em; font-weight: 600; }
+  .nc-ok { color: #16a34a; } .nc-bad { color: #dc2626; }
+  html.dark .nc-ok { color: #4ade80; } html.dark .nc-bad { color: #f87171; }
+  #nc-q-result h4 { margin: 0 0 6px; font: 800 1.25rem var(--display); }
+  .nc-q-review { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+  .nc-q-review summary { cursor: pointer; font-weight: 700; }
+  .nc-q-rev-item { border-top: 1px dashed var(--line); padding: 10px 0; }
+  .nc-q-rev-item p { margin: 0 0 4px; font-size: .92rem; }
+  .nc-q-why { color: var(--muted); }
+
+  /* FAQ hub */
+  .nc-faq-item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; background: var(--paper); }
   .nc-faq-item summary { cursor: pointer; font-weight: 600; }
-  .nc-faq-badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(37,99,235,.15); color: #2563eb; margin-right: 6px; }
-  #nc-back-to-top { position: fixed; right: 20px; bottom: 84px; z-index: 9999; width: 44px; height: 44px; border: none; border-radius: 50%; background: #2563eb; color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); opacity: 0; visibility: hidden; transform: translateY(10px); transition: all .22s ease; }
+  .nc-faq-item p { margin: 8px 0 2px; }
+  .nc-faq-badge { font: 700 .7rem var(--mono); padding: 2px 8px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); color: var(--green-d); margin-right: 6px; }
+  .nc-muted { color: var(--muted); }
+
+  #nc-back-to-top { position: fixed; right: 20px; bottom: 84px; z-index: 9999; width: 44px; height: 44px; border: none; border-radius: 50%; background: var(--green); color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); opacity: 0; visibility: hidden; transform: translateY(10px); transition: all .22s ease; }
   #nc-back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
 </style>
 
-<section id="nc-dynamic-quiz" class="nc-enh-section" aria-label="Dynamic IT Quiz">
-  <div class="nc-enh-head">
-    <h3>Interactive IT Quiz (Fresh Questions Every Attempt)</h3>
-    <div class="nc-enh-controls">
-      <select id="nc-q-topic" aria-label="Quiz Topic">
-        <option value="all">All Topics</option>
-        <option value="linux">Linux Admin</option>
-        <option value="net">Networking</option>
-        <option value="devops">Docker / Git / K8s</option>
-      </select>
-      <select id="nc-q-lang" aria-label="Quiz Language">
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-      </select>
-      <button type="button" class="nc-btn nc-btn-primary" id="nc-q-new">New Set</button>
-    </div>
-  </div>
-  <div id="nc-q-stage"></div>
-  <div id="nc-q-result" hidden></div>
-</section>
 
-<section id="nc-it-games" class="nc-enh-section" aria-label="IT Learning Games">
-  <div class="nc-enh-head">
-    <h3>IT Student Game: Linux Command Blitz (60s)</h3>
-    <button type="button" class="nc-btn nc-btn-primary" id="nc-g-start">Start 60s Blitz</button>
-  </div>
-  <div id="nc-game-stage"><p>Test your Linux &amp; DevOps speed. Beat your personal best!</p></div>
-</section>
 
-<section id="nc-faq-hub" class="nc-enh-section" aria-label="Extended FAQs and Support">
-  <div class="nc-enh-head">
-    <h3>FAQs &amp; Support Hub</h3>
-    <div class="nc-enh-controls">
-      <input type="search" id="nc-faq-search" placeholder="Search FAQs..." aria-label="Search FAQs">
-      <button type="button" class="nc-btn" id="nc-faq-lang">Switch to हिन्दी</button>
-    </div>
-  </div>
-  <div class="nc-enh-controls" style="margin-bottom:12px;">
-    <button type="button" class="nc-btn active" data-faq-cat="All">All</button>
-    <button type="button" class="nc-btn" data-faq-cat="Courses">Courses</button>
-    <button type="button" class="nc-btn" data-faq-cat="NehraXterm">NehraXterm</button>
-    <button type="button" class="nc-btn" data-faq-cat="Lab">Lab</button>
-    <button type="button" class="nc-btn" data-faq-cat="AI">AI</button>
-    <button type="button" class="nc-btn" data-faq-cat="Support">Support</button>
-  </div>
-  <div id="nc-faq-list"></div>
-</section>
+
+
+
 
 <button type="button" id="nc-back-to-top" aria-label="Back to top" title="Back to top">&#8593;</button>
 
-<script src="quiz-engine.js" defer></script>
-<script src="faq-data.js" defer></script>
+<script src="quiz-bank.js?v=20261220" defer></script>
+<script src="quiz-engine.js?v=20261220" defer></script>
+<script src="faq-data.js?v=20261220" defer></script>
 <script src="games.js" defer></script>
 <script src="back-to-top.js" defer></script>
+
+
+<!-- Fixed v86 WASM Boot Handler -->
+<script>
+(function(){
+  var vmBtn = document.getElementById('vmToggleBtn');
+  var simWrap = document.getElementById('simWrap');
+  var vmWrap = document.getElementById('vmWrap');
+  var termTitle = document.getElementById('termTitleTxt');
+  var vmActive = false;
+  var vmBooted = false;
+  var vmEmulator = null;
+
+  function setVmUi(active){
+    vmActive = active;
+    if(simWrap) simWrap.style.display = active ? 'none' : '';
+    if(vmWrap) vmWrap.style.display = active ? 'flex' : 'none';
+    if(vmBtn){
+      vmBtn.classList.toggle('vm-active', active);
+      vmBtn.textContent = active ? 'Simulated Lab' : 'Boot x86 WASM (v86)';
+      vmBtn.style.pointerEvents = 'auto';
+      vmBtn.style.position = 'relative';
+      vmBtn.style.zIndex = '2';
+    }
+    if(termTitle){
+      termTitle.textContent = active ? 'root@v86-linux: ~' : 'student@nehra-lab: ~';
+    }
+  }
+
+  function ensureVmShell(){
+    if(!vmWrap) return;
+    if(!document.getElementById('vmCmdForm')){
+      vmWrap.innerHTML =
+        '<div id="vmStatus">' +
+          '<div id="vmStatusTxt">Booting v86 x86 Linux...</div>' +
+          '<div class="vm-prog"><i id="vmProgBar" style="width:20%"></i></div>' +
+          '<small style="color:#CBD5E1;font-weight:400">Loading ./v86/libv86.js, v86.wasm &amp; linux4.iso</small>' +
+        '</div>' +
+        '<div id="vmConsoleBody" style="flex:1;min-height:0;overflow:auto;padding:8px 10px;display:flex;flex-direction:column;gap:6px;">' +
+          '<div id="vmScreen" tabindex="0" aria-label="Real Linux VM Console" style="overflow:auto;">' +
+            '<div style="white-space:pre;font:13px/1.2 var(--mono);color:#E2E8F0"></div>' +
+            '<canvas style="display:none"></canvas>' +
+          '</div>' +
+          '<pre id="vmSerialLog" style="margin:0;color:#8CF07C;font:12.5px/1.4 var(--mono);white-space:pre-wrap;display:none;"></pre>' +
+        '</div>' +
+        '<form id="vmCmdForm" autocomplete="off" style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#070B34;border-top:1px solid #232C85;z-index:8;flex-shrink:0;">' +
+          '<label id="vmPromptLabel" for="vmCmdInput" style="color:#6BEA58;font:700 13px var(--mono);white-space:nowrap;">[root@v86-linux ~]#</label>' +
+          '<input id="vmCmdInput" type="text" spellcheck="false" autocapitalize="off" placeholder="Type command (Up/Down history, Tab complete, Ctrl+C/L)..." style="flex:1;min-width:0;background:transparent;border:0;color:#fff;font:700 13px var(--mono);padding:2px;outline:none;">' +
+          '<button type="submit" style="background:#1E9A10;border:1px solid #6BEA58;color:#fff;border-radius:5px;padding:3px 10px;font:700 11.5px var(--mono);cursor:pointer;">Run</button>' +
+        '</form>';
+    }
+  }
+
+  function loadV86Script(){
+    return new Promise(function(resolve, reject){
+      if(typeof window.V86Starter === 'function' || typeof window.V86 === 'function'){
+        resolve();
+        return;
+      }
+      var existing = document.querySelector('script[data-v86-lib="1"]');
+      if(existing){
+        existing.addEventListener('load', function(){ resolve(); }, { once:true });
+        existing.addEventListener('error', reject, { once:true });
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = 'v86/libv86.js';
+      s.async = true;
+      s.setAttribute('data-v86-lib', '1');
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ reject(new Error('Failed to load v86/libv86.js')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  window.bootRealLinuxVM = function(){
+    if(!vmWrap) return;
+    ensureVmShell();
+    var statusEl = document.getElementById('vmStatus');
+    var statusTxt = document.getElementById('vmStatusTxt');
+    var progBar = document.getElementById('vmProgBar');
+    var screenEl = document.getElementById('vmScreen');
+
+    if(statusEl) statusEl.style.display = 'flex';
+    if(statusTxt) statusTxt.textContent = 'Loading v86 WebAssembly runtime...';
+    if(progBar) progBar.style.width = '30%';
+
+    loadV86Script().then(function(){
+      var Starter = window.V86Starter || window.V86;
+      if(typeof Starter !== 'function'){
+        throw new Error('V86Starter constructor not found in v86/libv86.js');
+      }
+      if(progBar) progBar.style.width = '65%';
+      if(statusTxt) statusTxt.textContent = 'Starting x86 VM with linux4.iso...';
+
+      if(vmEmulator && typeof vmEmulator.destroy === 'function'){
+        try{ vmEmulator.destroy(); }catch(_e){}
+      }
+
+      var serialLog = '';
+      var serialBox = document.createElement('pre');
+      serialBox.id = 'vmSerialLog';
+      serialBox.style.cssText = 'margin:0;padding:6px 8px;color:#8CF07C;font:12px/1.35 var(--mono);white-space:pre-wrap;max-height:140px;overflow:auto;display:none;';
+      if(vmWrap && !document.getElementById('vmSerialLog')) vmWrap.appendChild(serialBox);
+
+      vmEmulator = new Starter({
+        wasm_path: 'v86/v86.wasm',
+        memory_size: 128 * 1024 * 1024,
+        vga_memory_size: 8 * 1024 * 1024,
+        screen_container: screenEl,
+        bios: { url: 'v86/seabios.bin' },
+        vga_bios: { url: 'v86/vgabios.bin' },
+        cdrom: { url: 'v86/linux4.iso' },
+        autostart: true
+      });
+
+      vmBooted = true;
+      var readyDone = false;
+      var onReady = function(){
+        if(readyDone) return;
+        readyDone = true;
+        if(progBar) progBar.style.width = '100%';
+        if(statusEl) statusEl.style.display = 'none';
+        if(screenEl) screenEl.focus();
+      };
+
+      var bindEv = function(name, fn){
+        if(typeof vmEmulator.add_listener === 'function') vmEmulator.add_listener(name, fn);
+        else if(typeof vmEmulator.addListener === 'function') vmEmulator.addListener(name, fn);
+      };
+
+      bindEv('emulator-ready', onReady);
+      bindEv('emulator-started', onReady);
+      bindEv('screen-set-mode', onReady);
+      bindEv('download-progress', function(e){
+        if(e && e.file_name){
+          var pct = (e.lengthComputable && e.total) ? Math.round((e.loaded / e.total) * 100) : null;
+          if(statusTxt) statusTxt.textContent = 'Downloading ' + e.file_name + (pct !== null ? ' (' + pct + '%)' : '...');
+          if(progBar && pct !== null) progBar.style.width = Math.max(20, pct) + '%';
+        }
+      });
+      bindEv('download-error', function(e){
+        console.error('v86 download error:', e);
+        if(statusTxt) statusTxt.textContent = 'Failed to download ' + ((e && e.file_name) || 'v86 asset') + '. Switching to POSIX sandbox...';
+        if(typeof startBuiltInPosixShell === 'function') startBuiltInPosixShell();
+      });
+
+      bindEv('serial0-output-char', function(ch){
+        serialLog += String.fromCharCode(ch);
+        if(serialLog.length > 4000) serialLog = serialLog.slice(-4000);
+        var hasVgaText = screenEl && (screenEl.innerText || '').trim().length > 0;
+        if(!hasVgaText){
+          serialBox.style.display = 'block';
+          serialBox.textContent = serialLog;
+          serialBox.scrollTop = serialBox.scrollHeight;
+        }
+      });
+
+      // Fallback: hide overlay after 5s; if screen is still completely empty after 8s, show hint + POSIX button
+      setTimeout(onReady, 5000);
+      setTimeout(function(){
+        if(!vmWrap) return;
+        var txt = (screenEl && screenEl.innerText || '').trim();
+        if(!txt && !serialLog.trim() && !document.getElementById('posixOut')){
+          var hint = document.createElement('div');
+          hint.style.cssText = 'position:absolute;left:10px;bottom:10px;right:10px;background:rgba(15,22,92,.95);border:1px solid #FDE047;color:#FDE047;padding:8px 10px;border-radius:6px;font:12px/1.4 var(--mono);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;';
+          hint.innerHTML = '<span>v86 screen is still blank (check Network tab for v86.wasm/linux4.iso 200 status or COOP/COEP).</span><button type="button" id="vmFallbackPosixBtn" style="background:#1E9A10;color:#fff;border:1px solid #6BEA58;border-radius:4px;padding:4px 8px;font:700 11px var(--mono);cursor:pointer;">Use POSIX Sandbox</button>';
+          vmWrap.appendChild(hint);
+          var fb = document.getElementById('vmFallbackPosixBtn');
+          if(fb) fb.onclick = function(){ if(typeof startBuiltInPosixShell === 'function') startBuiltInPosixShell(); };
+        }
+      }, 8000);
+    }).catch(function(err){
+      console.error('v86 boot failed:', err);
+      if(statusTxt){
+        statusTxt.textContent = 'v86 boot failed (' + err.message + '). Switching to POSIX sandbox...';
+      }
+      if(typeof startBuiltInPosixShell === 'function'){
+        startBuiltInPosixShell();
+      }
+    });
+  };
+
+  var CHAR_TO_SCANCODES = {
+    'a':[0x1e],'b':[0x30],'c':[0x2e],'d':[0x20],'e':[0x12],'f':[0x21],'g':[0x22],'h':[0x23],
+    'i':[0x17],'j':[0x24],'k':[0x25],'l':[0x26],'m':[0x32],'n':[0x31],'o':[0x18],'p':[0x19],
+    'q':[0x10],'r':[0x13],'s':[0x1f],'t':[0x14],'u':[0x16],'v':[0x2f],'w':[0x11],'x':[0x2d],
+    'y':[0x15],'z':[0x2c],'0':[0x0b],'1':[0x02],'2':[0x03],'3':[0x04],'4':[0x05],'5':[0x06],
+    '6':[0x07],'7':[0x08],'8':[0x09],'9':[0x0a],' ':[0x39],'-':[0x0c],'=':[0x0d],'/':[0x35],
+    '.':[0x34],',':[0x33],';':[0x27],'\'':[0x28],'[':[0x1a],']':[0x1b],'\\':[0x2b]
+  };
+  var SHIFT_MAP = {
+    '_':0x0c,'+':0x0d,'?':0x35,'>':0x34,'<':0x33,':':0x27,'"':0x28,'{':0x1a,'}':0x1b,'|':0x2b,
+    ')':0x0b,'!':0x02,'@':0x03,'#':0x04,'$':0x05,'%':0x06,'^':0x07,'&':0x08,'*':0x09,'(':0x0a
+  };
+
+  function sendKeysToVm(text, includeEnter){
+    if(!vmEmulator) return false;
+    var sent = false;
+    if(typeof vmEmulator.keyboard_send_text === 'function'){
+      try{
+        vmEmulator.keyboard_send_text(text + (includeEnter ? '\n' : ''));
+        sent = true;
+      }catch(_e){}
+    }
+    if(!sent && typeof vmEmulator.keyboard_send_scancodes === 'function'){
+      try{
+        var codes = [];
+        for(var i = 0; i < text.length; i++){
+          var ch = text[i];
+          var low = ch.toLowerCase();
+          if(CHAR_TO_SCANCODES[low]){
+            var code = CHAR_TO_SCANCODES[low][0];
+            var needShift = (ch !== low) || (ch >= 'A' && ch <= 'Z');
+            if(needShift) codes.push(0x2a);
+            codes.push(code);
+            codes.push(code | 0x80);
+            if(needShift) codes.push(0x2a | 0x80);
+          } else if(SHIFT_MAP[ch]){
+            var sc = SHIFT_MAP[ch];
+            codes.push(0x2a, sc, sc | 0x80, 0x2a | 0x80);
+          }
+        }
+        if(includeEnter){
+          codes.push(0x1c, 0x1c | 0x80);
+        }
+        if(codes.length){
+          vmEmulator.keyboard_send_scancodes(codes);
+          sent = true;
+        }
+      }catch(_e){}
+    }
+    if(typeof vmEmulator.serial0_send === 'function'){
+      try{
+        vmEmulator.serial0_send(text + (includeEnter ? '\r' : ''));
+        sent = true;
+      }catch(_e){}
+    } else if(vmEmulator.bus && typeof vmEmulator.bus.send === 'function'){
+      var payload = text + (includeEnter ? '\r' : '');
+      for(var j = 0; j < payload.length; j++){
+        try{ vmEmulator.bus.send('serial0-input', payload.charCodeAt(j)); sent = true; }catch(_e){}
+      }
+    }
+    return sent;
+  }
+
+  var vmHist = [];
+  var vmHistIdx = 0;
+  var vmDraft = '';
+  var VM_CMDS = ['help','clear','pwd','whoami','id','uname','hostname','date','uptime','ls','cat','echo','history','ps','free','df','ip','ss','grep','awk','sed','chmod','chown','tar','exit'];
+  var VM_FILES = ['README.md','access.log','script.sh','notes.txt','/etc/os-release','/etc/passwd'];
+
+  function bindVmCmdForm(){
+    var form = document.getElementById('vmCmdForm');
+    var input = document.getElementById('vmCmdInput');
+    if(!form || !input || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowUp'){
+        e.preventDefault();
+        if(!vmHist.length) return;
+        if(vmHistIdx === vmHist.length) vmDraft = input.value;
+        if(vmHistIdx > 0){ vmHistIdx--; input.value = vmHist[vmHistIdx]; }
+      } else if(e.key === 'ArrowDown'){
+        e.preventDefault();
+        if(!vmHist.length) return;
+        if(vmHistIdx < vmHist.length - 1){ vmHistIdx++; input.value = vmHist[vmHistIdx]; }
+        else { vmHistIdx = vmHist.length; input.value = vmDraft; }
+      } else if(e.key === 'Tab'){
+        e.preventDefault();
+        var parts = input.value.split(/\s+/);
+        var last = parts[parts.length - 1] || '';
+        var pool = parts.length === 1 ? VM_CMDS : VM_FILES;
+        var matches = pool.filter(function(item){ return item.indexOf(last) === 0; });
+        if(matches.length === 1){
+          parts[parts.length - 1] = matches[0];
+          input.value = parts.join(' ') + (parts.length === 1 ? ' ' : '');
+        } else if(matches.length > 1 && vmEmulator && typeof vmEmulator.keyboard_send_scancodes === 'function'){
+          vmEmulator.keyboard_send_scancodes([0x0f, 0x0f | 0x80]);
+        }
+      } else if(e.ctrlKey && (e.key === 'c' || e.key === 'C')){
+        e.preventDefault();
+        input.value = '';
+        vmHistIdx = vmHist.length;
+        if(vmEmulator && typeof vmEmulator.keyboard_send_scancodes === 'function'){
+          try{ vmEmulator.keyboard_send_scancodes([0x1d, 0x2e, 0x2e | 0x80, 0x1d | 0x80]); }catch(_e){}
+        }
+        sendKeysToVm('\x03', false);
+      } else if(e.ctrlKey && (e.key === 'l' || e.key === 'L')){
+        e.preventDefault();
+        if(vmEmulator && typeof vmEmulator.keyboard_send_scancodes === 'function'){
+          try{ vmEmulator.keyboard_send_scancodes([0x1d, 0x26, 0x26 | 0x80, 0x1d | 0x80]); }catch(_e){}
+        }
+        var serialBox = document.getElementById('vmSerialLog');
+        if(serialBox) serialBox.textContent = '';
+      }
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var cmd = (input.value || '').trim();
+      if(!cmd) return;
+      vmHist.push(cmd);
+      vmHistIdx = vmHist.length;
+      vmDraft = '';
+      input.value = '';
+
+      if(cmd === 'clear'){
+        var serialBox = document.getElementById('vmSerialLog');
+        if(serialBox) serialBox.textContent = '';
+        sendKeysToVm('clear', true);
+        return;
+      }
+
+      var sent = sendKeysToVm(cmd, true);
+      if(!sent && typeof startBuiltInPosixShell === 'function'){
+        startBuiltInPosixShell();
+        var pIn = document.getElementById('posixIn');
+        var pForm = document.getElementById('posixForm');
+        if(pIn && pForm){
+          pIn.value = cmd;
+          pForm.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+      }
+      var screenEl = document.getElementById('vmScreen');
+      if(screenEl && sent) screenEl.focus();
+    });
+  }
+
+  // Ensure command bar exists even when switching to VM tab before boot completes
+  var origSetVmUi = setVmUi;
+  setVmUi = function(active){
+    origSetVmUi(active);
+    if(active){
+      ensureVmShell();
+      bindVmCmdForm();
+    }
+  };
+
+  var origBoot = window.bootRealLinuxVM;
+  window.bootRealLinuxVM = function(){
+    var res = origBoot.apply(this, arguments);
+    bindVmCmdForm();
+    return res;
+  };
+
+  // Remove any Hindi/Hinglish language controls injected by external Quiz/Games/FAQ scripts
+  function enforceEnglishOnlyHubs(){
+    ['#nc-q-lang', '#nc-faq-lang', '#nc-g-lang', '[data-nc-lang]', '[data-lang-toggle]'].forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el){ el.remove(); });
+    });
+    document.querySelectorAll('#nc-dynamic-quiz select, #nc-it-games select, #nc-faq-hub select, #nc-dynamic-quiz button, #nc-it-games button, #nc-faq-hub button').forEach(function(el){
+      var id = (el.id || '').toLowerCase();
+      var txt = (el.textContent || '').toLowerCase();
+      if(id.indexOf('lang') !== -1 || /hinglish|हिन्दी|hindi|switch to/i.test(txt)){
+        el.remove();
+      }
+    });
+  }
+  enforceEnglishOnlyHubs();
+  if(typeof MutationObserver === 'function'){
+    var hubRoot = document.body;
+    if(hubRoot){
+      var obs = new MutationObserver(function(){ enforceEnglishOnlyHubs(); });
+      obs.observe(hubRoot, { childList: true, subtree: true });
+    }
+  }
+
+  if(vmBtn){
+    vmBtn.style.pointerEvents = 'auto';
+    vmBtn.style.position = 'relative';
+    vmBtn.style.zIndex = '2';
+    vmBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var next = !vmActive;
+      setVmUi(next);
+      if(next && !vmBooted){
+        window.bootRealLinuxVM();
+      }
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
