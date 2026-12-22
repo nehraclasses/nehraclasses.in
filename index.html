@@ -58,6 +58,20 @@ section{padding:76px 0}
 .btn.xs{padding:5px 11px;font-size:.82rem}
 
 /* Downloads */
+.dl-about{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px;margin:6px 0 26px}
+.dl-about h3{margin:0 0 8px;font:800 1.1rem var(--display)}
+.dl-about p{margin:0 0 12px;color:var(--muted);line-height:1.6}
+.dl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.dl-chips li{font:600 .8rem var(--body);background:var(--tint);border:1px solid var(--line);color:var(--green-d);padding:5px 11px;border-radius:999px}
+.dl-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:34px 0 0;align-items:start}
+.dl-duo .dl-sub{margin:0;min-width:0}
+.dl-duo .dl-grid{grid-template-columns:1fr}
+@media(max-width:760px){.dl-duo{grid-template-columns:1fr}}
+.dl-sub{margin:34px 0 0}
+.dl-sub h3{margin:0 0 4px;font:800 1.15rem var(--display)}
+.dl-sub .dl-meta{color:var(--muted);font-size:.9rem;margin:0 0 14px;display:block}
+.dl-credit{margin:30px 0 6px;text-align:center;padding:16px 18px;border:1.5px dashed var(--line);border-radius:14px;background:var(--tint);color:var(--navy);font-weight:600;line-height:1.6}
+.dl-credit small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
 .dl-head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;margin:6px 0 26px}
 .dl-head .dl-name{font:800 1.35rem var(--display)}
 .dl-head .dl-meta{color:var(--muted);font-size:.92rem}
@@ -829,14 +843,34 @@ spec:
 <section id="downloads">
   <div class="wrap">
     <h2 data-i18n="sec_downloads">Download</h2>
-    <p class="lead" data-i18n="dl_lead">Download Nehra Xterm for Windows, Linux and macOS. Choose the installer that matches your system.</p>
+    <p class="lead" data-i18n="dl_lead">Download Nehra Xterm for Windows, Linux, macOS, Android and iOS. Choose the installer that matches your system.</p>
+    <div class="dl-about">
+      <h3 data-i18n="dl_about_h">About Nehra Xterm</h3>
+      <p data-i18n="dl_about_p">Nehra Xterm is an all-in-one remote access toolbox for students, sysadmins and developers: SSH terminal, SFTP file manager, RDP desktop, port tunnels, SSH key tool and an encrypted vault in one app. Passwords are never saved in sessions or exports. Free to use, no account needed.</p>
+      <ul class="dl-chips">
+        <li>SSH</li><li>SFTP</li><li>RDP</li><li>Telnet</li><li>Tunnels</li><li>Key Tool</li><li>Encrypted Vault</li><li>Windows</li><li>Linux</li><li>macOS</li><li>Android</li><li>iOS</li>
+      </ul>
+    </div>
     <div id="dlHead" class="dl-head"></div>
     <div id="dlGrid" class="dl-grid" aria-live="polite"><p class="dl-empty">Loading downloads...</p></div>
+    <div class="dl-duo">
+      <div class="dl-sub" id="dlAndroidWrap">
+        <h3 data-i18n="dl_and_h">Android app</h3>
+        <span class="dl-meta" id="dlHeadAndroid"></span>
+        <div id="dlGridAndroid" class="dl-grid" aria-live="polite"></div>
+      </div>
+      <div class="dl-sub" id="dlIosWrap">
+        <h3 data-i18n="dl_ios_h">iPhone &amp; iPad app</h3>
+        <span class="dl-meta" id="dlHeadIos"></span>
+        <div id="dlGridIos" class="dl-grid" aria-live="polite"></div>
+      </div>
+    </div>
     <details class="dl-help">
       <summary data-i18n="dl_help_h">Install help &amp; file verification</summary>
       <p data-i18n="dl_help_smart">Windows may show a "Windows protected your PC" (SmartScreen) message for new apps. Click "More info", then "Run anyway", if you downloaded the file from this page.</p>
       <p><span data-i18n="dl_help_verify">To verify a download, compare its SHA-256 with the value on the card:</span> Windows: <code>certutil -hashfile FILE SHA256</code> &nbsp; Linux: <code>sha256sum FILE</code></p>
       <p><span data-i18n="dl_help_rpm">Install the RPM on Linux with:</span> <code>sudo rpm -i FILE.rpm</code></p>
+      <p><span data-i18n="dl_help_and">Android: open the APK, allow &quot;Install from this source&quot; when asked, then install. Requires Android 7.0 or newer. Compare the SHA-256 with:</span> <code>sha256sum FILE.apk</code></p>
     </details>
 
     <div class="dl-guides">
@@ -944,6 +978,7 @@ ls -l /Applications/NehraXterm.app/Contents/MacOS/nehraxterm</code></pre>
         </div>
       </details>
     </div>
+      <p class="dl-credit"><span data-i18n="dl_credit">Developed with &#10084; by Vikas Nehra (Nehra Classes) as a free gift for the IT community.</span><small data-i18n="dl_credit2">Learn it. Use it. Share it.</small></p>
   </div>
 </section>
 
@@ -1384,7 +1419,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
   </form>
 </div>
 
-<script type="application/json" id="downloads-json-data">{"tool":{"name":"Nehra Xterm","version":"0.3.0","description":"Nehra Xterm - SSH and server-management tool by Nehra Classes.","released":"2026-12-18","changelog_url":"https://github.com/nehraclasses/NehraXterm/releases/tag/v0.3.0"},"files":[{"platform":"windows","type":"exe","label":"Windows Setup (.exe)","note":"Recommended for most users (Auto-updater enabled)","url":"https://github.com/nehraclasses/NehraXterm/releases/download/v0.3.0/NehraXterm_0.3.0_x64-setup.exe","size":"5.1 MB","sha256":"0439995ec4a04bb4f7a1ae3dfed968485588f7dd7ab7580d027b76a16b99b616"},{"platform":"windows","type":"msi","label":"Windows Installer (.msi)","note":"For IT admins and managed deployment","url":"https://github.com/nehraclasses/NehraXterm/releases/download/v0.3.0/NehraXterm_0.3.0_x64_en-US.msi","size":"6.5 MB","sha256":"593a2eb06d8390c6f6ac3d900247709c0ff0e5b119f7533dd9f5085addfb569a"},{"platform":"linux","type":"deb","label":"Linux Debian / Ubuntu (.deb)","note":"For Debian, Ubuntu and other DEB-based distributions (v0.3.0)","url":"https://github.com/nehraclasses/NehraXterm/releases/download/v0.3.0/NehraXterm_0.3.0_amd64.deb","size":"7.9 MB","sha256":"2a8aeb7db5722bcee8efb148a42a0b4d357fe09e642149135c04c3b4c074f73b"},{"platform":"linux","type":"rpm","label":"Linux Fedora / RHEL (.rpm)","note":"For Fedora, RHEL and other RPM-based distributions (v0.3.0)","url":"https://github.com/nehraclasses/NehraXterm/releases/download/v0.3.0/NehraXterm-0.3.0-1.x86_64.rpm","size":"7.9 MB","sha256":"8c31257c17906f4147be15461d2b6052693fe327fee0f4b3258996631b6f9f0a"},{"platform":"macos","type":"dmg","label":"macOS Disk Image (.dmg)","note":"macOS installer (Apple Silicon, v0.3.0)","url":"https://github.com/nehraclasses/NehraXterm/releases/download/v0.3.0/NehraXterm_0.3.0_aarch64.dmg","size":"6.8 MB","sha256":"d8d0f1c7d5021daa99120f5bb7ccabf77be7861b5a78ca8b9ccf6f1509fb40e4"},{"platform":"macos","type":"zip","label":"macOS Application (.app.zip)","note":"Compressed macOS app bundle (v0.3.0)","url":"https://github.com/nehraclasses/NehraXterm/releases/download/v0.3.0/NehraXterm-0.3.0-macos.app.zip","size":"6.6 MB","sha256":"5fe3e938732b2a2fffac5a1d5e4e98752647fffc182803659ddb42740953d261"}]}</script>
+<script type="application/json" id="downloads-json-data">{"tool": {"name": "Nehra Xterm", "version": "1.2.0", "description": "Nehra Xterm - SSH and server-management tool by Nehra Classes.", "released": "2026-12-22", "changelog_url": "https://github.com/nehraclasses/NehraXterm/releases/tag/v1.2.0"}, "files": [{"platform": "windows", "type": "exe", "label": "Windows Setup (.exe)", "note": "Recommended for most users (Auto-updater enabled)", "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.2.0/NehraXterm_1.2.0_x64-setup.exe", "size": "7.4 MB", "sha256": "71e94148d7d578cd027d8e0cfd8fc1d4ee9d120fceaf516eac95c3d9dad66336"}, {"platform": "windows", "type": "msi", "label": "Windows Installer (.msi)", "note": "For IT admins and managed deployment", "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.2.0/NehraXterm_1.2.0_x64_en-US.msi", "size": "9.8 MB", "sha256": "3cc25c53cf8a1db8dc5edf126186ffcc62111c9161a5587a20cc3204263992f3"}, {"platform": "linux", "type": "deb", "label": "Linux Debian / Ubuntu (.deb)", "note": "For Debian, Ubuntu and other DEB-based distributions", "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.2.0/NehraXterm_1.2.0_amd64.deb", "size": "11.8 MB", "sha256": "fc010c984e4ceda42c505107387b9ac62a7230c7c7fbbeadf407f8d0b83bcb95"}, {"platform": "linux", "type": "rpm", "label": "Linux Fedora / RHEL (.rpm)", "note": "For Fedora, RHEL and other RPM-based distributions", "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.2.0/NehraXterm-1.2.0-1.x86_64.rpm", "size": "11.8 MB", "sha256": "1b1c3244f66c92a2ebca947d3cffb7ea3507ff6b5aba5e94fe92fc65bd10c08b"}, {"platform": "macos", "type": "dmg", "label": "macOS Disk Image (.dmg)", "note": "macOS installer (Apple Silicon)", "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.2.0/NehraXterm_1.2.0_aarch64.dmg", "size": "10.3 MB", "sha256": "31bfa1c60a83a525261108819f0267a278365c3837a8b633cb3d10623ad93ae8"}, {"platform": "macos", "type": "zip", "label": "macOS Application (.app.zip)", "note": "Compressed macOS app bundle", "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.2.0/NehraXterm-1.2.0-macos.app.zip", "size": "10.0 MB", "sha256": "841837841bb5299aa20280671e2db8eddd0184859e777632fe08f1604a0ef1d1"}]}</script>
 <script>
 (function(){
 var YT='https://www.youtube.com/@NehraClasses',PORTAL='https://www.nehraclasses.com',LOGIN='https://web.nehraclasses.com/login?orgCode=ljeizx',MAIL='nehraclasses@gmail.com',TEL='+91 94102 19232';
@@ -1428,7 +1463,7 @@ var curLang='en';
 try{curLang=localStorage.getItem('nc_lang')||'en'}catch(e){}
 var I18N={
   en:{
-    nav_downloads:'Download',dl_soon:'Coming soon',dl_rec:'Recommended for your system',dl_help_h:'Install help & file verification',dl_help_smart:'Windows may show a "Windows protected your PC" (SmartScreen) message for new apps. Click "More info", then "Run anyway", if you downloaded the file from this page.',dl_help_verify:'To verify a download, compare its SHA-256 with the value on the card:',dl_help_rpm:'Install the RPM on Linux with:',sec_downloads:'Download',dl_lead:'Download Nehra Xterm for Windows, Linux and macOS. Choose the installer that matches your system.',dl_btn:'Download',dl_version:'Version',dl_released:'Released',dl_size:'Size',dl_win:'Windows',dl_mac:'macOS',dl_lin:'Linux (DEB & RPM)',dl_none:'No downloads available yet. Please check back soon.',dl_changelog:'Release notes',
+    dl_and_h:'Android app',dl_ios_h:'iPhone & iPad app',dl_ios:'iOS',dl_ios_soon:'iOS app is coming soon.',dl_ios_sub:'Install from the App Store or TestFlight.',dl_btn_appstore:'App Store',dl_btn_tf:'TestFlight',dl_and:'Android',dl_about_h:'About Nehra Xterm',dl_about_p:'Nehra Xterm is an all-in-one remote access toolbox for students, sysadmins and developers: SSH terminal, SFTP file manager, RDP desktop, port tunnels, SSH key tool and an encrypted vault in one app. Passwords are never saved in sessions or exports. Free to use, no account needed.',dl_help_and:'Android: open the APK, allow "Install from this source" when asked, then install. Requires Android 7.0 or newer. Compare the SHA-256 with:',dl_credit:'Developed with ❤ by Vikas Nehra (Nehra Classes) as a free gift for the IT community.',dl_credit2:'Learn it. Use it. Share it.',dl_and_soon:'Android APK is coming soon.',dl_and_sub:'Free APK. Install it directly on your phone or tablet.',nav_downloads:'Download',dl_soon:'Coming soon',dl_rec:'Recommended for your system',dl_help_h:'Install help & file verification',dl_help_smart:'Windows may show a "Windows protected your PC" (SmartScreen) message for new apps. Click "More info", then "Run anyway", if you downloaded the file from this page.',dl_help_verify:'To verify a download, compare its SHA-256 with the value on the card:',dl_help_rpm:'Install the RPM on Linux with:',sec_downloads:'Download',dl_lead:'Download Nehra Xterm for Windows, Linux, macOS, Android and iOS. Choose the installer that matches your system.',dl_btn:'Download',dl_version:'Version',dl_released:'Released',dl_size:'Size',dl_win:'Windows',dl_mac:'macOS',dl_lin:'Linux (DEB & RPM)',dl_none:'No downloads available yet. Please check back soon.',dl_changelog:'Release notes',
     nav_courses:'Courses',nav_tools:'Lab Tools',nav_roadmap:'Roadmap',nav_about:'About Us',nav_mission:'Mission & Vision',nav_reviews:'Testimonials',nav_podcast:'Podcast & Interviews',nav_founder:'Founder',nav_refund:'Refund policy',nav_contact:'Contact',
     student_login:'Student login',menu_btn:'Menu',
     hero_tag:'IT Trainings: Computer Networking, Linux, Cloud Computing, DevOps & SRE',
@@ -1518,7 +1553,7 @@ var I18N={
     ai_fab_lbl:'Ask Nehra AI'
   },
   hi:{
-    nav_downloads:'डाउनलोड',dl_soon:'जल्द आ रहा है',dl_rec:'आपके सिस्टम के लिए सुझाया गया',dl_help_h:'इंस्टॉल मदद और फ़ाइल वेरिफ़िकेशन',dl_help_smart:'नए ऐप के लिए Windows "Windows protected your PC" (SmartScreen) संदेश दिखा सकता है। अगर फ़ाइल इसी पेज से डाउनलोड की है, तो "More info" और फिर "Run anyway" दबाएँ।',dl_help_verify:'डाउनलोड वेरिफ़ाई करने के लिए उसका SHA-256 कार्ड पर दिए मान से मिलाएँ:',dl_help_rpm:'Linux पर RPM इंस्टॉल करने के लिए:',sec_downloads:'डाउनलोड',dl_lead:'हमारा टूल Windows और Linux के लिए डाउनलोड करें। अपने सिस्टम के अनुसार इंस्टॉलर चुनें।',dl_btn:'डाउनलोड',dl_version:'वर्ज़न',dl_released:'रिलीज़',dl_size:'साइज़',dl_win:'Windows',dl_mac:'macOS',dl_lin:'Linux (DEB और RPM)',dl_none:'अभी कोई डाउनलोड उपलब्ध नहीं है। कृपया जल्द दोबारा देखें।',dl_changelog:'रिलीज़ नोट्स',
+    dl_and_h:'Android ऐप',dl_ios_h:'iPhone और iPad ऐप',dl_ios:'iOS',dl_ios_soon:'iOS ऐप जल्द आ रहा है।',dl_ios_sub:'App Store या TestFlight से इंस्टॉल करें।',dl_btn_appstore:'App Store',dl_btn_tf:'TestFlight',dl_and:'Android',dl_about_h:'Nehra Xterm के बारे में',dl_about_p:'Nehra Xterm students, sysadmins और developers के लिए ऑल-इन-वन remote access टूल है: SSH terminal, SFTP file manager, RDP desktop, port tunnels, SSH key tool और encrypted vault एक ही ऐप में। पासवर्ड कभी sessions या exports में सेव नहीं होते। मुफ़्त, अकाउंट की ज़रूरत नहीं।',dl_help_and:'Android: APK खोलें, पूछे जाने पर "इस स्रोत से इंस्टॉल" की अनुमति दें, फिर इंस्टॉल करें। Android 7.0 या नए की ज़रूरत है। SHA-256 मिलाएँ:',dl_credit:'IT community के लिए मुफ़्त तोहफ़े के रूप में विकास नेहरा (Nehra Classes) द्वारा प्रेम से बनाया गया ❤',dl_credit2:'सीखो। इस्तेमाल करो। बाँटो।',dl_and_soon:'Android APK जल्द आ रहा है।',dl_and_sub:'मुफ़्त APK। सीधे फ़ोन या टैबलेट पर इंस्टॉल करें।',nav_downloads:'डाउनलोड',dl_soon:'जल्द आ रहा है',dl_rec:'आपके सिस्टम के लिए सुझाया गया',dl_help_h:'इंस्टॉल मदद और फ़ाइल वेरिफ़िकेशन',dl_help_smart:'नए ऐप के लिए Windows "Windows protected your PC" (SmartScreen) संदेश दिखा सकता है। अगर फ़ाइल इसी पेज से डाउनलोड की है, तो "More info" और फिर "Run anyway" दबाएँ।',dl_help_verify:'डाउनलोड वेरिफ़ाई करने के लिए उसका SHA-256 कार्ड पर दिए मान से मिलाएँ:',dl_help_rpm:'Linux पर RPM इंस्टॉल करने के लिए:',sec_downloads:'डाउनलोड',dl_lead:'हमारा टूल Windows, Linux, macOS, Android और iOS के लिए डाउनलोड करें। अपने सिस्टम के अनुसार इंस्टॉलर चुनें।',dl_btn:'डाउनलोड',dl_version:'वर्ज़न',dl_released:'रिलीज़',dl_size:'साइज़',dl_win:'Windows',dl_mac:'macOS',dl_lin:'Linux (DEB और RPM)',dl_none:'अभी कोई डाउनलोड उपलब्ध नहीं है। कृपया जल्द दोबारा देखें।',dl_changelog:'रिलीज़ नोट्स',
     nav_courses:'कोर्सेज',nav_tools:'लैब टूल्स',nav_roadmap:'रोडमैप',nav_about:'हमारे बारे में',nav_mission:'मिशन और विज़न',nav_reviews:'स्टूडेंट रिव्यू',nav_podcast:'पॉडकास्ट व इंटरव्यू',nav_founder:'फाउंडर',nav_refund:'रिफंड पॉलिसी',nav_contact:'संपर्क करें',
     student_login:'स्टूडेंट लॉगिन',menu_btn:'मेनू',
     hero_tag:'IT ट्रेनिंग: कंप्यूटर नेटवर्किंग, Linux, क्लाउड कंप्यूटिंग, DevOps और SRE',
@@ -3822,21 +3857,23 @@ if($('aiForm'))$('aiForm').addEventListener('submit',function(e){
 var DL_DATA=null;
 function dlEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var DL_ICON={
+  ios:'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-.9 2.8-2.1.9-1.3 1.2-2.6 1.2-2.7-.1 0-2.4-.9-2.4-4.3zM14.5 6.5c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.8-1.2z"/></svg>',
+  android:'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1c.55 0 1-.45 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8zm17 0A1.5 1.5 0 0 0 19 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8zM15.53 2.16l1.3-1.3a.5.5 0 0 0-.7-.7l-1.48 1.48A5.97 5.97 0 0 0 12 1c-.96 0-1.86.23-2.66.64L7.85.16a.5.5 0 0 0-.7.7l1.31 1.3A5.97 5.97 0 0 0 6 7h12a5.97 5.97 0 0 0-2.47-4.84zM10 5H9V4h1zm5 0h-1V4h1z"/></svg>',
   windows:'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v6.7H3zM11.5 4.4 21 3v8.2h-9.5zM3 12.2h7.5v6.7L3 18zM11.5 12.2H21V21l-9.5-1.3z"/></svg>',
   linux:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 10 10 13 6 16"/><line x1="12" y1="16" x2="18" y2="16"/></svg>',
   macos:'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-.9 2.8-2.1.9-1.3 1.2-2.6 1.2-2.7-.1 0-2.4-.9-2.4-4.3zM14.5 6.5c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.8-1.2z"/></svg>'
 };
-function dlUserOS(){var u=(navigator.userAgent||'').toLowerCase(),p=(navigator.platform||'').toLowerCase();if(u.indexOf('android')>-1)return '';if(u.indexOf('iphone')>-1||u.indexOf('ipad')>-1||u.indexOf('mac os')>-1||p.indexOf('mac')>-1)return 'macos';if(u.indexOf('win')>-1)return 'windows';if(u.indexOf('linux')>-1||u.indexOf('x11')>-1)return 'linux';return ''}
-function renderDownloads(){
+function dlUserOS(){var u=(navigator.userAgent||'').toLowerCase(),p=(navigator.platform||'').toLowerCase();if(u.indexOf('android')>-1)return 'android';if(u.indexOf('iphone')>-1||u.indexOf('ipad')>-1)return 'ios';if(u.indexOf('mac os')>-1||p.indexOf('mac')>-1)return 'macos';if(u.indexOf('win')>-1)return 'windows';if(u.indexOf('linux')>-1||u.indexOf('x11')>-1)return 'linux';return ''}
+function renderDownloadsPC(){
   var grid=document.getElementById('dlGrid'),head=document.getElementById('dlHead');
   if(!grid)return;
   var d=I18N[curLang]||I18N.en;
   if(DL_DATA===null){
     DL_DATA=false;
-    fetch('downloads.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('downloads.json unavailable');return r.json()}).then(function(j){DL_DATA=j;renderDownloads()}).catch(function(){
+    fetch('downloads.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('downloads.json unavailable');return r.json()}).then(function(j){DL_DATA=j;renderDownloadsPC()}).catch(function(){
       var embedded=document.getElementById('downloads-json-data');
       try{DL_DATA=embedded?JSON.parse(embedded.textContent):{files:[]}}catch(e){DL_DATA={files:[]}}
-      renderDownloads();
+      renderDownloadsPC();
     });
     return;
   }
@@ -3871,6 +3908,51 @@ function renderDownloads(){
       +'</div>';
   }).join('');
 }
+
+var DL_MOB={};
+function renderMobile(key){
+  var C={android:{file:'downloads-android.json',grid:'dlGridAndroid',head:'dlHeadAndroid',plat:'dl_and',platDef:'Android',soon:'dl_and_soon',sub:'dl_and_sub',title:'Nehra Xterm - Android',ext:'apk',lbl:'Android APK'},
+         ios:{file:'downloads-ios.json',grid:'dlGridIos',head:'dlHeadIos',plat:'dl_ios',platDef:'iOS',soon:'dl_ios_soon',sub:'dl_ios_sub',title:'Nehra Xterm - iPhone & iPad',ext:'ipa',lbl:'iOS app'}}[key];
+  var grid=document.getElementById(C.grid),head=document.getElementById(C.head);
+  if(!grid)return;
+  var d=I18N[curLang]||I18N.en,en=I18N.en;
+  function T(k){return d[k]||en[k]||''}
+  if(!(key in DL_MOB)){
+    DL_MOB[key]=false;
+    fetch(C.file+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('na');return r.json()}).then(function(j){DL_MOB[key]=j;renderMobile(key)}).catch(function(){DL_MOB[key]={files:[]};renderMobile(key)});
+    return;
+  }
+  if(DL_MOB[key]===false)return;
+  var data=DL_MOB[key],files=(data.files||[]).filter(function(f){return f&&f.url});
+  var t=data.tool||{};
+  var plat=T(C.plat)||C.platDef;
+  if(!files.length){
+    head.textContent='';
+    grid.innerHTML='<div class="dl-card soon"><div class="dl-top"><span class="dl-ico">'+DL_ICON[key]+'</span><span class="dl-badge">.'+C.ext+'</span></div><h3>'+dlEsc(C.title)+'</h3><p class="dl-note">'+dlEsc(T(C.soon))+'</p><span class="btn dl-disabled" aria-disabled="true">'+dlEsc(T('dl_soon'))+'</span></div>';
+    return;
+  }
+  var bits=[T(C.sub)];
+  if(t.version)bits.push(T('dl_version')+': '+t.version);
+  if(t.released)bits.push(T('dl_released')+': '+t.released);
+  head.innerHTML=bits.map(dlEsc).join(' &middot; ')+(t.changelog_url&&/^https:\/\//i.test(t.changelog_url)?' &middot; <a href="'+dlEsc(t.changelog_url)+'" target="_blank" rel="noopener">'+dlEsc(T('dl_changelog'))+'</a>':'');
+  var rec=dlUserOS()===key,recDone=false;
+  grid.innerHTML=files.map(function(f){
+    var safe='';try{var u=new URL(String(f.url),location.href);if(u.protocol==='https:')safe=u.href}catch(e){}
+    if(!safe)return '';
+    var ext=String(f.type||C.ext).toLowerCase();
+    var soon=!!f.coming_soon;
+    var r=rec&&!recDone&&!soon;if(r)recDone=true;
+    var btn=ext==='appstore'?T('dl_btn_appstore'):(ext==='testflight'?T('dl_btn_tf'):T('dl_btn'));
+    var badge=ext==='appstore'?'App Store':(ext==='testflight'?'TestFlight':'.'+ext);
+    return '<div class="dl-card'+(r?' rec':'')+(soon?' soon':'')+'"><div class="dl-top"><span class="dl-ico">'+DL_ICON[key]+'</span><span class="dl-badge">'+dlEsc(badge)+'</span>'+(r?'<span class="dl-rec">'+dlEsc(T('dl_rec'))+'</span>':'')+'</div>'
+      +'<h3>'+dlEsc(f.label||C.lbl)+'</h3>'
+      +(f.note?'<p class="dl-note">'+dlEsc(f.note)+'</p>':'')
+      +'<p class="dl-info">'+dlEsc(plat)+(f.min_os?' &middot; '+dlEsc(f.min_os):'')+(f.size?' &middot; '+dlEsc(T('dl_size'))+': '+dlEsc(f.size):'')+'</p>'
+      +(f.sha256?'<p class="dl-sha">SHA-256: '+dlEsc(f.sha256)+'</p>':'')
+      +(soon?'<span class="btn dl-disabled" aria-disabled="true">'+dlEsc(T('dl_soon'))+'</span>':'<a class="btn green" href="'+dlEsc(safe)+'" target="_blank" rel="noopener">&#11015; '+dlEsc(btn)+'</a>')+'</div>';
+  }).join('');
+}
+function renderDownloads(){renderDownloadsPC();renderMobile('android');renderMobile('ios')}
 
 applyLanguage(curLang);
 if(typeof runLinter==='function')runLinter();

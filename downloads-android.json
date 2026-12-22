@@ -1,0 +1,20 @@
+{
+  "tool": {
+    "name": "Nehra Xterm",
+    "version": "0.9.0",
+    "description": "Nehra Xterm for Android - SSH, SFTP, RDP, VNC, FTP, servers and Linux terminal by Nehra Classes.",
+    "released": "2026-12-22",
+    "changelog_url": "https://github.com/nehraclasses/NehraXterm-Android/releases/tag/v0.9.0"
+  },
+  "files": [
+    {
+      "platform": "android",
+      "type": "apk",
+      "label": "Android APK (.apk)",
+      "note": "Free APK. Allow install from unknown sources. Android 7.0 or newer.",
+      "url": "https://github.com/nehraclasses/NehraXterm-Android/releases/download/v0.9.0/NehraXterm-Android-v0.9.0.apk",
+      "size": "152.5 MB",
+      "sha256": "c7e99cb9b7aabade79a7394d287775f6e7582d3dce0040931835ee23c64e271c"
+    }
+  ]
+}
