@@ -4,6 +4,11 @@
   "main": "worker.js",
   // Test address. Set to false once the custom domain works.
   "workers_dev": true,
+  // Live addresses. Cloudflare creates the DNS records and certificates on deploy.
+  "routes": [
+    { "pattern": "www.nehraclasses.in", "custom_domain": true },
+    { "pattern": "nehraclasses.in", "custom_domain": true }
+  ],
   "compatibility_date": "2026-10-01",
   "build": { "command": "node tools/build.mjs" },
   "assets": {
