@@ -2,6 +2,8 @@
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "nehraclasses",
   "main": "worker.js",
+  // Test address. Set to false once the custom domain works.
+  "workers_dev": true,
   "compatibility_date": "2026-10-01",
   "build": { "command": "node tools/build.mjs" },
   "assets": {
