@@ -24,6 +24,7 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | Texts in English and Hindi | `index.html` (`var I18N=`) |
 | Price date shown under the courses | `price_note` in `index.html`, in both languages |
 | FAQ | `faq-data.js` |
+| Android app privacy policy | `partials/xterm-privacy.html` (date and first lines: `PRIVACY` in `tools/build.mjs`). Keep the address `/nehraxterm-privacy.html`: the app opens it |
 | Nehra Xterm downloads | `downloads.json`, `downloads-android.json`, and `downloads-ios.json` when the iOS app is out |
 | Install guides | `partials/xterm-guides.html` |
 | Tool pages and page titles | `tools/pages.mjs` |

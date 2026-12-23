@@ -405,8 +405,9 @@ dialog::backdrop{background:rgba(11,17,80,.72)}
 dialog.policy-dlg{max-width:780px}
 .pol-list{display:grid;gap:14px;margin:18px 0}
 .pol-item{background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:14px 18px}
-.pol-item h4{margin:0 0 6px;font:700 1rem var(--display);color:var(--navy)}
+.pol-item h4,.inner .pol-item h2{margin:0 0 6px;font:700 1rem var(--display);color:var(--navy)}
 .pol-item p{margin:0;font-size:.93rem;color:var(--muted)}
+.pol-item p+p,.pol-item ul+p{margin-top:8px}
 .pol-item ul{margin:6px 0 0;padding-left:1.25em;font-size:.93rem;color:var(--muted)}
 .pol-item li{margin-bottom:4px}
 .pol-item a{color:var(--green-d);font-weight:600;text-underline-offset:3px}
@@ -575,6 +576,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
           <a href="#founder" data-i18n="nav_founder">Founder</a>
           <a href="#faq" data-i18n="nav_faq">FAQs</a>
           <a href="#refund" data-open-policy data-i18n="nav_refund">Refund policy</a>
+          <a href="/nehraxterm-privacy.html" data-open-privacy data-i18n="nav_privacy">Android app privacy policy</a>
         </div>
       </details>
     </nav>
@@ -975,6 +977,7 @@ spec:
         <h3 data-i18n="dl_and_h">Android app</h3>
         <span class="dl-meta" id="dlHeadAndroid"></span>
         <div id="dlGridAndroid" class="dl-grid" aria-live="polite"></div>
+        <p class="dl-meta" style="margin-top:12px"><a href="/nehraxterm-privacy.html" data-open-privacy data-i18n="nav_privacy">Android app privacy policy</a></p>
       </div>
       <div class="dl-sub" id="dlIosWrap">
         <h3 data-i18n="dl_ios_h">iPhone &amp; iPad app</h3>
@@ -1268,6 +1271,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
         <li><a href="https://www.youtube.com/show/VLPLOPLipPYaZZE?sbp=QAE%3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>ANA Show</a></li>
         <li><a href="https://www.nehraclasses.com/free-content" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="foot_free">Free content</span></a></li>
         <li><a href="#refund" data-open-policy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_refund">Refund policy</span></a></li>
+        <li><a href="/nehraxterm-privacy.html" data-open-privacy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_privacy">Android app privacy policy</span></a></li>
       </ul></div>
       <div><h4 data-i18n="foot_connect">Connect</h4><ul>
         <li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
@@ -1304,6 +1308,15 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
     <button class="btn" id="dPrint" type="button" data-i18n="btn_pdf_syl">Download / Print Syllabus PDF</button>
     <button class="btn" id="da" type="button" data-i18n="btn_ask_course">Ask about this course</button>
   </div>
+</div></dialog>
+
+<!-- Android app privacy policy. The text is in partials/xterm-privacy.html; the build puts it here and on /nehraxterm-privacy.html -->
+<dialog id="prvDlg" class="policy-dlg" aria-labelledby="prvTitle"><div class="dlg">
+  <button type="button" class="x" id="prvX" aria-label="Close">&times;</button>
+  <small style="font:600 .8rem var(--mono);color:var(--green-d)">NEHRA CLASSES &bull; IGNITING THE MINDS</small>
+  <h3 id="prvTitle" style="font-size:1.55rem;margin:6px 0 8px">NehraXterm for Android: Privacy Policy</h3>
+  <!-- privacy-text -->
+  <div class="cta" style="margin-top:20px"><button class="btn green" id="prvClose" type="button" data-i18n="btn_close">Close</button><a class="btn" href="/nehraxterm-privacy.html" data-i18n="prv_page">Open as a page</a></div>
 </div></dialog>
 
 <!-- Application Course Refund Policy Modal -->
@@ -1485,7 +1498,7 @@ var I18N={
     pol7_h:'7. Policy Changes',pol7_p:'Our refund policy is subject to change without prior notice. Any updates or modifications will be communicated through our official website or via email to enrolled students.',
     pol8_h:'8. Contact Information',pol8_p:'For refund inquiries or assistance, please contact our support team at nehraclasses@gmail.com or on WhatsApp at +91-9410219232.',
     pol_note:'By enrolling in our courses or using our services, you agree to abide by the terms and conditions outlined in this refund policy. We reserve the right to refuse or limit refunds in cases of suspected abuse or fraudulent activity. Thank you for choosing Nehra Classes® for your educational needs.',
-    btn_req_ref:'Request a refund',btn_close:'Close',
+    btn_req_ref:'Request a refund',nav_privacy:'Android app privacy policy',prv_page:'Open as a page',btn_close:'Close',
     tt_all:'All Tools (9)',tt_linux:'Linux & Permissions',tt_devops:'DevOps & Validators',tt_git:'Git Visualizer',tt_yt:'YouTube & Notes Index',
     perm_h:'Linux chmod, chown & umask Calculator',perm_p:'Toggle Read, Write, Execute and Special bits to generate octal/symbolic permissions and simulate default file/directory creation with umask.',
     perm_role:'Role',perm_u:'Owner (u)',perm_g:'Group (g)',perm_o:'Others (o)',
@@ -1583,7 +1596,7 @@ var I18N={
     pol7_h:'7. नीति में परिवर्तन',pol7_p:'हमारी रिफंड पॉलिसी बिना पूर्व सूचना के परिवर्तन के अधीन है। कोई भी अपडेट आधिकारिक वेबसाइट या ईमेल द्वारा सूचित किया जाएगा।',
     pol8_h:'8. संपर्क जानकारी',pol8_p:'रिफंड संबंधी सहायता के लिए nehraclasses@gmail.com पर ईमेल करें या WhatsApp (+91-9410219232) पर संपर्क करें।',
     pol_note:'हमारे कोर्सेज में नामांकन करके आप इस रिफंड पॉलिसी की शर्तों से सहमत होते हैं। दुरुपयोग या धोखाधड़ी की स्थिति में रिफंड अस्वीकार करने का अधिकार सुरक्षित है। Nehra Classes® चुनने के लिए धन्यवाद।',
-    btn_req_ref:'रिफंड का अनुरोध करें',btn_close:'बंद करें',
+    btn_req_ref:'रिफंड का अनुरोध करें',nav_privacy:'Android ऐप प्राइवेसी पॉलिसी',prv_page:'अलग पेज पर खोलें',btn_close:'बंद करें',
     tt_all:'सभी टूल्स (9)',tt_linux:'Linux और परमिशन',tt_devops:'DevOps और वैलिडेटर',tt_git:'Git विज़ुअलाइज़र',tt_yt:'YouTube और नोट्स इंडेक्स',
     perm_h:'Linux chmod, chown और umask कैलकुलेटर',perm_p:'ऑक्टल/सिंबॉलिक परमिशन जनरेट करने और umask के साथ नई फ़ाइल/डायरेक्टरी की डिफ़ॉल्ट परमिशन देखने के लिए चेकबॉक्स चुनें।',
     perm_role:'भूमिका',perm_u:'मालिक (Owner)',perm_g:'समूह (Group)',perm_o:'अन्य (Others)',
@@ -1698,6 +1711,15 @@ if($('polReq'))$('polReq').onclick=function(){
 };
 if(window.location.hash==='#refund')openPolicy();
 window.addEventListener('hashchange',function(){if(location.hash==='#refund')openPolicy()});
+
+/* ---------- Android app privacy policy ---------- */
+var prvDlg=$('prvDlg');
+function openPrivacy(e){if(e)e.preventDefault();openModalSafe(prvDlg)}
+document.querySelectorAll('[data-open-privacy]').forEach(function(el){el.addEventListener('click',openPrivacy)});
+$('prvX').onclick=$('prvClose').onclick=function(){closeModalSafe(prvDlg)};
+prvDlg.addEventListener('click',function(e){if(e.target===prvDlg)closeModalSafe(prvDlg)});
+if(location.hash==='#app-privacy')openPrivacy();
+window.addEventListener('hashchange',function(){if(location.hash==='#app-privacy')openPrivacy()});
 
 /* ---------- Courses (Updated URLs + Full PDF Syllabi in EN & HI) ---------- */
 /* Free playlists on YouTube. n = videos in the playlist, free = videos without "Members only" (counted 23 Dec 2026).

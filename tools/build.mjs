@@ -76,6 +76,17 @@ const L = (o, k, lang) => (lang === "hi" ? o[k + "_hi"] ?? o[k] : o[k]);
 const rupee = (n) => "₹" + n.toLocaleString("en-IN");
 const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
 
+// ---------- Android app privacy policy (pop-up on the home page, and the page that the app opens) ----------
+const PRIVACY = `<p style="color:var(--muted)">Effective date: 23 December 2026</p>
+<p style="color:var(--muted)">This policy covers the Google Play version of NehraXterm (in.nehraclasses.nehraxterm), made by Nehra Classes. Contact: <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a>.</p>
+<div class="pol-list" lang="en">
+${read("partials/xterm-privacy.html")}</div>`;
+function privacy() {
+  const url = SITE + "/nehraxterm-privacy", t = "NehraXterm for Android: Privacy Policy";
+  const html = layout({ p: "", lang: "en", title: t, desc: "Privacy policy of the NehraXterm Android app by Nehra Classes: no data collection, no ads, no analytics, no account.", body: `<h1>${t}</h1>\n${PRIVACY}` });
+  write("nehraxterm-privacy.html", html.replace('<meta name="robots" content="noindex">', `<link rel="canonical" href="${url}">`).replace(`<meta property="og:url" content="${SITE}/">`, `<meta property="og:url" content="${url}">`));
+}
+
 // ---------- home pages ----------
 function home(lang) {
   const hi = lang === "hi";
@@ -86,6 +97,8 @@ function home(lang) {
   const free = FREE.map((c) => `<article class="card"><h3>${esc(L(c, "t", lang))}</h3><p>${esc(L(c, "s", lang))}</p><p class="free-n">${esc((c.free === c.n ? T.free_all : T.free_some).replace("{f}", c.free).replace("{n}", c.n))}</p><div class="row"><a class="btn green sm" href="https://www.youtube.com/playlist?list=${c.pl}" target="_blank" rel="noopener">${esc(T.btn_watch_yt)}</a></div></article>`).join("");
   h = h.replace('id="fgrid"></div>', () => `id="fgrid">${free}</div>`);
   const faq = FAQS.map((f) => `<details class="nc-faq-item"><summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
+  must(h.includes("<!-- privacy-text -->"), "privacy pop-up");
+  h = h.replace("<!-- privacy-text -->", () => PRIVACY.replace(/(<\/?)h2>/g, "$1h4>"));
   h = h.replace('<div id="nc-faq-list"></div>', () => `<div id="nc-faq-list">${faq}</div>`);
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
@@ -114,7 +127,7 @@ const fonts = src.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0]
 function layout({ p, lang, title, desc, graph, body, script = "" }) {
   const u = UI[lang], b = base(lang), d = I18N[lang], other = lang === "hi" ? "" : "/hi";
   const nav = [["/courses/", d.nav_courses], ["/#tools-hub", d.nav_tools], ["/nehra-xterm/", d.nav_downloads], ["/#roadmap", d.nav_roadmap], ["/#about", d.nav_about], ["/#contact", d.nav_contact]];
-  const more = [["free-videos", d.sec_free], ["testimonials", d.nav_reviews], ["nc-dynamic-quiz", d.nav_quiz], ["nc-it-games", d.nav_games], ["community", d.nav_podcast], ["mission", d.nav_mission], ["founder", d.nav_founder], ["faq", d.nav_faq], ["refund", d.nav_refund]];
+  const more = [["free-videos", d.sec_free], ["testimonials", d.nav_reviews], ["nc-dynamic-quiz", d.nav_quiz], ["nc-it-games", d.nav_games], ["community", d.nav_podcast], ["mission", d.nav_mission], ["founder", d.nav_founder], ["faq", d.nav_faq], ["refund", d.nav_refund], ["app-privacy", d.nav_privacy]];
   const brand = `<a class="brand" href="${b}/"><picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Nehra Classes® logo" width="46" height="46"></picture><div class="brand-txt"><span>Nehra <b>Classes</b><sup>&reg;</sup></span><small>Igniting The Minds</small></div></a>`;
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -165,7 +178,7 @@ ${body}
       <div>${brand}<p style="margin-top:14px;max-width:34ch">${esc(d.foot_desc)}</p></div>
       <div><h4>${esc(d.nav_courses)}</h4><ul>${COURSES.map((c) => `<li><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></li>`).join("")}</ul></div>
       <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/nehra-xterm/">Nehra Xterm</a></li></ul></div>
-      <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li></ul></div>
+      <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li><li><a href="/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a></li></ul></div>
     </div>
     <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
   </div>
@@ -286,6 +299,7 @@ for (const lang of ["en", "hi"]) {
   TOOLS.forEach((t) => tool(t, lang));
   xterm(lang);
 }
+privacy();
 write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehra-xterm/">Nehra Xterm</a></p>' }));
 write("assets/site.css", css + read("partials/inner.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
