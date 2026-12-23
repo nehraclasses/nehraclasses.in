@@ -17,6 +17,7 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | To change | Edit |
 |---|---|
 | Home page, course list, prices, syllabus, reviews | `index.html` (`var C=[`, `var REVIEWS=[`) |
+| YouTube membership price | `index.html`: `var MEM={price:...}` |
 | Texts in English and Hindi | `index.html` (`var I18N=`) |
 | Price date shown under the courses | `price_note` in `index.html`, in both languages |
 | FAQ | `faq-data.js` |

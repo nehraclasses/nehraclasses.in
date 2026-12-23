@@ -32,6 +32,7 @@ function literal(text, marker) {
   throw new Error("build: unclosed literal " + marker);
 }
 const COURSES = literal(src, "var C=[");
+const MEM = literal(src, "var MEM={");
 const I18N = literal(src, "var I18N={");
 const FAQS = literal(read("faq-data.js"), "const FAQS = [");
 const DL = JSON.parse(read("downloads.json"));
@@ -180,10 +181,11 @@ ${script}
 const trail = (lang, items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([t, h]) => (h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`)).join(" / ")}</nav>`;
 
 // ---------- course pages ----------
-const priceHtml = (c, lang) => c.price
-  ? `<p class="price"><b>${rupee(c.price)}</b> <s>${rupee(c.mrp)}</s></p><p class="price-note" style="margin-top:4px">${esc(I18N[lang].price_note)}</p>`
-  : `<p class="price"><b>YouTube</b></p>`;
-const mainBtn = (c, lang) => `<a class="btn green" href="${c.url}" target="_blank" rel="noopener">${esc(c.price ? I18N[lang].btn_enrol_portal : I18N[lang].btn_watch_yt)}</a>`;
+const priceLine = (c, lang) => `<p class="price">${c.price ? `<b>${rupee(c.price)}</b> <s>${rupee(c.mrp)}</s>` : c.mem ? `<b>${rupee(MEM.price)}</b>${esc(I18N[lang].per_month)}` : `<b>${esc(I18N[lang].free_yt)}</b> ${esc(I18N[lang].on_yt)}`}</p>`;
+const priceHtml = (c, lang) => priceLine(c, lang) + (c.price || c.mem ? `<p class="price-note" style="margin-top:4px">${esc(c.price ? I18N[lang].price_note : I18N[lang].mem_card)}</p>` : "");
+const btnText = (c, lang) => I18N[lang][c.price ? "btn_enrol_portal" : c.mem ? "btn_join" : "btn_watch_yt"];
+const mainBtn = (c, lang) => `<a class="btn green" href="${c.mem ? MEM.url : c.url}" target="_blank" rel="noopener">${esc(btnText(c, lang))}</a>`;
+const memBox = (lang) => `<div class="mem-box"><div><h3>${esc(I18N[lang].mem_h)}</h3><p>${esc(I18N[lang].mem_p)}</p></div><div class="mem-buy"><p class="price"><b>${rupee(MEM.price)}</b>${esc(I18N[lang].per_month)}</p><a class="btn green" href="${MEM.url}" target="_blank" rel="noopener">${esc(I18N[lang].btn_join)}</a></div></div>`;
 
 function course(c, lang) {
   const u = UI[lang], b = base(lang), p = `/courses/${c.slug}/`, t = L(c, "t", lang), s = L(c, "s", lang);
@@ -195,7 +197,7 @@ function course(c, lang) {
     <h1>${esc(t)}</h1>
     <p class="lead">${esc(s)}</p>
     ${c.note ? `<p class="c-note">${esc(L(c, "note", lang))}</p>` : ""}
-    <div class="cp-top">${c.price ? `<p class="price"><b>${rupee(c.price)}</b> <s>${rupee(c.mrp)}</s></p>` : ""}${mainBtn(c, lang)}</div>
+    <div class="cp-top">${priceLine(c, lang)}${mainBtn(c, lang)}</div>
     <h2>${esc(u.learn)}</h2>
     <ol class="mods">${L(c, "m", lang).map((m) => { const k = m.search(/:\s/); return k > 0 && k < 60 ? `<li><b>${esc(m.slice(0, k))}</b><span>${esc(m.slice(k + 1).trim())}</span></li>` : `<li><span>${esc(m)}</span></li>`; }).join("")}</ol>
   </div>
@@ -203,6 +205,7 @@ function course(c, lang) {
     ${priceHtml(c, lang)}
     <dl><dt>${esc(u.format)}</dt><dd>${esc(L(c, "f", lang))}</dd><dt>${esc(u.level)}</dt><dd>${esc(L(c, "l", lang))}</dd><dt>${esc(u.trainer)}</dt><dd>Vikas Nehra</dd></dl>
     ${mainBtn(c, lang)}
+    ${c.mem ? `<a class="btn" href="${c.url}" target="_blank" rel="noopener">${esc(I18N[lang].btn_playlist)}</a>` : ""}
     ${c.pdf ? `<a class="btn" href="${c.pdf}" target="_blank" rel="noopener">${esc(u.pdf)}</a>` : ""}
     <a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${esc(u.ask)}</a>
   </aside>
@@ -217,8 +220,9 @@ function courseIndex(lang) {
   const u = UI[lang], b = base(lang), p = "/courses/";
   const body = `${trail(lang, [[u.home, b + "/"], [u.courses]])}
 <h1>${esc(u.coursesH)}</h1><p class="lead">${esc(u.coursesLead)}</p>
-<div class="grid">${COURSES.map((c) => `<article class="card"><small>${esc(c.badge)}</small><h3><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></h3><p>${esc(L(c, "s", lang))}</p>${c.price ? `<p class="price"><b>${rupee(c.price)}</b> <s>${rupee(c.mrp)}</s></p>` : ""}<div class="row"><a class="btn green sm" href="${b}/courses/${c.slug}/">${esc(u.details)}</a></div></article>`).join("")}</div>
-<p class="price-note">${esc(I18N[lang].price_note)}</p>`;
+<div class="grid">${COURSES.map((c) => `<article class="card"><small>${esc(c.badge)}</small><h3><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></h3><p>${esc(L(c, "s", lang))}</p>${priceLine(c, lang)}<div class="row"><a class="btn green sm" href="${b}/courses/${c.slug}/">${esc(u.details)}</a></div></article>`).join("")}</div>
+<p class="price-note">${esc(I18N[lang].price_note)}</p>
+${memBox(lang)}`;
   page(p, lang, layout({ p, lang, title: u.coursesTitle, desc: u.coursesLead, graph: [crumbs([[u.home, b + "/"], [u.courses, b + p]])], body }));
 }
 

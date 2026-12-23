@@ -1,10 +1,14 @@
-// /live.json: the live or next scheduled public stream of the YouTube channel, for the home page timer.
-// Reply: {"ok": true, "live": {id, title} | null, "next": {id, title, start} | null}. Without a key: {"ok": false}
+// /live.json: facts about the YouTube channel for the home page: the live or next public stream (timer),
+// the subscriber count (YouTube rounds it to three digits) and the number of videos in the course playlists.
+// Reply: {"ok": true, "live": {id, title} | null, "next": {id, title, start} | null, "subs": n, "lists": {playlistId: n}}.
+// Without a key: {"ok": false}
 import { json, withDb } from "./_shared.js";
 
 const HANDLE = "NehraClasses";
+// Course playlists on YouTube. Same ids as in the course list ("var C") in index.html.
+const PLAYLISTS = ["PLCncMLS08qaU", "PLB2tEhhvGQOc", "PLZLDm-DQcr60"];
 const API = "https://www.googleapis.com/youtube/v3/";
-const TTL = 300; // seconds between two checks of YouTube (3 to 4 of the 10,000 free units each)
+const TTL = 300; // seconds between two checks of YouTube (5 of the 10,000 free units each)
 
 async function yt(env, path, params) {
   const res = await fetch(API + path + "?" + new URLSearchParams(params), { headers: { "X-Goog-Api-Key": env.YOUTUBE_API_KEY } });
@@ -15,14 +19,21 @@ async function yt(env, path, params) {
 const ids = (list) => (list.items || []).map((i) => i.contentDetails.videoId);
 
 export async function readChannel(env, now = Date.now()) {
-  const ch = await yt(env, "channels", { part: "contentDetails", forHandle: HANDLE });
+  const ch = await yt(env, "channels", { part: "contentDetails,statistics", forHandle: HANDLE });
   const uploads = ch.items[0].contentDetails.relatedPlaylists.uploads;
+  const st = ch.items[0].statistics || {};
+  const subs = st.hiddenSubscriberCount ? 0 : Number(st.subscriberCount) || 0;
   const page = (playlistId) => yt(env, "playlistItems", { part: "contentDetails", playlistId, maxResults: "50" });
   // "UUMO" + channel id is the list of members-only videos. The timer is for free classes.
-  const [all, members] = await Promise.all([page(uploads), page(uploads.replace(/^UU/, "UUMO")).catch(() => ({}))]);
+  const [all, members, pl] = await Promise.all([
+    page(uploads),
+    page(uploads.replace(/^UU/, "UUMO")).catch(() => ({})),
+    yt(env, "playlists", { part: "contentDetails", id: PLAYLISTS.join(",") }).catch(() => ({})),
+  ]);
+  const lists = Object.fromEntries((pl.items || []).map((p) => [p.id, p.contentDetails.itemCount]));
   const paid = new Set(ids(members));
   const wanted = ids(all).filter((id) => !paid.has(id));
-  if (!wanted.length) return { ok: true, live: null, next: null };
+  if (!wanted.length) return { ok: true, live: null, next: null, subs, lists };
   const { items = [] } = await yt(env, "videos", { part: "snippet,liveStreamingDetails,status", id: wanted.join(",") });
   const pub = items.filter((v) => v.status.privacyStatus === "public");
   const live = pub.find((v) => v.snippet.liveBroadcastContent === "live");
@@ -31,7 +42,7 @@ export async function readChannel(env, now = Date.now()) {
     .map((v) => ({ id: v.id, title: v.snippet.title, start: v.liveStreamingDetails.scheduledStartTime }))
     .filter((v) => Date.parse(v.start) > now - 30 * 60000) // skip streams that never started
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
-  return { ok: true, live: live ? { id: live.id, title: live.snippet.title } : null, next: next || null };
+  return { ok: true, live: live ? { id: live.id, title: live.snippet.title } : null, next: next || null, subs, lists };
 }
 
 export async function onRequestGet({ env }) {

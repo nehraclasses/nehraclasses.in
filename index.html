@@ -461,6 +461,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(30,154,16,.35);bo
 /* Course price, reviews, About */
 .card h3 a{text-decoration:none}.card h3 a:hover{color:var(--green-d);text-decoration:underline}
 .price{margin:0;font-size:.95rem;color:var(--muted)}.price b{font:800 1.35rem var(--display);color:var(--navy);margin-right:4px}
+.mem-box{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:24px;padding:22px 24px;background:var(--card);border:1.5px solid var(--green);border-radius:12px}
+.mem-box>div:first-child{flex:1 1 340px;min-width:0}.mem-box h3{margin:0 0 6px}.mem-box p{margin:0;color:var(--muted)}
+.mem-buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.c-note a{color:var(--green-d);text-decoration:underline}
 .price-note{margin:16px 0 0;font-size:.88rem;color:var(--muted)}
 .c-note{margin:0;font-size:.88rem;color:var(--muted);border-left:3px solid var(--green);padding-left:10px}
 .t-foot small{color:var(--muted);text-align:right}
@@ -671,6 +675,10 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
     </div>
     <div class="grid" id="cgrid"></div>
     <p class="price-note" data-i18n="price_note">Prices checked on the portal on 23 December 2026.</p>
+    <div class="mem-box">
+      <div><h3 data-i18n="mem_h">One membership, all courses</h3><p data-i18n="mem_p">The Nehra Classes Academy membership on YouTube includes the videos of every course.</p></div>
+      <div class="mem-buy"><p class="price"><b id="memPrice">₹1,599</b><span data-i18n="per_month">/month</span></p><a class="btn green" id="memJoin" href="https://www.youtube.com/@NehraClasses/join" target="_blank" rel="noopener" data-i18n="btn_join">Join membership</a></div>
+    </div>
     <div class="cta" style="margin-top:28px"><a class="btn green" href="https://www.nehraclasses.com/courses" target="_blank" rel="noopener" data-i18n="btn_browse_all">Browse all courses on portal</a></div>
     <div class="more">
       <h3 data-i18n="upcoming_h">Upcoming Tools &amp; Future Roadmap</h3>
@@ -1381,7 +1389,8 @@ var I18N={
     foot_all_syl:'All course pages',
     dl_all:'All installers and install guides',
     price_note:'Prices checked on the portal on 23 December 2026. Portal charges are extra, and the portal shows the final amount.',
-    btn_watch_yt:'Watch on YouTube',
+    btn_watch_yt:'Watch on YouTube',btn_join:'Join membership',btn_playlist:'Open the playlist',per_month:'/month',free_yt:'Free',on_yt:'on YouTube',yt_videos:'Videos on YouTube:',
+    mem_h:'One membership, all courses',mem_p:'The Nehra Classes Academy membership on YouTube includes the videos of every course. Study material is on Google Drive in read-only mode.',mem_card:'Included in the Nehra Classes Academy membership, with all other courses.',
     about_more:'What we teach and our services',
     fact4_b:'65,000+',
     dl_and_h:'Android app',dl_ios_h:'iPhone & iPad app',dl_ios:'iOS',dl_ios_soon:'iOS app is coming soon.',dl_ios_sub:'Install from the App Store or TestFlight.',dl_btn_appstore:'App Store',dl_btn_tf:'TestFlight',dl_and:'Android',dl_about_h:'About Nehra Xterm',dl_about_p:'Nehra Xterm is an all-in-one remote access toolbox for students, sysadmins and developers: SSH terminal, SFTP file manager, RDP desktop, port tunnels, SSH key tool and an encrypted vault in one app. Passwords are never saved in sessions or exports. Free to use, no account needed.',dl_help_and:'Android: open the APK, allow "Install from this source" when asked, then install. Requires Android 7.0 or newer. Compare the SHA-256 with:',dl_credit:'Developed with ❤ by Vikas Nehra (Nehra Classes) as a free gift for the IT community.',dl_credit2:'Learn it. Use it. Share it.',dl_and_soon:'Android APK is coming soon.',dl_and_sub:'Free APK. Install it directly on your phone or tablet.',nav_downloads:'Nehra Xterm',dl_soon:'Coming soon',dl_rec:'Recommended for your system',dl_help_h:'Install help & file verification',dl_help_smart:'Windows may show a "Windows protected your PC" (SmartScreen) message for new apps. Click "More info", then "Run anyway", if you downloaded the file from this page.',dl_help_verify:'To verify a download, compare its SHA-256 with the value on the card:',dl_help_rpm:'Install the RPM on Linux with:',sec_downloads:'Nehra Xterm: free SSH and server tool',dl_lead:'Download Nehra Xterm for Windows, Linux, macOS, Android and iOS. Choose the installer that matches your system.',dl_btn:'Download',dl_version:'Version',dl_released:'Released',dl_size:'Size',dl_win:'Windows',dl_mac:'macOS',dl_lin:'Linux (DEB & RPM)',dl_none:'No downloads available yet. Please check back soon.',dl_changelog:'Release notes',
@@ -1478,7 +1487,8 @@ var I18N={
     foot_all_syl:'सभी कोर्स पेज',
     dl_all:'सभी इंस्टॉलर और इंस्टॉल गाइड',
     price_note:'कीमतें 23 दिसंबर 2026 को पोर्टल पर देखी गईं। पोर्टल शुल्क अलग है, अंतिम राशि पोर्टल पर दिखेगी।',
-    btn_watch_yt:'YouTube पर देखें',
+    btn_watch_yt:'YouTube पर देखें',btn_join:'मेंबरशिप लें',btn_playlist:'प्लेलिस्ट खोलें',per_month:'/माह',free_yt:'फ्री',on_yt:'(YouTube पर)',yt_videos:'YouTube पर वीडियो:',
+    mem_h:'एक मेंबरशिप, सभी कोर्स',mem_p:'YouTube पर Nehra Classes Academy मेंबरशिप में हर कोर्स के वीडियो शामिल हैं। स्टडी मटेरियल Google Drive पर रीड-ओनली मोड में मिलता है।',mem_card:'Nehra Classes Academy मेंबरशिप में शामिल, बाकी सभी कोर्स के साथ।',
     about_more:'हम क्या सिखाते हैं और हमारी सेवाएँ',
     fact4_b:'65,000+',
     dl_and_h:'Android ऐप',dl_ios_h:'iPhone और iPad ऐप',dl_ios:'iOS',dl_ios_soon:'iOS ऐप जल्द आ रहा है।',dl_ios_sub:'App Store या TestFlight से इंस्टॉल करें।',dl_btn_appstore:'App Store',dl_btn_tf:'TestFlight',dl_and:'Android',dl_about_h:'Nehra Xterm के बारे में',dl_about_p:'Nehra Xterm students, sysadmins और developers के लिए ऑल-इन-वन remote access टूल है: SSH terminal, SFTP file manager, RDP desktop, port tunnels, SSH key tool और encrypted vault एक ही ऐप में। पासवर्ड कभी sessions या exports में सेव नहीं होते। मुफ़्त, अकाउंट की ज़रूरत नहीं।',dl_help_and:'Android: APK खोलें, पूछे जाने पर "इस स्रोत से इंस्टॉल" की अनुमति दें, फिर इंस्टॉल करें। Android 7.0 या नए की ज़रूरत है। SHA-256 मिलाएँ:',dl_credit:'IT community के लिए मुफ़्त तोहफ़े के रूप में विकास नेहरा (Nehra Classes) द्वारा प्रेम से बनाया गया ❤',dl_credit2:'सीखो। इस्तेमाल करो। बाँटो।',dl_and_soon:'Android APK जल्द आ रहा है।',dl_and_sub:'मुफ़्त APK। सीधे फ़ोन या टैबलेट पर इंस्टॉल करें।',nav_downloads:'Nehra Xterm',dl_soon:'जल्द आ रहा है',dl_rec:'आपके सिस्टम के लिए सुझाया गया',dl_help_h:'इंस्टॉल मदद और फ़ाइल वेरिफ़िकेशन',dl_help_smart:'नए ऐप के लिए Windows "Windows protected your PC" (SmartScreen) संदेश दिखा सकता है। अगर फ़ाइल इसी पेज से डाउनलोड की है, तो "More info" और फिर "Run anyway" दबाएँ।',dl_help_verify:'डाउनलोड वेरिफ़ाई करने के लिए उसका SHA-256 कार्ड पर दिए मान से मिलाएँ:',dl_help_rpm:'Linux पर RPM इंस्टॉल करने के लिए:',sec_downloads:'Nehra Xterm: फ्री SSH और सर्वर टूल',dl_lead:'हमारा टूल Windows, Linux, macOS, Android और iOS के लिए डाउनलोड करें। अपने सिस्टम के अनुसार इंस्टॉलर चुनें।',dl_btn:'डाउनलोड',dl_version:'वर्ज़न',dl_released:'रिलीज़',dl_size:'साइज़',dl_win:'Windows',dl_mac:'macOS',dl_lin:'Linux (DEB और RPM)',dl_none:'अभी कोई डाउनलोड उपलब्ध नहीं है। कृपया जल्द दोबारा देखें।',dl_changelog:'रिलीज़ नोट्स',
@@ -1609,7 +1619,13 @@ function updateCountdown(){
 }
 function loadLive(){
   if(document.hidden)return;
-  fetch('/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{ok:false}}).catch(function(){return {ok:false}}).then(function(d){LIVE=d&&d.ok?d:{ok:false};updateCountdown()});
+  fetch('/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{ok:false}}).catch(function(){return {ok:false}}).then(function(d){LIVE=d&&d.ok?d:{ok:false};updateCountdown();
+    if(LIVE.lists)render();
+    if(LIVE.subs>1000){ /* the texts in the page stay as they are when YouTube does not answer */
+      var n=LIVE.subs.toLocaleString('en-IN')+'+';
+      ['fact4_b','stat4_b'].forEach(function(k){I18N.en[k]=I18N.hi[k]=n;document.querySelectorAll('[data-i18n="'+k+'"]').forEach(function(e){e.textContent=n})});
+    }
+  });
 }
 updateCountdown();
 setInterval(updateCountdown,1000);
@@ -1671,11 +1687,13 @@ if(window.location.hash==='#refund')openPolicy();
 window.addEventListener('hashchange',function(){if(location.hash==='#refund')openPolicy()});
 
 /* ---------- Courses (Updated URLs + Full PDF Syllabi in EN & HI) ---------- */
+/* The one YouTube membership plan. Change the monthly price here. */
+var MEM={price:1599,url:'https://www.youtube.com/@NehraClasses/join'};
 var C=[
   {
     id:'networking',slug:'computer-networking',
     cats:['linux'],
-    note:'329 episodes planned. 14 are live on YouTube so far, and new ones are added regularly.',note_hi:'329 एपिसोड की योजना है। अभी 14 एपिसोड YouTube पर लाइव हैं और नए जुड़ते रहते हैं।',
+    free:true,note:'Short episodes, free for everyone. New ones are added regularly.',note_hi:'छोटे एपिसोड, सबके लिए फ्री। नए एपिसोड जुड़ते रहते हैं।',
     badge:'NETWORKING • IN PROGRESS',
     t:'Computer Networking - Basic to Advanced',
     t_hi:'कंप्यूटर नेटवर्किंग - बेसिक से एडवांस्ड',
@@ -1683,8 +1701,8 @@ var C=[
     pdf:'/syllabus/Computer-Networking.pdf',
     s:'15-module Computer Networking curriculum (329 episodes planned) covering OSI/TCP-IP, IPv4/IPv6 subnetting, switching, routing protocols (RIP, OSPF, EIGRP, BGP), security, wireless, SD-WAN, and troubleshooting.',
     s_hi:'15 मॉड्यूल का कंप्यूटर नेटवर्किंग पाठ्यक्रम (329 एपिसोड की योजना): OSI/TCP-IP, IPv4/IPv6 सबनेटिंग, स्विचिंग, रूटिंग प्रोटोकॉल (RIP, OSPF, EIGRP, BGP), नेटवर्क सुरक्षा, वायरलेस, SD-WAN और ट्रबलशूटिंग।',
-    f:'329 episodes planned, 14 live',
-    f_hi:'329 एपिसोड की योजना, 14 लाइव',
+    f:'329 episodes planned',
+    f_hi:'329 एपिसोड की योजना',
     l:'Beginner to Advanced',
     l_hi:'शुरुआती से एडवांस्ड',
     m:[
@@ -1837,7 +1855,7 @@ var C=[
     ]
   },
   {
-    id:'podman',slug:'podman',
+    id:'podman',slug:'podman',mem:true,
     cats:['cloud'],
     badge:'CONTAINERS',
     t:'Podman Containers',
@@ -1923,7 +1941,7 @@ var C=[
     ]
   },
   {
-    id:'git',note:'Some sessions are free on YouTube. The others need a channel membership.',note_hi:'कुछ सत्र YouTube पर फ्री हैं। बाकी के लिए चैनल मेंबरशिप चाहिए।',slug:'git-github',
+    id:'git',mem:true,note:'Some sessions are free on YouTube. The others need the membership.',note_hi:'कुछ सत्र YouTube पर फ्री हैं। बाकी के लिए मेंबरशिप चाहिए।',slug:'git-github',
     cats:['devops'],
     badge:'DEVOPS / SRE • MASTER COURSE',
     t:'Git & GitHub Master Course',
@@ -1957,8 +1975,12 @@ var cg=$('cgrid');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function rupee(n){return '\u20b9'+n.toLocaleString('en-IN')}
 function coursePage(c){return (curLang==='hi'?'/hi':'')+'/courses/'+c.slug+'/'}
+var lastF='all';
+function ytCount(c){return LIVE.lists&&LIVE.lists[c.url.split('list=')[1]]||0}
 function render(f){
   if(!cg)return;
+  lastF=f=f||lastF;
+  if($('memPrice'))$('memPrice').textContent=rupee(MEM.price);
   var isHi=curLang==='hi';
   var fmtLbl=isHi?'प्रारूप:':'Format:';
   var lvlLbl=isHi?'स्तर:':'Level:';
@@ -1969,10 +1991,10 @@ function render(f){
     var desc=isHi?c.s_hi:c.s;
     var fmt=isHi?c.f_hi:c.f;
     var lvl=isHi?c.l_hi:c.l;
-    var isYt=!c.price,page=coursePage(c);
-    var price=isYt?'':'<p class="price"><b>'+rupee(c.price)+'</b> <s>'+rupee(c.mrp)+'</s></p>';
-    var note=c.note?'<p class="c-note">'+esc(isHi?c.note_hi:c.note)+'</p>':'';
-    return '<article class="card"><small>'+esc(c.badge)+'</small><h3><a href="'+page+'">'+esc(title)+'</a></h3><p>'+esc(desc)+'</p><div class="meta"><span><b>'+fmtLbl+'</b> '+esc(fmt)+'</span><span><b>'+lvlLbl+'</b> '+esc(lvl)+'</span></div>'+note+price+'<div class="row"><a class="btn green sm" href="'+c.url+'" target="_blank" rel="noopener">'+esc(isYt?I18N[curLang].btn_watch_yt:enrolTxt)+'</a><button type="button" class="btn sm" data-sy="'+c.id+'">'+esc(sylTxt)+'</button></div></article>';
+    var page=coursePage(c),T=I18N[curLang],n=ytCount(c);
+    var price='<p class="price">'+(c.price?'<b>'+rupee(c.price)+'</b> <s>'+rupee(c.mrp)+'</s>':c.mem?'<b>'+rupee(MEM.price)+'</b>'+esc(T.per_month):'<b>'+esc(T.free_yt)+'</b> '+esc(T.on_yt))+'</p>';
+    var note=c.note||c.mem?'<p class="c-note">'+esc([c.mem?T.mem_card:'',(isHi?c.note_hi:c.note)||''].join(' ').trim())+(c.mem?' <a href="'+c.url+'" target="_blank" rel="noopener">'+esc(T.btn_playlist)+'</a>':'')+'</p>':'';
+    return '<article class="card"><small>'+esc(c.badge)+'</small><h3><a href="'+page+'">'+esc(title)+'</a></h3><p>'+esc(desc)+'</p><div class="meta"><span><b>'+fmtLbl+'</b> '+esc(fmt)+'</span><span><b>'+lvlLbl+'</b> '+esc(lvl)+'</span>'+(n?'<span><b>'+esc(T.yt_videos)+'</b> '+n+'</span>':'')+'</div>'+note+price+'<div class="row"><a class="btn green sm" href="'+(c.mem?MEM.url:c.url)+'" target="_blank" rel="noopener">'+esc(c.price?enrolTxt:c.mem?T.btn_join:T.btn_watch_yt)+'</a><button type="button" class="btn sm" data-sy="'+c.id+'">'+esc(sylTxt)+'</button></div></article>';
   }).join('');
 }
 document.querySelectorAll('.pills button[data-f]').forEach(function(b){b.onclick=function(){
@@ -1986,7 +2008,7 @@ function openSy(id){
   $('ds').textContent=(isHi?c.s_hi:c.s)+' '+(isHi?'प्रारूप: '+c.f_hi+'। स्तर: '+c.l_hi+'।':'Format: '+c.f+'. Level: '+c.l+'.');
   var mods=isHi?c.m_hi:c.m;
   $('dm').innerHTML=mods.map(function(m){return '<li>'+esc(m)+'</li>'}).join('');
-  $('dPortal').href=c.url;$('dPortal').textContent=c.price?I18N[curLang].btn_enrol_portal:I18N[curLang].btn_watch_yt;
+  $('dPortal').href=c.mem?MEM.url:c.url;$('dPortal').textContent=c.price?I18N[curLang].btn_enrol_portal:c.mem?I18N[curLang].btn_join:I18N[curLang].btn_watch_yt;
   $('dPrint').textContent=c.pdf?(isHi?'सिलेबस PDF डाउनलोड करें':'Download Syllabus PDF'):I18N[curLang].btn_pdf_syl;
   openModalSafe(dlg);
 }
@@ -3719,9 +3741,10 @@ function formatAiMarkdown(txt){
 }
 
 function buildDynamicSiteContext(){
-  var courseList=C.map(function(c){return c.t+' ('+c.f+', '+(c.price?'price Rs '+c.price+' before portal charges':'on YouTube. '+(c.note||''))+', URL: '+c.url+')'}).join('; ');
+  var courseList=C.map(function(c){return c.t+' ('+c.f+', '+(c.price?'price Rs '+c.price+' before portal charges':c.mem?'on YouTube, included in the membership. '+(c.note||''):'free on YouTube. '+(c.note||''))+', URL: '+c.url+')'}).join('; ');
   return 'OFFICIAL NEHRA CLASSES DATABASE CONTEXT:\n'
     +'- Institute: Nehra Classes® (Est. Jan 2018, Headquartered in Modinagar, Uttar Pradesh, India).\n'
+    +'- Nehra Classes Academy membership on YouTube: Rs '+MEM.price+' per month, one plan with the videos of all courses, study material on Google Drive in read-only mode. Join: '+MEM.url+'\n'
     +'- Founder & Lead Trainer: Vikas Nehra (M.Tech, B.Tech), LinkedIn: https://www.linkedin.com/in/ervikasnehra/\n'
     +'- Motto: "शिक्षा व्यापार नहीं सेवा है" (Education is service, not business). Tagline: "Igniting The Minds".\n'
     +'- Free Live Classes: Monday, Wednesday & Friday at 9:30 PM IST on YouTube (@NehraClasses: '+YT+').\n'
