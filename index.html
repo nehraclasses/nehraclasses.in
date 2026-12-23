@@ -130,6 +130,15 @@ footer .brand-txt small{color:#8CF07C}
 nav.main{display:flex;gap:22px;font-size:.94rem;font-weight:600;flex-shrink:0;margin-right:10px}
 nav.main a{text-decoration:none;color:var(--muted);white-space:nowrap}
 nav.main a:hover{color:var(--green-d)}
+.nav-more{position:relative;border:0;padding:0;margin:0}
+nav.main .nav-more summary{display:block;padding:0;margin:0;font:inherit;list-style:none;cursor:pointer;color:var(--muted);white-space:nowrap}
+.nav-more summary::-webkit-details-marker{display:none}
+nav.main .nav-more summary::after{content:"";float:none;display:inline-block;box-sizing:border-box;font-size:1em;width:.42em;height:.42em;margin:0 0 .18em .45em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+nav.main .nav-more[open] summary::after{content:"";transform:translateY(.22em) rotate(-135deg)}
+.nav-more summary:hover,.nav-more[open] summary{color:var(--green-d)}
+.nav-drop{position:absolute;right:0;top:calc(100% + 14px);min-width:220px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 18px 40px -16px rgba(7,11,52,.45)}
+nav.main .nav-drop a{display:block;padding:9px 12px;border-radius:8px}
+.nav-drop a:hover{background:var(--tint)}
 .hdr-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .tool-btn{background:var(--tint);border:1.5px solid var(--line);color:var(--navy);border-radius:8px;padding:6px 9px;font:700 .75rem var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
 .tool-btn:hover{border-color:var(--green);color:var(--green-d)}
@@ -488,11 +497,13 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
 .vc-badge[hidden]{display:none}
 .vc-badge b{color:#8CF07C;font-weight:700}
 
-@media (max-width:1100px){
+@media (max-width:1180px){
  #menu{display:block}
  nav.main{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:6px max(20px,calc((100% - 1160px)/2)) 14px;max-height:calc(100vh - 74px);overflow-y:auto}
  nav.main.open{display:flex}
- nav.main a{padding:11px 0;border-bottom:1px solid var(--line)}
+ nav.main a,nav.main .nav-more summary{padding:11px 0;border-bottom:1px solid var(--line)}
+ .nav-drop{position:static;min-width:0;background:none;border:0;border-radius:0;box-shadow:none;padding:0 0 0 18px}
+ nav.main .nav-drop a{padding:11px 0;border-radius:0}
 }
 @media (max-width:1040px){
  section{padding:56px 0}
@@ -541,6 +552,19 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <details class="nav-more">
+        <summary data-i18n="nav_more">More</summary>
+        <div class="nav-drop">
+          <a href="#testimonials" data-i18n="nav_reviews">Testimonials</a>
+          <a href="#nc-dynamic-quiz" data-i18n="nav_quiz">IT Quiz</a>
+          <a href="#nc-it-games" data-i18n="nav_games">Games</a>
+          <a href="#community" data-i18n="nav_podcast">Podcast &amp; Interviews</a>
+          <a href="#mission" data-i18n="nav_mission">Mission &amp; Vision</a>
+          <a href="#founder" data-i18n="nav_founder">Founder</a>
+          <a href="#faq" data-i18n="nav_faq">FAQs</a>
+          <a href="#refund" data-open-policy data-i18n="nav_refund">Refund policy</a>
+        </div>
+      </details>
     </nav>
     <div class="hdr-tools">
       <button type="button" class="tool-btn" id="langBtn" title="Switch between English and Hindi">हिन्दी</button>
@@ -1349,6 +1373,7 @@ if(themeBtn){
 var curLang=document.documentElement.lang==='hi'?'hi':'en'; // '/' is English, '/hi/' is Hindi
 var I18N={
   en:{
+    nav_more:'More',nav_quiz:'IT Quiz',nav_games:'Games',nav_faq:'FAQs',
     foot_all_syl:'All course pages',
     dl_all:'All installers and install guides',
     price_note:'Prices checked on the portal on 23 December 2026. Portal charges are extra, and the portal shows the final amount.',
@@ -1445,6 +1470,7 @@ var I18N={
     ai_fab_lbl:'Ask Nehra AI'
   },
   hi:{
+    nav_more:'और देखें',nav_quiz:'IT क्विज़',nav_games:'गेम्स',nav_faq:'सवाल-जवाब',
     foot_all_syl:'सभी कोर्स पेज',
     dl_all:'सभी इंस्टॉलर और इंस्टॉल गाइड',
     price_note:'कीमतें 23 दिसंबर 2026 को पोर्टल पर देखी गईं। पोर्टल शुल्क अलग है, अंतिम राशि पोर्टल पर दिखेगी।',
@@ -1609,6 +1635,12 @@ var nav=$('nav'),mb=$('menu');
 if(mb&&nav){
   mb.onclick=function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+}
+
+var navMore=document.querySelector('.nav-more');
+if(navMore){
+  document.addEventListener('click',function(e){if(!navMore.contains(e.target)||e.target.closest('.nav-drop a'))navMore.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navMore.open){navMore.open=false;navMore.querySelector('summary').focus()}});
 }
 
 /* ---------- Refund Policy Modal ---------- */

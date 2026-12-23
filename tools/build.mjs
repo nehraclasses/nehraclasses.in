@@ -109,6 +109,7 @@ const fonts = src.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0]
 function layout({ p, lang, title, desc, graph, body, script = "" }) {
   const u = UI[lang], b = base(lang), d = I18N[lang], other = lang === "hi" ? "" : "/hi";
   const nav = [["/courses/", d.nav_courses], ["/#tools-hub", d.nav_tools], ["/nehra-xterm/", d.nav_downloads], ["/#roadmap", d.nav_roadmap], ["/#about", d.nav_about], ["/#contact", d.nav_contact]];
+  const more = [["testimonials", d.nav_reviews], ["nc-dynamic-quiz", d.nav_quiz], ["nc-it-games", d.nav_games], ["community", d.nav_podcast], ["mission", d.nav_mission], ["founder", d.nav_founder], ["faq", d.nav_faq], ["refund", d.nav_refund]];
   const brand = `<a class="brand" href="${b}/"><picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Nehra Classes® logo" width="46" height="46"></picture><div class="brand-txt"><span>Nehra <b>Classes</b><sup>&reg;</sup></span><small>Igniting The Minds</small></div></a>`;
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -139,7 +140,7 @@ ${graph ? ld(graph) : ""}
 <header>
   <div class="wrap bar">
     ${brand}
-    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}</nav>
+    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop">${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}</div></details></nav>
     <div class="hdr-tools">
       <a class="tool-btn" href="${other}${p || "/"}" hreflang="${lang === "hi" ? "en" : "hi"}" style="text-decoration:none">${lang === "hi" ? "EN" : "हिन्दी"}</a>
       <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
@@ -168,7 +169,8 @@ ${body}
 (function(){var r=document.documentElement,t=document.getElementById('themeBtn'),n=document.getElementById('nav'),m=document.getElementById('menu');
 function ico(){t.textContent=r.classList.contains('dark')?'☀️':'🌙'}ico();
 t.onclick=function(){var d=r.classList.toggle('dark');ico();try{localStorage.setItem('nc_theme',d?'dark':'light')}catch(e){}};
-m.onclick=function(){m.setAttribute('aria-expanded',n.classList.toggle('open'))}})();
+m.onclick=function(){m.setAttribute('aria-expanded',n.classList.toggle('open'))};
+var o=document.querySelector('.nav-more');document.addEventListener('click',function(e){if(!o.contains(e.target))o.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.open){o.open=false;o.querySelector('summary').focus()}})})();
 </script>
 ${script}
 </body>
