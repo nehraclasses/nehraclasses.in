@@ -2,8 +2,9 @@
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "nehraclasses",
   "main": "worker.js",
-  // Test address. Set to false once the custom domain works.
-  "workers_dev": true,
+  // The site runs only on the addresses in "routes". No *.workers.dev test or preview address.
+  "workers_dev": false,
+  "preview_urls": false,
   // Live addresses. Cloudflare creates the DNS records and certificates on deploy.
   "routes": [
     { "pattern": "www.nehraclasses.in", "custom_domain": true },
