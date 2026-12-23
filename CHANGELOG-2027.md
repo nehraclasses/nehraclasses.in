@@ -22,3 +22,11 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 - Added robots.txt, sitemap.xml, canonical URL, structured data and a 1200x630 sharing banner.
 - Synced the embedded download fallback in index.html with downloads.json.
 - Readable text on green buttons on hover; AI and WhatsApp floating buttons are now small round icons so they no longer cover content.
+
+## Shorter home page, new pages and Cloudflare support (2026-12-23)
+
+- Home page: new section order, six menu links, one About section, one FAQ list.
+- Course cards show portal prices. YouTube courses say what is live and what needs a membership.
+- Reviews are named and quoted word for word from the learning portal. Removed the 99% figure and the visit count in the hero.
+- New pages in English and Hindi: courses, four lab tools, Nehra Xterm. The Hindi site is at /hi/.
+- `node tools/build.mjs` builds the site into `dist/`. `functions/` replaces ai.php and counter.php on Cloudflare Pages.

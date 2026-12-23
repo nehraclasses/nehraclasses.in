@@ -1,0 +1,25 @@
+
+/* Inner pages (courses, tools, Nehra Xterm) */
+.inner{padding:34px 0 70px}
+.inner h1{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;margin:0 0 14px}
+.inner h2{font-size:1.5rem;margin:44px 0 16px}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:20px}
+.crumbs a{color:var(--green-d)}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start}
+.cp-box{position:sticky;top:96px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.cp-box .btn{white-space:normal;text-align:center}
+.cp-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0;font-size:.93rem}
+.cp-box dt{color:var(--muted)}.cp-box dd{margin:0;font-weight:600}
+.mods{list-style:none;margin:0;padding:0}
+.mods li{padding:14px 0;border-top:1px solid var(--line)}
+.mods b{display:block;font-weight:700}.mods span{color:var(--muted)}
+.inner .card a{color:inherit}
+.tools-grid.one{grid-template-columns:minmax(0,1fr);max-width:760px}
+.prose{max-width:70ch}
+.prose table{border-collapse:collapse;width:100%;font-size:.93rem}
+.prose th,.prose td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.prose code{font-family:var(--mono);font-size:.88em;background:var(--tint);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+body .inner~footer{padding-bottom:26px}
+.cp-top{display:none}
+@media (max-width:900px){.cp-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}.cp{grid-template-columns:minmax(0,1fr)}.cp-box{position:static}}

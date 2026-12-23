@@ -37,8 +37,8 @@
     {
       "platform": "linux",
       "type": "rpm",
-      "label": "Linux Fedora / RHEL (.rpm)",
-      "note": "For Fedora, RHEL and other RPM-based distributions",
+      "label": "Linux Fedora / Enterprise Linux (.rpm)",
+      "note": "For Fedora, AlmaLinux and other RPM-based distributions",
       "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.4.0/NehraXterm-1.4.0-1.x86_64.rpm",
       "size": "14.7 MB",
       "sha256": "f0522cb019ddda3013f5f0f2ed39ee45b21a55eb8e1ee3c91b1af8a607b2d253"

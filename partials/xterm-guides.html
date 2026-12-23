@@ -1,0 +1,113 @@
+    <details class="dl-help">
+      <summary data-i18n="dl_help_h">Install help &amp; file verification</summary>
+      <p data-i18n="dl_help_smart">Windows may show a "Windows protected your PC" (SmartScreen) message for new apps. Click "More info", then "Run anyway", if you downloaded the file from this page.</p>
+      <p><span data-i18n="dl_help_verify">To verify a download, compare its SHA-256 with the value on the card:</span> Windows: <code>certutil -hashfile FILE SHA256</code> &nbsp; Linux: <code>sha256sum FILE</code></p>
+      <p><span data-i18n="dl_help_rpm">Install the RPM on Linux with:</span> <code>sudo rpm -i FILE.rpm</code></p>
+      <p><span data-i18n="dl_help_and">Android: open the APK, allow &quot;Install from this source&quot; when asked, then install. Requires Android 7.0 or newer. Compare the SHA-256 with:</span> <code>sha256sum FILE.apk</code></p>
+    </details>
+
+    <div class="dl-guides">
+      <h3>Installation instructions</h3>
+      <p class="dl-info">Choose your operating system below and follow the steps for your downloaded installer.</p>
+
+      <details class="dl-help">
+        <summary>Windows Installation Guide (x64)</summary>
+        <div class="dl-guide-body">
+          <h4>1. Download &amp; Install</h4>
+          <ol>
+            <li>Open <a href="https://www.nehraclasses.in/nehra-xterm/" target="_blank" rel="noopener">nehraclasses.in</a> and download the NehraXterm Windows installer (<code>.exe</code> setup or <code>.msi</code>). Confirm that the installer appears in <strong>File Explorer → Downloads</strong>.</li>
+            <li>Double-click the installer and follow the setup prompts. Confirm that <strong>NehraXterm</strong> appears in the Start Menu and launches successfully.</li>
+          </ol>
+          <h4>2. If Windows SmartScreen Blocks the Installer</h4>
+          <ol>
+            <li>On the SmartScreen prompt, click <strong>More info</strong>, then <strong>Run anyway</strong> only if you downloaded the installer directly from the official Nehra Classes website. Confirm that the installer opens.</li>
+            <li>If Windows has marked the downloaded file as blocked, open PowerShell and run:
+              <pre><code>Unblock-File -Path "$env:USERPROFILE\Downloads\NehraXterm*.exe"</code></pre>
+              To check the file's Mark-of-the-Web stream, run:
+              <pre><code>Get-Item "$env:USERPROFILE\Downloads\NehraXterm*.exe" -Stream Zone.Identifier -ErrorAction SilentlyContinue</code></pre>
+              No output means the stream is absent. Run this only for a file obtained from the official source.
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="dl-help">
+        <summary>Linux Installation Guide</summary>
+        <div class="dl-guide-body">
+          <h4>Ubuntu / Debian (<code>.deb</code>)</h4>
+          <ol>
+            <li>Download the NehraXterm <code>.deb</code> package from <a href="https://www.nehraclasses.in/nehra-xterm/" target="_blank" rel="noopener">nehraclasses.in</a> into <code>~/Downloads</code>. Check that it is present:
+              <pre><code>ls ~/Downloads/*.deb</code></pre>
+            </li>
+            <li>Install it with APT so dependencies are resolved automatically:
+              <pre><code>sudo apt update
+sudo apt install -y ~/Downloads/NehraXterm*.deb</code></pre>
+              If you previously used <code>dpkg -i</code> and encountered dependency errors, repair them with:
+              <pre><code>sudo apt --fix-broken install -y</code></pre>
+              Alternatively, use <code>sudo gdebi ~/Downloads/NehraXterm*.deb</code> if <code>gdebi</code> is installed.
+            </li>
+            <li>Launch NehraXterm from the application menu or terminal:
+              <pre><code>nehraxterm</code></pre>
+              Check installation with <code>dpkg -l | grep -i nehraxterm</code>.
+            </li>
+          </ol>
+
+          <h4>Fedora / AlmaLinux (<code>.rpm</code>)</h4>
+          <ol>
+            <li>Download the NehraXterm <code>.rpm</code> package from <a href="https://www.nehraclasses.in/nehra-xterm/" target="_blank" rel="noopener">nehraclasses.in</a>, then open a terminal in Downloads:
+              <pre><code>cd ~/Downloads
+ls *.rpm</code></pre>
+            </li>
+            <li>Install with DNF to resolve dependencies automatically:
+              <pre><code>sudo dnf install -y ./NehraXterm*.rpm</code></pre>
+              Verify the package:
+              <pre><code>rpm -q nehraxterm</code></pre>
+            </li>
+            <li>Launch from the application menu or terminal:
+              <pre><code>nehraxterm</code></pre>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="dl-help">
+        <summary>macOS Installation Guide (Apple Silicon)</summary>
+        <div class="dl-guide-body">
+          <h4>1. Download &amp; Move to Applications</h4>
+          <ol>
+            <li>Download the NehraXterm macOS package (<code>.dmg</code> or <code>.app.zip</code>) from <a href="https://www.nehraclasses.in/nehra-xterm/" target="_blank" rel="noopener">nehraclasses.in</a>. Find it in <strong>Finder → Downloads</strong>.</li>
+            <li>For a <code>.dmg</code>: double-click it, drag <code>NehraXterm.app</code> into <strong>Applications</strong>, then eject the mounted NehraXterm disk from Finder.
+              <br>For an <code>.app.zip</code>: extract the archive if it has not extracted automatically, then drag <code>NehraXterm.app</code> into <strong>Applications</strong>.
+            </li>
+          </ol>
+          <h4>2. Install OpenSSL &amp; Address the macOS Security Prompt</h4>
+          <p>Open Terminal (press <strong>Cmd + Space</strong>, type <strong>Terminal</strong>, then press Return).</p>
+          <ol>
+            <li>Install Homebrew if it is not already installed:
+              <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' &gt;&gt; ~/.zprofile</code></pre>
+              Confirm with <code>brew --version</code>.
+            </li>
+            <li>Install OpenSSL:
+              <pre><code>brew install openssl
+find /opt/homebrew -name "libssl*.dylib"</code></pre>
+            </li>
+            <li>If macOS reports that the app is damaged or blocks an app downloaded from the official Nehra Classes site, remove the quarantine attribute:
+              <pre><code>sudo xattr -cr /Applications/NehraXterm.app</code></pre>
+              Check the attribute:
+              <pre><code>xattr -p com.apple.quarantine /Applications/NehraXterm.app</code></pre>
+              This command should return no value or report that the attribute does not exist. Only do this for the official installer you trust.
+            </li>
+            <li>Ensure the application binary is executable:
+              <pre><code>chmod +x /Applications/NehraXterm.app/Contents/MacOS/nehraxterm
+ls -l /Applications/NehraXterm.app/Contents/MacOS/nehraxterm</code></pre>
+            </li>
+            <li>Launch the application:
+              <pre><code>open -a /Applications/NehraXterm.app</code></pre>
+            </li>
+          </ol>
+          <p><strong>Still blocked?</strong> Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to the security message for NehraXterm, and select <strong>Open Anyway</strong> if you trust the downloaded app.</p>
+        </div>
+      </details>
+    </div>

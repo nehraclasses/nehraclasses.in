@@ -22,3 +22,9 @@ visits_count.txt
 # Private AI credentials
 /private/ai-config.php
 /private/ai-rate-limit.json
+
+# Build output
+/dist/
+node_modules/
+.wrangler/
+.dev.vars

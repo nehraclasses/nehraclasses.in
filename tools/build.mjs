@@ -1,0 +1,288 @@
+// Builds the website into dist/. Run: node tools/build.mjs   (no packages needed, Node 18+)
+// Sources: index.html (home page, course data, texts), faq-data.js, downloads*.json, partials/, tools/pages.mjs
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { TOOLS, UI } from "./pages.mjs";
+
+process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
+const SITE = "https://www.nehraclasses.in";
+const OUT = "dist";
+const read = (f) => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+const src = read("index.html");
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const must = (cond, msg) => { if (!cond) throw new Error("build: " + msg); };
+
+// ---------- read data out of the sources ----------
+function literal(text, marker) {
+  const at = text.indexOf(marker);
+  must(at >= 0, `"${marker}" not found`);
+  const start = at + marker.length - 1;
+  const open = text[start], close = open === "[" ? "]" : "}";
+  let depth = 0, q = null;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === "\\") i++; else if (c === q) q = null; }
+    else if (c === '"' || c === "'" || c === "`") q = c;
+    else if (c === "/" && text[i + 1] === "/") i = text.indexOf("\n", i);
+    else if (c === "/" && text[i + 1] === "*") i = text.indexOf("*/", i) + 1;
+    else if (c === open) depth++;
+    else if (c === close && --depth === 0) return vm.runInNewContext("(" + text.slice(start, i + 1) + ")");
+  }
+  throw new Error("build: unclosed literal " + marker);
+}
+const COURSES = literal(src, "var C=[");
+const I18N = literal(src, "var I18N={");
+const FAQS = literal(read("faq-data.js"), "const FAQS = [");
+const DL = JSON.parse(read("downloads.json"));
+const css = src.match(/<style>([\s\S]*?)<\/style>/)[1];
+const between = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i + a.length); must(i >= 0 && j > i, `block "${a}"`); return src.slice(i, j); };
+
+// ---------- HTML helpers ----------
+// Replaces the content of every element that has data-i18n="key" with the text for this language.
+function translate(html, dict) {
+  const re = /<([a-z][a-z0-9]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>/g;
+  let out = "", pos = 0, m;
+  while ((m = re.exec(html))) {
+    if (m.index < pos || dict[m[2]] == null) continue;
+    const tag = new RegExp(`<(/?)${m[1]}\\b[^>]*>`, "g");
+    tag.lastIndex = re.lastIndex;
+    let depth = 1, t;
+    while (depth && (t = tag.exec(html))) depth += t[1] ? -1 : 1;
+    must(!depth, `unclosed <${m[1]} data-i18n="${m[2]}">`);
+    out += html.slice(pos, re.lastIndex) + esc(dict[m[2]]);
+    pos = t.index;
+  }
+  return out + html.slice(pos);
+}
+const base = (l) => (l === "hi" ? "/hi" : "");
+const ld = (graph) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+const alternates = (p) => ["en", "hi", "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}">`).join("\n");
+
+const urls = [];
+function write(p, html) { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
+function page(p, lang, html) { write(base(lang) + p + "index.html", html); urls.push({ p, lang }); }
+
+const ORG = {
+  "@type": "EducationalOrganization", "@id": SITE + "/#org", name: "Nehra Classes", url: SITE + "/", logo: SITE + "/logo.png",
+  slogan: "Igniting The Minds", foundingDate: "2018-01", email: "nehraclasses@gmail.com", telephone: "+919410219232",
+  address: { "@type": "PostalAddress", addressLocality: "Modinagar", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+  founder: { "@type": "Person", name: "Vikas Nehra", image: SITE + "/vikas-nehra.png", sameAs: "https://www.linkedin.com/in/ervikasnehra/" },
+  sameAs: ["https://www.youtube.com/@NehraClasses", "https://www.linkedin.com/company/nehraclasses/", "https://twitter.com/nehraclasses/", "https://facebook.com/nehraclasses/", "https://www.instagram.com/nehraclasses/", "https://github.com/nehraclasses", "https://t.me/NehraClasses", "https://www.nehraclasses.com"],
+};
+const L = (o, k, lang) => (lang === "hi" ? o[k + "_hi"] ?? o[k] : o[k]);
+const rupee = (n) => "₹" + n.toLocaleString("en-IN");
+const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
+
+// ---------- home pages ----------
+function home(lang) {
+  const hi = lang === "hi";
+  let h = src.replace('<html lang="en">', `<html lang="${lang}">`);
+  const cards = COURSES.map((c) => `<article class="card"><h3><a href="${base(lang)}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></h3><p>${esc(L(c, "s", lang))}</p></article>`).join("");
+  h = h.replace('<div class="grid" id="cgrid"></div>', () => `<div class="grid" id="cgrid">${cards}</div>`);
+  const faq = FAQS.map((f) => `<details class="nc-faq-item"><summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
+  h = h.replace('<div id="nc-faq-list"></div>', () => `<div id="nc-faq-list">${faq}</div>`);
+  h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
+  h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
+  if (hi) {
+    h = h.replace(/href="\/(courses|nehra-xterm)\//g, 'href="/hi/$1/')
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
+      .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
+      .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
+      .replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
+      .replace(/(<meta name="twitter:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
+      .replace(/(<meta name="twitter:description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
+      .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}/hi/`)
+      .replace('content="en_IN"', 'content="hi_IN"')
+      .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${SITE}/hi/">`);
+  }
+  const graph = [ORG,
+    { "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "Nehra Classes", inLanguage: ["en", "hi"], publisher: { "@id": SITE + "/#org" } },
+    { "@type": "ItemList", itemListElement: COURSES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${base(lang)}/courses/${c.slug}/` })) },
+    { "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: hi ? f.q_hi : f.q_en, acceptedAnswer: { "@type": "Answer", text: hi ? f.a_hi : f.a_en } })) }];
+  h = h.replace(/(<link rel="canonical"[^>]*>)/, (m) => m + "\n" + alternates("/")).replace("</head>", () => ld(graph) + "\n</head>");
+  page("/", lang, translate(h, I18N[lang]));
+}
+
+// ---------- shared layout for inner pages ----------
+const fonts = src.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
+function layout({ p, lang, title, desc, graph, body, script = "" }) {
+  const u = UI[lang], b = base(lang), d = I18N[lang], other = lang === "hi" ? "" : "/hi";
+  const nav = [["/courses/", d.nav_courses], ["/#tools-hub", d.nav_tools], ["/nehra-xterm/", d.nav_downloads], ["/#roadmap", d.nav_roadmap], ["/#about", d.nav_about], ["/#contact", d.nav_contact]];
+  const brand = `<a class="brand" href="${b}/"><picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Nehra Classes® logo" width="46" height="46"></picture><div class="brand-txt"><span>Nehra <b>Classes</b><sup>&reg;</sup></span><small>Igniting The Minds</small></div></a>`;
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#1E9A10">
+${p ? `<link rel="canonical" href="${SITE}${b}${p}">\n${alternates(p)}` : '<meta name="robots" content="noindex">'}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nehra Classes®">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}${b}${p || "/"}">
+<meta property="og:image" content="${SITE}/og-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${fonts}
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{if(localStorage.getItem('nc_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+${graph ? ld(graph) : ""}
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    ${brand}
+    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}</nav>
+    <div class="hdr-tools">
+      <a class="tool-btn" href="${other}${p || "/"}" hreflang="${lang === "hi" ? "en" : "hi"}" style="text-decoration:none">${lang === "hi" ? "EN" : "हिन्दी"}</a>
+      <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+    <a class="btn green sm" href="https://web.nehraclasses.com/login?orgCode=ljeizx" target="_blank" rel="noopener">${esc(d.student_login)}</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav">${esc(d.menu_btn)}</button>
+  </div>
+</header>
+<main class="inner">
+<div class="wrap">
+${body}
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>${brand}<p style="margin-top:14px;max-width:34ch">${esc(d.foot_desc)}</p></div>
+      <div><h4>${esc(d.nav_courses)}</h4><ul>${COURSES.map((c) => `<li><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></li>`).join("")}</ul></div>
+      <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/nehra-xterm/">Nehra Xterm</a></li></ul></div>
+      <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li></ul></div>
+    </div>
+    <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
+  </div>
+</footer>
+<script>
+(function(){var r=document.documentElement,t=document.getElementById('themeBtn'),n=document.getElementById('nav'),m=document.getElementById('menu');
+function ico(){t.textContent=r.classList.contains('dark')?'☀️':'🌙'}ico();
+t.onclick=function(){var d=r.classList.toggle('dark');ico();try{localStorage.setItem('nc_theme',d?'dark':'light')}catch(e){}};
+m.onclick=function(){m.setAttribute('aria-expanded',n.classList.toggle('open'))}})();
+</script>
+${script}
+</body>
+</html>
+`;
+}
+const trail = (lang, items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([t, h]) => (h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`)).join(" / ")}</nav>`;
+
+// ---------- course pages ----------
+const priceHtml = (c, lang) => c.price
+  ? `<p class="price"><b>${rupee(c.price)}</b> <s>${rupee(c.mrp)}</s></p><p class="price-note" style="margin-top:4px">${esc(I18N[lang].price_note)}</p>`
+  : `<p class="price"><b>YouTube</b></p>`;
+const mainBtn = (c, lang) => `<a class="btn green" href="${c.url}" target="_blank" rel="noopener">${esc(c.price ? I18N[lang].btn_enrol_portal : I18N[lang].btn_watch_yt)}</a>`;
+
+function course(c, lang) {
+  const u = UI[lang], b = base(lang), p = `/courses/${c.slug}/`, t = L(c, "t", lang), s = L(c, "s", lang);
+  const related = COURSES.filter((x) => x !== c && x.cats.some((k) => c.cats.includes(k))).slice(0, 3);
+  const wa = "https://api.whatsapp.com/send?phone=919410219232&text=" + encodeURIComponent(`Hi Nehra Classes, I want to know more about: ${c.t}`);
+  const body = `${trail(lang, [[u.home, b + "/"], [u.courses, b + "/courses/"], [t]])}
+<div class="cp">
+  <div>
+    <h1>${esc(t)}</h1>
+    <p class="lead">${esc(s)}</p>
+    ${c.note ? `<p class="c-note">${esc(L(c, "note", lang))}</p>` : ""}
+    <div class="cp-top">${c.price ? `<p class="price"><b>${rupee(c.price)}</b> <s>${rupee(c.mrp)}</s></p>` : ""}${mainBtn(c, lang)}</div>
+    <h2>${esc(u.learn)}</h2>
+    <ol class="mods">${L(c, "m", lang).map((m) => { const k = m.search(/:\s/); return k > 0 && k < 60 ? `<li><b>${esc(m.slice(0, k))}</b><span>${esc(m.slice(k + 1).trim())}</span></li>` : `<li><span>${esc(m)}</span></li>`; }).join("")}</ol>
+  </div>
+  <aside class="cp-box">
+    ${priceHtml(c, lang)}
+    <dl><dt>${esc(u.format)}</dt><dd>${esc(L(c, "f", lang))}</dd><dt>${esc(u.level)}</dt><dd>${esc(L(c, "l", lang))}</dd><dt>${esc(u.trainer)}</dt><dd>Vikas Nehra</dd></dl>
+    ${mainBtn(c, lang)}
+    ${c.pdf ? `<a class="btn" href="${c.pdf}" target="_blank" rel="noopener">${esc(u.pdf)}</a>` : ""}
+    <a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${esc(u.ask)}</a>
+  </aside>
+</div>
+<h2>${esc(u.related)}</h2>
+<div class="grid">${related.map((r) => `<article class="card"><h3><a href="${b}/courses/${r.slug}/">${esc(L(r, "t", lang))}</a></h3><p>${esc(L(r, "s", lang))}</p></article>`).join("")}</div>`;
+  const graph = [{ "@type": "Course", name: t, description: s, url: SITE + b + p, inLanguage: lang, provider: { "@type": "EducationalOrganization", "@id": SITE + "/#org", name: "Nehra Classes", url: SITE + "/" } },
+    crumbs([[u.home, b + "/"], [u.courses, b + "/courses/"], [t, b + p]])];
+  page(p, lang, layout({ p, lang, title: `${t} | Nehra Classes`, desc: s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "…" : s, graph, body }));
+}
+function courseIndex(lang) {
+  const u = UI[lang], b = base(lang), p = "/courses/";
+  const body = `${trail(lang, [[u.home, b + "/"], [u.courses]])}
+<h1>${esc(u.coursesH)}</h1><p class="lead">${esc(u.coursesLead)}</p>
+<div class="grid">${COURSES.map((c) => `<article class="card"><small>${esc(c.badge)}</small><h3><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></h3><p>${esc(L(c, "s", lang))}</p>${c.price ? `<p class="price"><b>${rupee(c.price)}</b> <s>${rupee(c.mrp)}</s></p>` : ""}<div class="row"><a class="btn green sm" href="${b}/courses/${c.slug}/">${esc(u.details)}</a></div></article>`).join("")}</div>
+<p class="price-note">${esc(I18N[lang].price_note)}</p>`;
+  page(p, lang, layout({ p, lang, title: u.coursesTitle, desc: u.coursesLead, graph: [crumbs([[u.home, b + "/"], [u.courses, b + p]])], body }));
+}
+
+// ---------- tool pages: the panel and its code come from index.html ----------
+function panel(key) {
+  const at = src.indexOf(`<h3 data-i18n="${key}"`);
+  must(at > 0, `tool panel ${key}`);
+  const start = src.lastIndexOf('<div class="tool-panel', at);
+  const re = /<(\/?)div\b[^>]*>/g;
+  re.lastIndex = start;
+  let depth = 0, m;
+  while ((m = re.exec(src))) { depth += m[1] ? -1 : 1; if (!depth) return src.slice(start, re.lastIndex); }
+  throw new Error("build: unclosed panel " + key);
+}
+const copyJs = between("/* ---------- Generic Copy-by-Element-ID", "/* ---------- 1. Linux chmod");
+const shim = (lang, extra = "") => `var $=function(i){return document.getElementById(i)},curLang='${lang}';function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}${extra}`;
+function tool(t, lang) {
+  const u = UI[lang], b = base(lang), p = `/tools/${t.slug}/`, x = t[lang];
+  const html = translate(panel(t.key), I18N[lang]).replace(/<h3[^>]*>[\s\S]*?<\/h3>\s*<p[^>]*>[\s\S]*?<\/p>/, "");
+  const body = `${trail(lang, [[u.home, b + "/"], [u.tools, b + "/#tools-hub"], [x.name]])}
+<h1>${esc(x.h1)}</h1><p class="lead">${esc(x.lead)}</p>
+<div class="tools-grid one">${html}</div>
+<div class="prose">${x.body}</div>
+<h2>${esc(u.moreTools)}</h2>
+<p class="links">${TOOLS.filter((o) => o !== t).map((o) => `<a class="btn sm" href="${b}/tools/${o.slug}/">${esc(o[lang].name)}</a>`).join(" ")}</p>
+<p class="lead">${esc(x.cta)} <a href="${b}/courses/${t.course}/">${esc(L(COURSES.find((c) => c.slug === t.course), "t", lang))}</a></p>`;
+  const script = `<script>\n(function(){\n${shim(lang)}\n${copyJs}\n${between(...t.js)}\n${t.init}\n})();\n</script>`;
+  const graph = [{ "@type": "WebApplication", name: x.name, description: x.lead, url: SITE + b + p, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: 0, priceCurrency: "INR" } }, crumbs([[u.home, b + "/"], [x.name, b + p]])];
+  page(p, lang, layout({ p, lang, title: x.title, desc: x.lead, graph, body, script }));
+}
+
+// ---------- Nehra Xterm ----------
+function xterm(lang) {
+  const u = UI[lang], b = base(lang), p = "/nehra-xterm/", d = I18N[lang];
+  const sec = between('<section id="downloads">', "</section>");
+  const inner = sec.slice(sec.indexOf('    <div class="dl-about">')).replace(/\s*<\/div>\s*$/, "")
+    .replace(" data-compact", "").replace(/    <div class="cta"[^\n]*data-href="xterm"[^\n]*\n/, () => read("partials/xterm-guides.html"));
+  const dict = Object.fromEntries(Object.entries(d).filter(([k]) => k.startsWith("dl_")));
+  const enDict = Object.fromEntries(Object.entries(I18N.en).filter(([k]) => k.startsWith("dl_")));
+  const body = `${trail(lang, [[u.home, b + "/"], ["Nehra Xterm"]])}
+<h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p>
+${translate(inner, d)}`;
+  const js = between("/* ---- Downloads section", "applyLanguage(curLang);");
+  const script = `<script type="application/json" id="downloads-json-data">${JSON.stringify(DL).replace(/</g, "\\u003c")}</script>
+<script>\n(function(){\n${shim(lang, `var I18N={en:${JSON.stringify(enDict)},hi:${JSON.stringify(lang === "hi" ? dict : {})}};`)}\n${js}\nrenderDownloads();\n})();\n</script>`;
+  const graph = [{ "@type": "SoftwareApplication", name: "Nehra Xterm", description: d.dl_about_p, url: SITE + b + p, applicationCategory: "DeveloperApplication", operatingSystem: "Windows, Linux, macOS, Android", offers: { "@type": "Offer", price: 0, priceCurrency: "INR" }, author: { "@id": SITE + "/#org" } }, crumbs([[u.home, b + "/"], ["Nehra Xterm", b + p]])];
+  page(p, lang, layout({ p, lang, title: u.xtermTitle, desc: d.dl_about_p.slice(0, 155).replace(/\s+\S*$/, "") + "…", graph, body, script }));
+}
+
+// ---------- run ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+for (const lang of ["en", "hi"]) {
+  must(COURSES.every((c) => c.slug), "every course needs a slug");
+  home(lang);
+  courseIndex(lang);
+  COURSES.forEach((c) => course(c, lang));
+  TOOLS.forEach((t) => tool(t, lang));
+  xterm(lang);
+}
+write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehra-xterm/">Nehra Xterm</a></p>' }));
+write("assets/site.css", css + read("partials/inner.css"));
+const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+  + urls.map(({ p, lang }) => `  <url><loc>${SITE}${base(lang)}${p}</loc>${["en", "hi"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}"/>`).join("")}</url>\n`).join("")
+  + pdfs.map((f) => `  <url><loc>${SITE}/syllabus/${f}</loc></url>\n`).join("") + "</urlset>\n");
+// Only public files are copied. PHP files, private/ and config files never reach dist/.
+for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads.json", "downloads-android.json", "downloads-ios.json", "vendor", "v86", "syllabus"])
+  if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
+console.log(`Built ${urls.length} pages into ${OUT}/`);
