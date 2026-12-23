@@ -1627,7 +1627,7 @@ setInterval(loadLive,300000);
   try{
     var saved=localStorage.getItem('nc_vc_v2');
     if(saved!==null)showCount(saved);
-    var lastTs=parseInt(localStorage.getItem('nc_vc_ts')||'0',10);
+    var lastTs=parseInt(localStorage.getItem('nc_vc_ts2')||'0',10);
     if(lastTs&&(now-lastTs)<DAY_MS)isNew=false;
   }catch(e){}
   fetch('/counter.php'+(isNew?'?hit=1':''),{cache:'no-store'})
@@ -1636,7 +1636,7 @@ setInterval(loadLive,300000);
       if(d&&typeof d.count==='number'){
         try{
           localStorage.setItem('nc_vc_v2',String(d.count));
-          if(isNew)localStorage.setItem('nc_vc_ts',String(now));
+          if(isNew&&d.counted!==false)localStorage.setItem('nc_vc_ts2',String(now));
         }catch(e){}
         showCount(d.count);
       }

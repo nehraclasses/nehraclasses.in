@@ -1,4 +1,4 @@
-// /counter.php on Cloudflare Pages. Same reply as the PHP version: {"count": n}
+// /counter.php on Cloudflare Pages. Reply: {"count": n}. "counted": false tells the page to try again on the next visit.
 import { json, hashIp, withDb } from "./_shared.js";
 
 const DAY = 86400;
@@ -29,7 +29,7 @@ export async function onRequestGet({ request, env }) {
       const row = await db.prepare("SELECT n FROM counter WHERE id = 1").first();
       return row ? row.n : 0;
     });
-    return json(200, { count });
+    return json(200, hit ? { count, counted: !!h } : { count });
   } catch (e) {
     console.error("counter:", e);
     return json(503, { count: 0, error: "Storage unavailable" });
