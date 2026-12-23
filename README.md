@@ -19,6 +19,7 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | Home page, course list, prices, syllabus, reviews | `index.html` (`var C=[`, `var REVIEWS=[`) |
 | YouTube membership price | `index.html`: `var MEM={price:...}` |
 | What a paid course includes (videos, files) | `index.html`: `videos` and `files` in the course list `var C`, sentence in `perks` |
+| Student reviews and photos | `index.html`: `var REVIEWS`, photos in `reviews/` |
 | "Free video classes" section | `index.html`: `var FREE=[...]`, and the same playlist ids in `functions/live.js`: `FREE_LISTS` |
 | Texts in English and Hindi | `index.html` (`var I18N=`) |
 | Price date shown under the courses | `price_note` in `index.html`, in both languages |

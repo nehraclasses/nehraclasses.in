@@ -293,6 +293,6 @@ write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
   + urls.map(({ p, lang }) => `  <url><loc>${SITE}${base(lang)}${p}</loc>${["en", "hi"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}"/>`).join("")}</url>\n`).join("")
   + pdfs.map((f) => `  <url><loc>${SITE}/syllabus/${f}</loc></url>\n`).join("") + "</urlset>\n");
 // Only public files are copied. PHP files, private/ and config files never reach dist/.
-for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads.json", "downloads-android.json", "downloads-ios.json", "vendor", "v86", "syllabus"])
+for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads.json", "downloads-android.json", "downloads-ios.json", "vendor", "v86", "syllabus", "reviews"])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
 console.log(`Built ${urls.length} pages into ${OUT}/`);

@@ -388,7 +388,9 @@ html.dark .ai-fab{background:#0F165C;color:#F8FAFC}
 .t-plat.yt{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
 .t-stars{color:#EAB308;font-size:.9rem;letter-spacing:1px}
 .t-card p{margin:0;font-size:.93rem;color:var(--muted);font-style:italic}
-.t-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.t-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.t-foot b,.t-foot small{display:block}
+.t-av{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--tint);color:var(--green-d);font-weight:700;font-size:1.2rem}
 .t-foot b{font-size:.9rem;color:var(--navy)}
 
 /* Modals (Syllabus, Policy, Quiz) */
@@ -468,7 +470,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(30,154,16,.35);bo
 .c-note a{color:var(--green-d);text-decoration:underline}
 .price-note{margin:16px 0 0;font-size:.88rem;color:var(--muted)}
 .c-note{margin:0;font-size:.88rem;color:var(--muted);border-left:3px solid var(--green);padding-left:10px}
-.t-foot small{color:var(--muted);text-align:right}
+.t-foot small{color:var(--muted)}
 .rev-more{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:22px;font-size:.92rem}
 .rev-more p{margin:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.rev-more b{margin-right:4px}
 .rev-more p a{min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
@@ -2209,13 +2211,14 @@ document.querySelectorAll('#roadPills button').forEach(function(b){b.onclick=fun
   document.querySelectorAll('#roadPills button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});renderRoad(b.dataset.road)}});
 
 /* ---------- Student Testimonials (Bilingual EN + HI) ---------- */
-/* Exact words from https://www.nehraclasses.com/testimonials and the portal course pages. Do not paraphrase. */
+/* Exact words from https://www.nehraclasses.com/testimonials and the portal course pages. Do not paraphrase.
+   photo = file name in reviews/ without .webp (square, 144 px). Without a photo the card shows the first letter. */
 var REVIEWS=[
-  {"name": "Haris Palegar", "role": "Sr. Linux Administrator", "quote": "i had cracked my interview and now i am working in an IT company as linux system administrator."},
-  {"name": "Greta Grace", "role": "Sr. Systems Engineer at Cognizant", "quote": "he teaches Linux in a very simplified manner his skills are exemplary in teaching and also the classes are quite affordable"},
+  {"name": "Haris Palegar", "photo": "haris-palegar", "role": "Sr. Linux Administrator", "quote": "i had cracked my interview and now i am working in an IT company as linux system administrator."},
+  {"name": "Greta Grace", "photo": "greta-grace", "role": "Sr. Systems Engineer at Cognizant", "quote": "he teaches Linux in a very simplified manner his skills are exemplary in teaching and also the classes are quite affordable"},
   {"name": "Stuzard P", "role": "Linux student", "quote": "Your courses have helped me a lot with Basics of Linux & till today your content is relevant."},
-  {"name": "Shaik Ashish", "role": "Certified Linux architect", "quote": "A huge shoutout to my instructor Vikas Nehra."},
-  {"name": "Mukesh Shukla", "role": "AWS student", "quote": "Best Educator! Everything explain well simple clear from basic concepts."},
+  {"name": "Shaik Ashish", "photo": "shaik-ashish", "role": "Certified Linux architect", "quote": "A huge shoutout to my instructor Vikas Nehra."},
+  {"name": "Mukesh Shukla", "photo": "mukesh-shukla", "role": "AWS student", "quote": "Best Educator! Everything explain well simple clear from basic concepts."},
   {"name": "Deepak Kumar", "role": "Linux student", "quote": "BEST TEACHER in INDIA ,,, offer quality education in minimum price"}
 ];
 var REV_LINKS={linkedin:["https://lnkd.in/p/gqK-dpmK", "https://lnkd.in/p/gWYtvaji", "https://lnkd.in/p/gN6iVMZh", "https://lnkd.in/p/gQH9fRER", "https://lnkd.in/p/g-ZeEgTp", "https://lnkd.in/p/gqtPjj6h", "https://lnkd.in/p/gRjVS7da", "https://lnkd.in/p/g8BH8cff"],youtube:["https://youtube.com/shorts/SdkVQH1kJU0", "https://youtube.com/shorts/6KSZS6p0OHo", "https://youtube.com/shorts/LHrafhTQYc8", "https://youtube.com/shorts/8hrkNAy5tY4"]};
@@ -2223,7 +2226,7 @@ function renderReviews(){
   if(!$('tgrid'))return;
   var d=I18N[curLang];
   $('tgrid').innerHTML=REVIEWS.map(function(r){
-    return '<article class="t-card"><p lang="en">&ldquo;'+esc(r.quote)+'&rdquo;</p><div class="t-foot"><b>'+esc(r.name)+'</b><small>'+esc(r.role)+'</small></div></article>';
+    return '<article class="t-card"><p lang="en">&ldquo;'+esc(r.quote)+'&rdquo;</p><div class="t-foot">'+(r.photo?'<img class="t-av" src="/reviews/'+r.photo+'.webp" alt="" width="48" height="48" loading="lazy">':'<span class="t-av" aria-hidden="true">'+esc(r.name.charAt(0))+'</span>')+'<div><b>'+esc(r.name)+'</b><small>'+esc(r.role)+'</small></div></div></article>';
   }).join('');
   function row(lbl,list){return '<p><b>'+esc(lbl)+'</b> '+list.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" aria-label="'+esc(lbl)+' '+(i+1)+'">'+(i+1)+'</a>'}).join('')+'</p>'}
   $('revMore').innerHTML='<a class="btn sm" href="https://www.nehraclasses.com/testimonials" target="_blank" rel="noopener">'+esc(d.btn_portal_rev)+'</a>'+row(d.rev_yt,REV_LINKS.youtube)+row(d.rev_li,REV_LINKS.linkedin);
