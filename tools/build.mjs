@@ -200,7 +200,7 @@ function course(c, lang) {
   <div>
     <h1>${esc(t)}</h1>
     <p class="lead">${esc(s)}</p>
-    ${c.note ? `<p class="c-note">${esc(L(c, "note", lang))}</p>` : ""}
+    ${c.price ? `<p class="c-note">${esc(I18N[lang].perks.replace("{v}", c.videos).replace("{d}", c.files))}</p>` : c.note ? `<p class="c-note">${esc(L(c, "note", lang))}</p>` : ""}
     <div class="cp-top">${priceLine(c, lang)}${mainBtn(c, lang)}</div>
     <h2>${esc(u.learn)}</h2>
     <ol class="mods">${L(c, "m", lang).map((m) => { const k = m.search(/:\s/); return k > 0 && k < 60 ? `<li><b>${esc(m.slice(0, k))}</b><span>${esc(m.slice(k + 1).trim())}</span></li>` : `<li><span>${esc(m)}</span></li>`; }).join("")}</ol>

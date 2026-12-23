@@ -700,7 +700,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
 <section id="free-videos">
   <div class="wrap">
     <h2 data-i18n="sec_free">Free video classes</h2>
-    <p class="lead" data-i18n="free_lead">Full playlists you can watch on YouTube without paying. Where a card shows fewer free videos than the total, the others are for members.</p>
+    <p class="lead" data-i18n="free_lead">Full playlists you can watch on YouTube without paying. Where a card shows fewer free videos than the total, the others are for members. The paid courses add notes, offline download, chat and a certificate.</p>
     <div class="grid free-grid" id="fgrid"></div>
   </div>
 </section>
@@ -1400,7 +1400,7 @@ var I18N={
     foot_all_syl:'All course pages',
     dl_all:'All installers and install guides',
     price_note:'Prices checked on the portal on 23 December 2026. Portal charges are extra, and the portal shows the final amount.',
-    btn_watch_yt:'Watch on YouTube',btn_join:'Join membership',btn_playlist:'Open the playlist',per_month:'/month',free_yt:'Free',on_yt:'on YouTube',yt_videos:'Videos on YouTube:',sec_free:'Free video classes',free_lead:'Full playlists you can watch on YouTube without paying. Where a card shows fewer free videos than the total, the others are for members.',free_all:'All {n} videos free',free_some:'{f} of {n} videos free',
+    btn_watch_yt:'Watch on YouTube',btn_join:'Join membership',btn_playlist:'Open the playlist',perks:'{v} videos, {d} files with notes, offline download in the app, chat, and a certificate when you finish. Access for 3 months.',per_month:'/month',free_yt:'Free',on_yt:'on YouTube',yt_videos:'Videos on YouTube:',sec_free:'Free video classes',free_lead:'Full playlists you can watch on YouTube without paying. Where a card shows fewer free videos than the total, the others are for members. The paid courses add notes, offline download, chat and a certificate.',free_all:'All {n} videos free',free_some:'{f} of {n} videos free',
     mem_h:'One membership, all courses',mem_p:'The Nehra Classes Academy membership on YouTube includes the videos of every course. Study material is on Google Drive in read-only mode.',mem_card:'Included in the Nehra Classes Academy membership, with all other courses.',
     about_more:'What we teach and our services',
     fact4_b:'65,000+',
@@ -1498,7 +1498,7 @@ var I18N={
     foot_all_syl:'सभी कोर्स पेज',
     dl_all:'सभी इंस्टॉलर और इंस्टॉल गाइड',
     price_note:'कीमतें 23 दिसंबर 2026 को पोर्टल पर देखी गईं। पोर्टल शुल्क अलग है, अंतिम राशि पोर्टल पर दिखेगी।',
-    btn_watch_yt:'YouTube पर देखें',btn_join:'मेंबरशिप लें',btn_playlist:'प्लेलिस्ट खोलें',per_month:'/माह',free_yt:'फ्री',on_yt:'(YouTube पर)',yt_videos:'YouTube पर वीडियो:',sec_free:'फ्री वीडियो क्लासेस',free_lead:'ये प्लेलिस्ट YouTube पर बिना पैसे दिए देखें। जिस कार्ड पर कुल से कम फ्री वीडियो लिखे हैं, वहाँ बाकी वीडियो मेंबर्स के लिए हैं।',free_all:'सभी {n} वीडियो फ्री',free_some:'{n} में से {f} वीडियो फ्री',
+    btn_watch_yt:'YouTube पर देखें',btn_join:'मेंबरशिप लें',btn_playlist:'प्लेलिस्ट खोलें',perks:'{v} वीडियो, नोट्स की {d} फ़ाइलें, ऐप में ऑफ़लाइन डाउनलोड, चैट और कोर्स पूरा करने पर सर्टिफिकेट। 3 महीने का एक्सेस।',per_month:'/माह',free_yt:'फ्री',on_yt:'(YouTube पर)',yt_videos:'YouTube पर वीडियो:',sec_free:'फ्री वीडियो क्लासेस',free_lead:'ये प्लेलिस्ट YouTube पर बिना पैसे दिए देखें। जिस कार्ड पर कुल से कम फ्री वीडियो लिखे हैं, वहाँ बाकी वीडियो मेंबर्स के लिए हैं। पेड कोर्स में नोट्स, ऑफ़लाइन डाउनलोड, चैट और सर्टिफिकेट भी मिलते हैं।',free_all:'सभी {n} वीडियो फ्री',free_some:'{n} में से {f} वीडियो फ्री',
     mem_h:'एक मेंबरशिप, सभी कोर्स',mem_p:'YouTube पर Nehra Classes Academy मेंबरशिप में हर कोर्स के वीडियो शामिल हैं। स्टडी मटेरियल Google Drive पर रीड-ओनली मोड में मिलता है।',mem_card:'Nehra Classes Academy मेंबरशिप में शामिल, बाकी सभी कोर्स के साथ।',
     about_more:'हम क्या सिखाते हैं और हमारी सेवाएँ',
     fact4_b:'65,000+',
@@ -1750,7 +1750,7 @@ var C=[
     ]
   },
   {
-    id:'linux-admin',slug:'linux-administration',price:3882,mrp:12999,
+    id:'linux-admin',slug:'linux-administration',videos:103,files:108,price:3882,mrp:12999,
     cats:['linux'],
     badge:'ENTERPRISE LINUX 10',
     t:'Advanced Linux Administration Course',
@@ -1783,7 +1783,7 @@ var C=[
     ]
   },
   {
-    id:'ansible',slug:'ansible',price:1693,mrp:6999,
+    id:'ansible',slug:'ansible',videos:53,files:56,price:1693,mrp:6999,
     cats:['linux','devops'],
     badge:'AUTOMATION • ANSIBLE',
     t:'Ansible Automation Complete Course',
@@ -1816,7 +1816,7 @@ var C=[
     ]
   },
   {
-    id:'servers',slug:'linux-servers',price:1449,mrp:3999,
+    id:'servers',slug:'linux-servers',videos:41,files:41,price:1449,mrp:3999,
     cats:['linux'],
     badge:'ENTERPRISE SERVERS',
     t:'Linux Server Configuration Training Course',
@@ -1847,7 +1847,7 @@ var C=[
     ]
   },
   {
-    id:'aws',slug:'aws',price:963,mrp:4999,
+    id:'aws',slug:'aws',videos:80,files:67,price:963,mrp:4999,
     cats:['cloud'],
     badge:'CLOUD • AWS SAA',
     t:'AWS Complete Training Course',
@@ -1906,7 +1906,7 @@ var C=[
     ]
   },
   {
-    id:'docker',slug:'docker',price:1449,mrp:4999,
+    id:'docker',slug:'docker',videos:36,files:36,price:1449,mrp:4999,
     cats:['cloud','devops'],
     badge:'CONTAINERS • DOCKER',
     t:'Docker Complete Training Course',
@@ -1935,7 +1935,7 @@ var C=[
     ]
   },
   {
-    id:'k8s',slug:'kubernetes',price:1946,mrp:4999,
+    id:'k8s',slug:'kubernetes',videos:42,files:43,price:1946,mrp:4999,
     cats:['cloud','devops'],
     badge:'ORCHESTRATION • CKA PREP',
     t:'Kubernetes Complete Training Course',
@@ -1997,6 +1997,8 @@ var C=[
 var cg=$('cgrid');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function rupee(n){return '\u20b9'+n.toLocaleString('en-IN')}
+/* What a paid course on the portal includes: videos and files are counted on its portal page. */
+function perks(c){return I18N[curLang].perks.replace('{v}',c.videos).replace('{d}',c.files)}
 function coursePage(c){return (curLang==='hi'?'/hi':'')+'/courses/'+c.slug+'/'}
 var lastF='all';
 function ytCount(c){return LIVE.lists&&LIVE.lists[c.url.split('list=')[1]]||0}
@@ -2025,7 +2027,7 @@ function render(f){
     var lvl=isHi?c.l_hi:c.l;
     var page=coursePage(c),T=I18N[curLang],n=ytCount(c);
     var price='<p class="price">'+(c.price?'<b>'+rupee(c.price)+'</b> <s>'+rupee(c.mrp)+'</s>':c.mem?'<b>'+rupee(MEM.price)+'</b>'+esc(T.per_month):'<b>'+esc(T.free_yt)+'</b> '+esc(T.on_yt))+'</p>';
-    var note=c.note||c.mem?'<p class="c-note">'+esc([c.mem?T.mem_card:'',(isHi?c.note_hi:c.note)||''].join(' ').trim())+(c.mem?' <a href="'+c.url+'" target="_blank" rel="noopener">'+esc(T.btn_playlist)+'</a>':'')+'</p>':'';
+    var note=c.price?'<p class="c-note">'+esc(perks(c))+'</p>':c.note||c.mem?'<p class="c-note">'+esc([c.mem?T.mem_card:'',(isHi?c.note_hi:c.note)||''].join(' ').trim())+(c.mem?' <a href="'+c.url+'" target="_blank" rel="noopener">'+esc(T.btn_playlist)+'</a>':'')+'</p>':'';
     return '<article class="card"><small>'+esc(c.badge)+'</small><h3><a href="'+page+'">'+esc(title)+'</a></h3><p>'+esc(desc)+'</p><div class="meta"><span><b>'+fmtLbl+'</b> '+esc(fmt)+'</span><span><b>'+lvlLbl+'</b> '+esc(lvl)+'</span>'+(n?'<span><b>'+esc(T.yt_videos)+'</b> '+n+'</span>':'')+'</div>'+note+price+'<div class="row"><a class="btn green sm" href="'+(c.mem?MEM.url:c.url)+'" target="_blank" rel="noopener">'+esc(c.price?enrolTxt:c.mem?T.btn_join:T.btn_watch_yt)+'</a><button type="button" class="btn sm" data-sy="'+c.id+'">'+esc(sylTxt)+'</button></div></article>';
   }).join('');
 }
@@ -3773,7 +3775,7 @@ function formatAiMarkdown(txt){
 }
 
 function buildDynamicSiteContext(){
-  var courseList=C.map(function(c){return c.t+' ('+c.f+', '+(c.price?'price Rs '+c.price+' before portal charges':c.mem?'on YouTube, included in the membership. '+(c.note||''):'free on YouTube. '+(c.note||''))+', URL: '+c.url+')'}).join('; ');
+  var courseList=C.map(function(c){return c.t+' ('+c.f+', '+(c.price?'price Rs '+c.price+' before portal charges. Includes '+I18N.en.perks.replace('{v}',c.videos).replace('{d}',c.files):c.mem?'on YouTube, included in the membership. '+(c.note||''):'free on YouTube. '+(c.note||''))+', URL: '+c.url+')'}).join('; ');
   return 'OFFICIAL NEHRA CLASSES DATABASE CONTEXT:\n'
     +'- Institute: Nehra Classes® (Est. Jan 2018, Headquartered in Modinagar, Uttar Pradesh, India).\n'
     +'- Free playlists on YouTube: '+FREE.map(function(p){return p.t+' ('+p.free+' of '+p.n+' videos free, https://www.youtube.com/playlist?list='+p.pl+')'}).join('; ')+'\n'
