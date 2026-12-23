@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ai.php
+Disallow: /counter.php
+
+Sitemap: https://www.nehraclasses.in/sitemap.xml

@@ -13,3 +13,11 @@
 ## Not fully addressed
 
 A strict CSP needs migration of inline scripts/styles. The PHP endpoints need testing on the actual hosting provider, and rate-limit/visitor storage is still file-based due to the repository's shared-hosting design. The public v0.3.0 binaries and signatures were not rebuilt or re-signed.
+
+## Layout, linter and SEO fixes (2026-12-23)
+
+- Fixed the header hiding Student login, language and dark-mode buttons on laptop screens.
+- Fixed sideways page scroll on phones in the Lab Tools section.
+- YAML/Kubernetes linter now uses a real parser (js-yaml 4.3.3, MIT, in `vendor/`) and checks required Kubernetes fields.
+- Added robots.txt, sitemap.xml, canonical URL, structured data and a 1200x630 sharing banner.
+- Synced the embedded download fallback in index.html with downloads.json.
