@@ -33,6 +33,7 @@ function literal(text, marker) {
 }
 const COURSES = literal(src, "var C=[");
 const MEM = literal(src, "var MEM={");
+const FREE = literal(src, "var FREE=[");
 const I18N = literal(src, "var I18N={");
 const FAQS = literal(read("faq-data.js"), "const FAQS = [");
 const DL = JSON.parse(read("downloads.json"));
@@ -81,6 +82,9 @@ function home(lang) {
   let h = src.replace('<html lang="en">', `<html lang="${lang}">`);
   const cards = COURSES.map((c) => `<article class="card"><h3><a href="${base(lang)}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></h3><p>${esc(L(c, "s", lang))}</p></article>`).join("");
   h = h.replace('<div class="grid" id="cgrid"></div>', () => `<div class="grid" id="cgrid">${cards}</div>`);
+  const T = I18N[lang];
+  const free = FREE.map((c) => `<article class="card"><h3>${esc(L(c, "t", lang))}</h3><p>${esc(L(c, "s", lang))}</p><p class="free-n">${esc((c.free === c.n ? T.free_all : T.free_some).replace("{f}", c.free).replace("{n}", c.n))}</p><div class="row"><a class="btn green sm" href="https://www.youtube.com/playlist?list=${c.pl}" target="_blank" rel="noopener">${esc(T.btn_watch_yt)}</a></div></article>`).join("");
+  h = h.replace('id="fgrid"></div>', () => `id="fgrid">${free}</div>`);
   const faq = FAQS.map((f) => `<details class="nc-faq-item"><summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
   h = h.replace('<div id="nc-faq-list"></div>', () => `<div id="nc-faq-list">${faq}</div>`);
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
@@ -110,7 +114,7 @@ const fonts = src.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0]
 function layout({ p, lang, title, desc, graph, body, script = "" }) {
   const u = UI[lang], b = base(lang), d = I18N[lang], other = lang === "hi" ? "" : "/hi";
   const nav = [["/courses/", d.nav_courses], ["/#tools-hub", d.nav_tools], ["/nehra-xterm/", d.nav_downloads], ["/#roadmap", d.nav_roadmap], ["/#about", d.nav_about], ["/#contact", d.nav_contact]];
-  const more = [["testimonials", d.nav_reviews], ["nc-dynamic-quiz", d.nav_quiz], ["nc-it-games", d.nav_games], ["community", d.nav_podcast], ["mission", d.nav_mission], ["founder", d.nav_founder], ["faq", d.nav_faq], ["refund", d.nav_refund]];
+  const more = [["free-videos", d.sec_free], ["testimonials", d.nav_reviews], ["nc-dynamic-quiz", d.nav_quiz], ["nc-it-games", d.nav_games], ["community", d.nav_podcast], ["mission", d.nav_mission], ["founder", d.nav_founder], ["faq", d.nav_faq], ["refund", d.nav_refund]];
   const brand = `<a class="brand" href="${b}/"><picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Nehra Classes® logo" width="46" height="46"></picture><div class="brand-txt"><span>Nehra <b>Classes</b><sup>&reg;</sup></span><small>Igniting The Minds</small></div></a>`;
   return `<!DOCTYPE html>
 <html lang="${lang}">

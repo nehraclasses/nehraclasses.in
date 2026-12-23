@@ -461,6 +461,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(30,154,16,.35);bo
 /* Course price, reviews, About */
 .card h3 a{text-decoration:none}.card h3 a:hover{color:var(--green-d);text-decoration:underline}
 .price{margin:0;font-size:.95rem;color:var(--muted)}.price b{font:800 1.35rem var(--display);color:var(--navy);margin-right:4px}
+.free-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}.card .free-n{margin-top:auto;color:var(--green-d);font-weight:700}
 .mem-box{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:24px;padding:22px 24px;background:var(--card);border:1.5px solid var(--green);border-radius:12px}
 .mem-box>div:first-child{flex:1 1 340px;min-width:0}.mem-box h3{margin:0 0 6px}.mem-box p{margin:0;color:var(--muted)}
 .mem-buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
@@ -563,6 +564,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       <details class="nav-more">
         <summary data-i18n="nav_more">More</summary>
         <div class="nav-drop">
+          <a href="#free-videos" data-i18n="sec_free">Free video classes</a>
           <a href="#testimonials" data-i18n="nav_reviews">Testimonials</a>
           <a href="#nc-dynamic-quiz" data-i18n="nav_quiz">IT Quiz</a>
           <a href="#nc-it-games" data-i18n="nav_games">Games</a>
@@ -691,6 +693,15 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       </ul>
       <p style="margin:14px 0 0;font-size:.93rem;color:var(--muted)"><span data-i18n="upcoming_note">Want early access or batch updates for upcoming DevOps &amp; SRE tools?</span> <a href="#contact" style="color:var(--green-d);font-weight:600" data-i18n="contact_here">Contact us here</a>.</p>
     </div>
+  </div>
+</section>
+
+<!-- Free playlists on YouTube. The list is "var FREE" below. -->
+<section id="free-videos">
+  <div class="wrap">
+    <h2 data-i18n="sec_free">Free video classes</h2>
+    <p class="lead" data-i18n="free_lead">Full playlists you can watch on YouTube without paying. Where a card shows fewer free videos than the total, the others are for members.</p>
+    <div class="grid free-grid" id="fgrid"></div>
   </div>
 </section>
 
@@ -1389,7 +1400,7 @@ var I18N={
     foot_all_syl:'All course pages',
     dl_all:'All installers and install guides',
     price_note:'Prices checked on the portal on 23 December 2026. Portal charges are extra, and the portal shows the final amount.',
-    btn_watch_yt:'Watch on YouTube',btn_join:'Join membership',btn_playlist:'Open the playlist',per_month:'/month',free_yt:'Free',on_yt:'on YouTube',yt_videos:'Videos on YouTube:',
+    btn_watch_yt:'Watch on YouTube',btn_join:'Join membership',btn_playlist:'Open the playlist',per_month:'/month',free_yt:'Free',on_yt:'on YouTube',yt_videos:'Videos on YouTube:',sec_free:'Free video classes',free_lead:'Full playlists you can watch on YouTube without paying. Where a card shows fewer free videos than the total, the others are for members.',free_all:'All {n} videos free',free_some:'{f} of {n} videos free',
     mem_h:'One membership, all courses',mem_p:'The Nehra Classes Academy membership on YouTube includes the videos of every course. Study material is on Google Drive in read-only mode.',mem_card:'Included in the Nehra Classes Academy membership, with all other courses.',
     about_more:'What we teach and our services',
     fact4_b:'65,000+',
@@ -1487,7 +1498,7 @@ var I18N={
     foot_all_syl:'सभी कोर्स पेज',
     dl_all:'सभी इंस्टॉलर और इंस्टॉल गाइड',
     price_note:'कीमतें 23 दिसंबर 2026 को पोर्टल पर देखी गईं। पोर्टल शुल्क अलग है, अंतिम राशि पोर्टल पर दिखेगी।',
-    btn_watch_yt:'YouTube पर देखें',btn_join:'मेंबरशिप लें',btn_playlist:'प्लेलिस्ट खोलें',per_month:'/माह',free_yt:'फ्री',on_yt:'(YouTube पर)',yt_videos:'YouTube पर वीडियो:',
+    btn_watch_yt:'YouTube पर देखें',btn_join:'मेंबरशिप लें',btn_playlist:'प्लेलिस्ट खोलें',per_month:'/माह',free_yt:'फ्री',on_yt:'(YouTube पर)',yt_videos:'YouTube पर वीडियो:',sec_free:'फ्री वीडियो क्लासेस',free_lead:'ये प्लेलिस्ट YouTube पर बिना पैसे दिए देखें। जिस कार्ड पर कुल से कम फ्री वीडियो लिखे हैं, वहाँ बाकी वीडियो मेंबर्स के लिए हैं।',free_all:'सभी {n} वीडियो फ्री',free_some:'{n} में से {f} वीडियो फ्री',
     mem_h:'एक मेंबरशिप, सभी कोर्स',mem_p:'YouTube पर Nehra Classes Academy मेंबरशिप में हर कोर्स के वीडियो शामिल हैं। स्टडी मटेरियल Google Drive पर रीड-ओनली मोड में मिलता है।',mem_card:'Nehra Classes Academy मेंबरशिप में शामिल, बाकी सभी कोर्स के साथ।',
     about_more:'हम क्या सिखाते हैं और हमारी सेवाएँ',
     fact4_b:'65,000+',
@@ -1620,7 +1631,7 @@ function updateCountdown(){
 function loadLive(){
   if(document.hidden)return;
   fetch('/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{ok:false}}).catch(function(){return {ok:false}}).then(function(d){LIVE=d&&d.ok?d:{ok:false};updateCountdown();
-    if(LIVE.lists)render();
+    if(LIVE.lists||LIVE.free)render();
     if(LIVE.subs>1000){ /* the texts in the page stay as they are when YouTube does not answer */
       var n=LIVE.subs.toLocaleString('en-IN')+'+';
       ['fact4_b','stat4_b'].forEach(function(k){I18N.en[k]=I18N.hi[k]=n;document.querySelectorAll('[data-i18n="'+k+'"]').forEach(function(e){e.textContent=n})});
@@ -1687,6 +1698,18 @@ if(window.location.hash==='#refund')openPolicy();
 window.addEventListener('hashchange',function(){if(location.hash==='#refund')openPolicy()});
 
 /* ---------- Courses (Updated URLs + Full PDF Syllabi in EN & HI) ---------- */
+/* Free playlists on YouTube. n = videos in the playlist, free = videos without "Members only" (counted 23 Dec 2026).
+   /live.json replaces both numbers when YouTube answers. Same ids as FREE_LISTS in functions/live.js. */
+var FREE=[
+  {pl:'PL9LY4jTSNS23_yo6XIyIFZeZKL7UlKm-V',n:135,free:134,t:'Complete Linux Course (Hindi)',t_hi:'संपूर्ण लिनक्स हिंदी में सीखें',s:'Enterprise Linux 9: from the first commands to users, networking, firewall, SELinux and containers.',s_hi:'Enterprise Linux 9: पहली कमांड से लेकर यूज़र, नेटवर्किंग, फ़ायरवॉल, SELinux और कंटेनर तक।'},
+  {pl:'PL9LY4jTSNS20Og3LP3AVBo6GxT59Pkjqg',n:122,free:122,t:'Linux Administration (English)',t_hi:'लिनक्स एडमिनिस्ट्रेशन (English)',s:'Enterprise Linux 8: files, users, permissions, processes, partitions, boot repair and servers.',s_hi:'Enterprise Linux 8: फ़ाइल, यूज़र, परमिशन, प्रोसेस, पार्टीशन, बूट रिपेयर और सर्वर।'},
+  {pl:'PL9LY4jTSNS22SEsmIrwQNB4pTl0pFW_mE',n:80,free:80,t:'AWS Solutions Architect Associate (Hindi)',t_hi:'AWS सॉल्यूशंस आर्किटेक्ट एसोसिएट (हिंदी)',s:'Cloud and networking basics, then IAM, EC2, storage, databases and other AWS services.',s_hi:'क्लाउड और नेटवर्किंग की बुनियाद, फिर IAM, EC2, स्टोरेज, डेटाबेस और दूसरी AWS सेवाएं।'},
+  {pl:'PL9LY4jTSNS20-4utxafRl3E7RTPNsc8sg',n:41,free:31,t:'Linux Servers Configuration (Hindi)',t_hi:'लिनक्स सर्वर कॉन्फ़िगरेशन (हिंदी)',s:'FTP, NFS, Samba, DHCP, DNS, Apache, mail, monitoring and other servers, step by step.',s_hi:'FTP, NFS, Samba, DHCP, DNS, Apache, मेल, मॉनिटरिंग और दूसरे सर्वर, स्टेप बाय स्टेप।'},
+  {pl:'PL9LY4jTSNS20c6JHm9mOg2wm3uMUvJEPy',n:28,free:28,t:'Java (Hindi)',t_hi:'Java (हिंदी)',s:'Java programming lessons in Hindi.',s_hi:'हिंदी में Java प्रोग्रामिंग की क्लासेस।'},
+  {pl:'PL9LY4jTSNS20TUw719-NFKBkbcqVm_LwL',n:17,free:15,t:'Ansible Automation (English)',t_hi:'Ansible ऑटोमेशन (English)',s:'Installation, ad-hoc commands, modules, playbooks, variables, tags and Ansible Tower.',s_hi:'इंस्टॉलेशन, ad-hoc कमांड, मॉड्यूल, प्लेबुक, वेरिएबल, टैग और Ansible Tower।'},
+  {pl:'PLCncMLS08qaU',n:14,free:14,t:'Computer Networking Shorts',t_hi:'कंप्यूटर नेटवर्किंग शॉर्ट्स',s:'Networking explained in short videos. New ones are added regularly.',s_hi:'छोटे वीडियो में नेटवर्किंग। नए वीडियो जुड़ते रहते हैं।'},
+  {pl:'PLB2tEhhvGQOc',n:8,free:8,t:'Podman Containers',t_hi:'Podman कंटेनर्स',s:'Run containers on Enterprise Linux without a daemon.',s_hi:'Enterprise Linux पर बिना डेमन के कंटेनर चलाएं।'}
+];
 /* The one YouTube membership plan. Change the monthly price here. */
 var MEM={price:1599,url:'https://www.youtube.com/@NehraClasses/join'};
 var C=[
@@ -1855,7 +1878,7 @@ var C=[
     ]
   },
   {
-    id:'podman',slug:'podman',mem:true,
+    id:'podman',slug:'podman',free:true,note:'All videos are free for everyone.',note_hi:'सभी वीडियो सबके लिए फ्री हैं।',
     cats:['cloud'],
     badge:'CONTAINERS',
     t:'Podman Containers',
@@ -1977,7 +2000,16 @@ function rupee(n){return '\u20b9'+n.toLocaleString('en-IN')}
 function coursePage(c){return (curLang==='hi'?'/hi':'')+'/courses/'+c.slug+'/'}
 var lastF='all';
 function ytCount(c){return LIVE.lists&&LIVE.lists[c.url.split('list=')[1]]||0}
+function renderFree(){
+  var g=$('fgrid'),hi=curLang==='hi',T=I18N[curLang];if(!g)return;
+  g.innerHTML=FREE.map(function(p){
+    var v=LIVE.free&&LIVE.free[p.pl],f=v?v[0]:p.free,n=v?v[1]:p.n;
+    if(!f)return '';
+    return '<article class="card"><h3>'+esc(hi?p.t_hi:p.t)+'</h3><p>'+esc(hi?p.s_hi:p.s)+'</p><p class="free-n">'+esc((f===n?T.free_all:T.free_some).replace('{f}',f).replace('{n}',n))+'</p><div class="row"><a class="btn green sm" href="https://www.youtube.com/playlist?list='+p.pl+'" target="_blank" rel="noopener" aria-label="'+esc(T.btn_watch_yt+': '+(hi?p.t_hi:p.t))+'">'+esc(T.btn_watch_yt)+'</a></div></article>';
+  }).join('');
+}
 function render(f){
+  renderFree();
   if(!cg)return;
   lastF=f=f||lastF;
   if($('memPrice'))$('memPrice').textContent=rupee(MEM.price);
@@ -2249,7 +2281,7 @@ if($('langBtn'))$('langBtn').onclick=function(){location.href=(curLang==='en'?'/
 
 /* ---------- Enhanced Interactive Terminal with Guided Lab Challenges ---------- */
 var out=$('tout'),inp=$('ti'),hist=[],hi=0,solvedLabs={};
-var SECTIONS={about:'about',courses:'courses',tools:'tools-hub',downloads:'downloads',download:'downloads',roadmap:'roadmap',mission:'mission',vision:'mission',testimonials:'testimonials',reviews:'testimonials',modes:'modes',community:'community',podcast:'community',founder:'founder',faq:'faq',contact:'contact',home:'home'};
+var SECTIONS={free:'free-videos',about:'about',courses:'courses',tools:'tools-hub',downloads:'downloads',download:'downloads',roadmap:'roadmap',mission:'mission',vision:'mission',testimonials:'testimonials',reviews:'testimonials',modes:'modes',community:'community',podcast:'community',founder:'founder',faq:'faq',contact:'contact',home:'home'};
 var FILES={
  'README.md':'Nehra Classes® — Igniting The Minds\nIT Trainings: Computer Networking, Linux, Cloud Computing, DevOps & SRE.\nType "challenge" to try a hands-on terminal lab!',
  'mission.txt':'शिक्षा व्यापार नहीं सेवा है (Education is not a business, it is a service)\nMission: Provide affordable, hands-on IT training in learners\' native languages.\nVision: Creating inventors for the future.',
@@ -3744,6 +3776,7 @@ function buildDynamicSiteContext(){
   var courseList=C.map(function(c){return c.t+' ('+c.f+', '+(c.price?'price Rs '+c.price+' before portal charges':c.mem?'on YouTube, included in the membership. '+(c.note||''):'free on YouTube. '+(c.note||''))+', URL: '+c.url+')'}).join('; ');
   return 'OFFICIAL NEHRA CLASSES DATABASE CONTEXT:\n'
     +'- Institute: Nehra Classes® (Est. Jan 2018, Headquartered in Modinagar, Uttar Pradesh, India).\n'
+    +'- Free playlists on YouTube: '+FREE.map(function(p){return p.t+' ('+p.free+' of '+p.n+' videos free, https://www.youtube.com/playlist?list='+p.pl+')'}).join('; ')+'\n'
     +'- Nehra Classes Academy membership on YouTube: Rs '+MEM.price+' per month, one plan with the videos of all courses, study material on Google Drive in read-only mode. Join: '+MEM.url+'\n'
     +'- Founder & Lead Trainer: Vikas Nehra (M.Tech, B.Tech), LinkedIn: https://www.linkedin.com/in/ervikasnehra/\n'
     +'- Motto: "शिक्षा व्यापार नहीं सेवा है" (Education is service, not business). Tagline: "Igniting The Minds".\n'
