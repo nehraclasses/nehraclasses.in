@@ -19,12 +19,13 @@ If the deploy cannot create the database: Storage & Databases > D1 > Create `neh
 
 ## 2. Secrets
 
-Project > Settings > Variables and Secrets. Choose type **Secret** for both.
+Project > Settings > Variables and Secrets. Choose type **Secret** for all.
 
 | Name | Value |
 |---|---|
 | `NEHRA_GEMINI_API_KEY` | Gemini API key |
 | `HASH_SECRET` | Any long random text |
+| `YOUTUBE_API_KEY` | Google Cloud API key, restricted to YouTube Data API v3. Optional: without it the live class timer uses the weekly timetable (Mon, Wed, Fri 9:30 PM IST) |
 
 Change plain variables in `wrangler.jsonc`, not in the dashboard, because each deploy replaces them.
 

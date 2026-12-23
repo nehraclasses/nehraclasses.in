@@ -10,7 +10,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/ai.php", "/counter.php"]
+    "run_worker_first": ["/ai.php", "/counter.php", "/live.json"]
   },
   // No database_id: Cloudflare creates or links the database on deploy.
   "d1_databases": [{ "binding": "DB", "database_name": "nehraclasses" }],

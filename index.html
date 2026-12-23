@@ -158,7 +158,11 @@ nav.main .nav-drop a{display:block;padding:9px 12px;border-radius:8px}
 .live-bar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--green);border-radius:10px;padding:11px 15px;box-shadow:0 8px 20px -14px rgba(30,154,16,.4)}
 .live-left{display:flex;align-items:center;gap:9px;font-size:.88rem}
 .live-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,154,16,.2);flex-shrink:0}
-.live-timer{font:700 .86rem var(--mono);color:var(--green-d)}
+.live-timer{font:700 .86rem var(--mono);color:var(--green-d);display:inline-block;white-space:nowrap}
+.live-left{flex:1 1 260px;min-width:0}
+.live-left>span:last-child{min-width:0}
+.live-title{display:block;margin-top:3px;font-size:.8rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.live-title[hidden]{display:none}
 
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 .facts div{font-size:.86rem;color:var(--muted);line-height:1.4}
@@ -592,9 +596,9 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       <div class="live-bar">
         <div class="live-left">
           <span class="live-dot"></span>
-          <span><strong id="liveLabel">Next Free Live Class (9:30 PM IST):</strong> <span class="live-timer" id="liveTimer">Calculating...</span></span>
+          <span><strong id="liveLabel">Next Free Live Class (9:30 PM IST):</strong> <span class="live-timer" id="liveTimer">Calculating...</span><span class="live-title" id="liveTitle" hidden></span></span>
         </div>
-        <a class="btn green xs" href="https://www.youtube.com/@NehraClasses/streams" target="_blank" rel="noopener" data-i18n="btn_join_live">Join Live</a>
+        <a class="btn green xs" id="liveBtn" href="https://www.youtube.com/@NehraClasses/streams" target="_blank" rel="noopener" data-i18n="btn_join_live">Join Live</a>
       </div>
 
       <div class="facts">
@@ -1569,39 +1573,48 @@ var I18N={
 };
 
 /* ---------- Upcoming Free Live Class Countdown ---------- */
+/* Shows the live or next scheduled YouTube stream (/live.json, up to 7 days ahead). Otherwise Mon, Wed, Fri 9:30 PM IST. */
+var LIVE={ok:false};
 function updateCountdown(){
-  var lblEl=$('liveLabel'),tmrEl=$('liveTimer');
+  var lblEl=$('liveLabel'),tmrEl=$('liveTimer'),ttlEl=$('liveTitle'),btn=$('liveBtn');
   if(!lblEl||!tmrEl)return;
-  var now=new Date();
-  var utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
-  var ist=new Date(utcMs+(5.5*3600000));
-  var days=[1,3,5];
-  var target=null;
-  for(var add=0;add<7;add++){
-    var d=new Date(ist.getTime()+add*86400000);
-    if(days.indexOf(d.getDay())!==-1){
-      var start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),21,30,0);
-      var end=new Date(d.getFullYear(),d.getMonth(),d.getDate(),22,45,0);
-      if(ist>=start&&ist<=end){
-        lblEl.textContent=curLang==='hi'?'YouTube लाइव क्लास अभी चल रही है!':'YouTube Live Class is ON AIR NOW!';
-        tmrEl.textContent='9:30 PM IST';
-        return;
-      }
-      if(start>ist){target=start;break}
+  var hi=curLang==='hi',now=Date.now(),MIN=60000,DAY=86400000,IST=330*MIN;
+  function show(label,timer,video){
+    lblEl.textContent=label;tmrEl.textContent=timer;
+    ttlEl.textContent=video?video.title:'';ttlEl.hidden=!video;
+    btn.href=video?'https://www.youtube.com/watch?v='+encodeURIComponent(video.id):YT+'/streams';
+  }
+  function left(ms){
+    var s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),p=function(n){return String(n).padStart(2,'0')};
+    return (d>0?d+'d ':'')+p(Math.floor(s%86400/3600))+'h '+p(Math.floor(s%3600/60))+'m '+p(s%60)+'s';
+  }
+  if(LIVE.ok&&LIVE.live){show(hi?'YouTube पर अभी लाइव:':'Live on YouTube now:',hi?'अभी जुड़ें':'join now',LIVE.live);return}
+  if(LIVE.ok&&LIVE.next){
+    var t=Date.parse(LIVE.next.start);
+    if(t<=now&&now-t<30*MIN){show(hi?'लाइव क्लास शुरू होने वाली है:':'Live class is about to start:','',LIVE.next);return}
+    if(t>now&&t-now<7*DAY){
+      var when=new Date(t).toLocaleString(hi?'hi-IN':'en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
+      show((hi?'अगली लाइव क्लास (':'Next live class (')+when+' IST):',left(t-now),LIVE.next);return;
     }
   }
-  if(target){
-    var diff=Math.floor((target-ist)/1000);
-    var dd=Math.floor(diff/86400);
-    var hh=Math.floor((diff%86400)/3600);
-    var mm=Math.floor((diff%3600)/60);
-    var ss=diff%60;
-    lblEl.textContent=curLang==='hi'?'अगली फ्री लाइव क्लास (रात 9:30 IST):':'Next Free Live Class (9:30 PM IST):';
-    tmrEl.textContent=(dd>0?dd+'d ':'')+String(hh).padStart(2,'0')+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';
+  /* Weekly timetable. "ist" holds Indian time in its UTC fields. */
+  var ist=now+IST,mid=Math.floor(ist/DAY)*DAY;
+  for(var add=0;add<8;add++){
+    var day=mid+add*DAY,start=day+(21*60+30)*MIN;
+    if([1,3,5].indexOf(new Date(day).getUTCDay())<0)continue;
+    /* When YouTube has answered and nothing is live, allow 15 minutes for a late start. */
+    if(ist>=start&&ist<=start+(LIVE.ok?15:75)*MIN){show(hi?'लाइव क्लास का समय:':'Live class time:',hi?'रात 9:30 IST':'9:30 PM IST');return}
+    if(start>ist){show(hi?'अगली फ्री लाइव क्लास (रात 9:30 IST):':'Next Free Live Class (9:30 PM IST):',left(start-ist));return}
   }
+}
+function loadLive(){
+  if(document.hidden)return;
+  fetch('/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{ok:false}}).catch(function(){return {ok:false}}).then(function(d){LIVE=d&&d.ok?d:{ok:false};updateCountdown()});
 }
 updateCountdown();
 setInterval(updateCountdown,1000);
+loadLive();
+setInterval(loadLive,300000);
 
 /* ---------- Live Visitor Counter (Starts from 0, Server-Synced via counter.php) ---------- */
 (function(){
