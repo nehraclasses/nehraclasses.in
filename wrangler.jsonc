@@ -19,7 +19,7 @@
   },
   // No database_id: Cloudflare creates or links the database on deploy.
   "d1_databases": [{ "binding": "DB", "database_name": "nehraclasses" }],
-  // Visitor count to start from. Read only when the tables are created.
-  "vars": { "COUNTER_START": "370" },
+  // Lowest visitor count to show and to count on from.
+  "vars": { "COUNTER_START": "391" },
   "observability": { "enabled": true }
 }

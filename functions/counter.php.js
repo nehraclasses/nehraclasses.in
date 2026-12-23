@@ -8,6 +8,7 @@ export async function onRequestGet({ request, env }) {
   if (!env.DB) return json(503, { count: 0, error: "Storage unavailable" });
   const ua = request.headers.get("User-Agent") || "";
   const hit = new URL(request.url).searchParams.get("hit") === "1" && ua && !BOT.test(ua);
+  const start = Math.max(0, parseInt(env.COUNTER_START || "0", 10) || 0); // the count is never below this
   try {
     const h = hit ? await hashIp(request, env) : null;
     const count = await withDb(env, async (db) => {
@@ -20,14 +21,14 @@ export async function onRequestGet({ request, env }) {
           .first();
         if (fresh) {
           const res = await db.batch([
-            db.prepare("UPDATE counter SET n = n + 1 WHERE id = 1 RETURNING n"),
+            db.prepare("UPDATE counter SET n = MAX(n, ?) + 1 WHERE id = 1 RETURNING n").bind(start),
             db.prepare("DELETE FROM visitors WHERE t < ?").bind(now - DAY),
           ]);
           return res[0].results[0].n;
         }
       }
       const row = await db.prepare("SELECT n FROM counter WHERE id = 1").first();
-      return row ? row.n : 0;
+      return Math.max(row ? row.n : 0, start);
     });
     return json(200, hit ? { count, counted: !!h } : { count });
   } catch (e) {
