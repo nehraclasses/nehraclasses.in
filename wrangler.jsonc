@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "nehraclasses",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "build": { "command": "node tools/build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/ai.php", "/counter.php"]
+  },
+  // No database_id: Cloudflare creates or links the database on deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "nehraclasses" }],
+  // Visitor count to start from. Read only when the tables are created.
+  "vars": { "COUNTER_START": "370" },
+  "observability": { "enabled": true }
+}

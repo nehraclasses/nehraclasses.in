@@ -29,7 +29,7 @@ Course pages, the Hindi site, the sitemap and structured data are created from t
 
 ## Hosting
 
-Cloudflare Pages: see [CLOUDFLARE.md](CLOUDFLARE.md). `functions/` answers `/ai.php` and `/counter.php` there.
+Cloudflare Workers: see [CLOUDFLARE.md](CLOUDFLARE.md). `worker.js` sends `/ai.php` and `/counter.php` to the code in `functions/`; everything else is a static file from `dist/`.
 
 `ai.php`, `counter.php`, `.htaccess` and `private/` are the versions for a PHP host. The build never copies them to `dist/`.
 

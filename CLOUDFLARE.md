@@ -1,46 +1,44 @@
-# Cloudflare Pages setup
+# Cloudflare Workers setup
+
+`wrangler.jsonc` holds the settings: build command, static files, database and counter start value.
 
 ## 1. Create the project
 
-Workers & Pages > Create > Pages > Connect to Git > `nehraclasses/nehraclasses.in`
+Workers & Pages > Create application > From Git repository > Connect GitHub > `nehraclasses/nehraclasses.in`
 
 | Setting | Value |
 |---|---|
+| Project name | `nehraclasses` (must match `name` in `wrangler.jsonc`) |
 | Production branch | `main` |
-| Framework preset | None |
-| Build command | `node tools/build.mjs` |
-| Build output directory | `dist` |
+| Build command | leave empty |
+| Deploy command | `npx wrangler deploy` |
 
-## 2. Database for the visitor counter and AI rate limit
+The deploy builds the site and creates the D1 database `nehraclasses` if it does not exist. The tables are created on the first visit. Every push to `main` deploys again.
 
-1. Storage & Databases > D1 > Create a database named `nehraclasses`.
-2. Pages project > Settings > Bindings > Add > D1 database. Variable name: `DB`. Database: `nehraclasses`.
+If the deploy cannot create the database: Storage & Databases > D1 > Create `nehraclasses`, then add its `database_id` next to `database_name` in `wrangler.jsonc`.
 
-The tables are created on the first visit.
+## 2. Secrets
 
-## 3. Variables and secrets
+Project > Settings > Variables and Secrets. Choose type **Secret** for both.
 
-Pages project > Settings > Variables and Secrets
+| Name | Value |
+|---|---|
+| `NEHRA_GEMINI_API_KEY` | Gemini API key |
+| `HASH_SECRET` | Any long random text |
 
-| Name | Type | Value |
-|---|---|---|
-| `NEHRA_GEMINI_API_KEY` | Secret | Gemini API key |
-| `HASH_SECRET` | Secret | Any long random text |
-| `COUNTER_START` | Text | Current visitor count, for example `370`. Read only when the tables are created. |
+Change plain variables in `wrangler.jsonc`, not in the dashboard, because each deploy replaces them.
 
-Then run the latest deployment again so that it picks up the settings.
-
-## 4. Check the `*.pages.dev` address
+## 3. Check the `*.workers.dev` address
 
 - Home page, `/hi/`, `/courses/`, `/nehra-xterm/`
 - `/counter.php` returns `{"count": ...}`
 - The AI assistant answers a question
 
-## 5. Move the domain
+## 4. Move the domain
 
 1. Add `nehraclasses.in` to Cloudflare as a site on the Free plan. Check that every existing DNS record was copied, above all MX and TXT records for email.
 2. At the domain registrar, replace the nameservers with the two that Cloudflare gives you.
-3. Pages project > Custom domains: add `www.nehraclasses.in` and `nehraclasses.in`.
+3. Project > Settings > Domains & Routes: add `www.nehraclasses.in` and `nehraclasses.in` as custom domains.
 4. Add a redirect rule from `nehraclasses.in` to `https://www.nehraclasses.in`.
 
 Keep the InfinityFree site until the new one works on the domain.
