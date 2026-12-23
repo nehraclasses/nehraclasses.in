@@ -40,6 +40,6 @@ Change plain variables in `wrangler.jsonc`, not in the dashboard, because each d
 1. Add `nehraclasses.in` to Cloudflare as a site on the Free plan. Check that every existing DNS record was copied, above all MX and TXT records for email.
 2. At the domain registrar, replace the nameservers with the two that Cloudflare gives you.
 3. Project > Settings > Domains & Routes: add `www.nehraclasses.in` and `nehraclasses.in` as custom domains.
-4. Add a redirect rule from `nehraclasses.in` to `https://www.nehraclasses.in`.
+4. Nothing to add for the redirect from `nehraclasses.in` to `https://www.nehraclasses.in`: `worker.js` does it.
 
 Keep the InfinityFree site until the new one works on the domain.
