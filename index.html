@@ -282,7 +282,8 @@ section{padding:76px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:8px;font:600 .94rem var(--body);text-decoration:none;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;transition:all .15s;white-space:nowrap}
 .btn:hover{background:var(--navy);color:var(--paper)}
 .btn.green{background:var(--green);border-color:var(--green);color:#fff}
-.btn.green:hover{background:var(--green-d);border-color:var(--green-d);color:#070B34}
+.btn.green:hover{background:var(--green-d);border-color:var(--green-d);color:#fff}
+html.dark .btn.green:hover{color:#070B34}
 .btn.sm{padding:7px 14px;font-size:.88rem}
 .btn.xs{padding:5px 11px;font-size:.82rem}
 
@@ -666,6 +667,16 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(30,154,16,.35);bo
 .apps p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#128C3E;color:#fff;font:600 .95rem var(--body);text-decoration:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
 .wa:hover{background:#0B6B2E}
+/* Compact round buttons until the page margins are wide enough for the full labels */
+@media (max-width:1599px){
+ .wa,.ai-fab{width:48px;height:48px;padding:0;gap:0;justify-content:center}
+ .wa{font-size:0}
+ .wa::before{content:"";width:24px;height:24px;background:#fff;-webkit-mask:var(--chat-ico) center/contain no-repeat;mask:var(--chat-ico) center/contain no-repeat;--chat-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 3C6.5 3 2 6.8 2 11.500c0 2.300 1.100 4.400 2.900 5.900L4 21.500l4.700-1.900c1 .3 2.200.4 3.300.4 5.500 0 10-3.800 10-8.500S17.500 3 12 3ZM7.500 10a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3Zm4.500 0a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3Zm4.500 0a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3Z'/%3E%3C/svg%3E")}
+ .ai-fab::before{content:"AI";content:"AI" / "";font:800 1rem var(--display)}
+ .ai-fab span[data-i18n]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .ai-fab .ai-dot{position:absolute;top:3px;right:3px}
+ body footer{padding-bottom:84px}
+}
 .soc{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:16px}
 .soc a{font-size:.92rem;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--green)}
 
@@ -1597,7 +1608,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
   </div>
 </footer>
 
-<a class="wa" href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener" aria-label="Chat with Nehra Classes® on WhatsApp" data-i18n="btn_wa_chat">Chat on WhatsApp</a>
+<a class="wa" title="WhatsApp" href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener" aria-label="Chat with Nehra Classes® on WhatsApp" data-i18n="btn_wa_chat">Chat on WhatsApp</a>
 
 <!-- Course Syllabus Modal (With Download / Print PDF Brochure) -->
 <dialog id="dlg" aria-labelledby="dt"><div class="dlg">
@@ -1636,7 +1647,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
 
 
 <!-- Dual-Mode AI Study Assistant (Built-in Knowledge Base + Optional Free Google Gemini API) -->
-<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiBox">
+<button type="button" class="ai-fab" id="aiFab" title="Ask Nehra AI" aria-expanded="false" aria-controls="aiBox">
   <span class="ai-dot"></span>
   <span data-i18n="ai_fab_lbl">Ask Nehra AI</span>
 </button>

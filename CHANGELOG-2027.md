@@ -21,3 +21,4 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 - YAML/Kubernetes linter now uses a real parser (js-yaml 4.3.3, MIT, in `vendor/`) and checks required Kubernetes fields.
 - Added robots.txt, sitemap.xml, canonical URL, structured data and a 1200x630 sharing banner.
 - Synced the embedded download fallback in index.html with downloads.json.
+- Readable text on green buttons on hover; AI and WhatsApp floating buttons are now small round icons so they no longer cover content.
