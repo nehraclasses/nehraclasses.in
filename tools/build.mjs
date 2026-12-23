@@ -77,14 +77,25 @@ const rupee = (n) => "₹" + n.toLocaleString("en-IN");
 const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
 
 // ---------- NehraXterm privacy policy (pop-up on the home page, and the page that the app opens) ----------
-const PRIVACY = `<p style="color:var(--muted)">Effective date: 23 December 2026</p>
-<p style="color:var(--muted)">This policy covers NehraXterm (in.nehraclasses.nehraxterm) for Android, Windows, Linux, macOS, iPhone and iPad, made by Nehra Classes. Contact: <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a>.</p>
-<div class="pol-list" lang="en">
-${read("partials/xterm-privacy.html")}</div>`;
-function privacy() {
-  const url = SITE + "/nehraxterm-privacy", t = "NehraXterm: Privacy Policy";
-  const html = layout({ p: "", lang: "en", title: t, desc: "Privacy policy of NehraXterm by Nehra Classes, for Android, Windows, Linux, macOS and iOS: no data collection, no ads, no analytics, no account.", body: `<h1>${t}</h1>\n${PRIVACY}` });
-  write("nehraxterm-privacy.html", html.replace('<meta name="robots" content="noindex">', `<link rel="canonical" href="${url}">`).replace(`<meta property="og:url" content="${SITE}/">`, `<meta property="og:url" content="${url}">`));
+const PRIV = {
+  en: { t: "NehraXterm: Privacy Policy", date: "Effective date: 23 December 2026", file: "partials/xterm-privacy.html",
+    intro: "This policy covers NehraXterm (in.nehraclasses.nehraxterm) for Android, Windows, Linux, macOS, iPhone and iPad, made by Nehra Classes. Contact:", end: ".",
+    desc: "Privacy policy of NehraXterm by Nehra Classes, for Android, Windows, Linux, macOS and iOS: no data collection, no ads, no analytics, no account." },
+  hi: { t: "NehraXterm: प्राइवेसी पॉलिसी", date: "लागू होने की तारीख़: 23 दिसंबर 2026", file: "partials/xterm-privacy.hi.html",
+    intro: "यह पॉलिसी Nehra Classes के बनाए NehraXterm (in.nehraclasses.nehraxterm) के Android, Windows, Linux, macOS, iPhone और iPad वर्ज़न पर लागू है। यह अंग्रेज़ी पॉलिसी का अनुवाद है; अंतर होने पर अंग्रेज़ी वाली मान्य होगी। संपर्क:", end: "",
+    desc: "Nehra Classes के NehraXterm की प्राइवेसी पॉलिसी, Android, Windows, Linux, macOS और iOS के लिए: कोई डेटा कलेक्शन, विज्ञापन, एनालिटिक्स या अकाउंट नहीं।" },
+};
+const privacyText = (lang) => { const v = PRIV[lang]; return `<p style="color:var(--muted)">${v.date}</p>
+<p style="color:var(--muted)">${v.intro} <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a>${v.end}</p>
+<div class="pol-list">
+${read(v.file)}</div>`; };
+const PRIVACY_PATH = "/nehraxterm-privacy";
+function privacy(lang) {
+  const v = PRIV[lang], url = SITE + base(lang) + PRIVACY_PATH, other = lang === "hi" ? "/" : "/hi/";
+  const html = layout({ p: "", lang, title: v.t, desc: v.desc, body: `<h1>${v.t}</h1>\n${privacyText(lang)}` });
+  write(base(lang) + PRIVACY_PATH + ".html", html.replace('<meta name="robots" content="noindex">', `<link rel="canonical" href="${url}">\n${alternates(PRIVACY_PATH)}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url)
+    .replace(`<a class="tool-btn" href="${other}"`, `<a class="tool-btn" href="${other}${PRIVACY_PATH.slice(1)}.html"`));
 }
 
 // ---------- home pages ----------
@@ -98,12 +109,12 @@ function home(lang) {
   h = h.replace('id="fgrid"></div>', () => `id="fgrid">${free}</div>`);
   const faq = FAQS.map((f) => `<details class="nc-faq-item"><summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
   must(h.includes("<!-- privacy-text -->"), "privacy pop-up");
-  h = h.replace("<!-- privacy-text -->", () => PRIVACY.replace(/(<\/?)h2>/g, "$1h4>"));
+  h = h.replace("<!-- privacy-text -->", () => privacyText(lang).replace(/(<\/?)h2>/g, "$1h4>"));
   h = h.replace('<div id="nc-faq-list"></div>', () => `<div id="nc-faq-list">${faq}</div>`);
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|nehra-xterm)\//g, 'href="/hi/$1/')
+    h = h.replace(/href="\/(courses|nehra-xterm)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -178,7 +189,7 @@ ${body}
       <div>${brand}<p style="margin-top:14px;max-width:34ch">${esc(d.foot_desc)}</p></div>
       <div><h4>${esc(d.nav_courses)}</h4><ul>${COURSES.map((c) => `<li><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></li>`).join("")}</ul></div>
       <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/nehra-xterm/">Nehra Xterm</a></li></ul></div>
-      <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li><li><a href="/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a></li></ul></div>
+      <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li><li><a href="${b}/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a></li></ul></div>
     </div>
     <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
   </div>
@@ -281,7 +292,7 @@ function xterm(lang) {
   const enDict = Object.fromEntries(Object.entries(I18N.en).filter(([k]) => k.startsWith("dl_")));
   const body = `${trail(lang, [[u.home, b + "/"], ["Nehra Xterm"]])}
 <h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p>
-${translate(inner, d)}`;
+${translate(inner, d).replaceAll('href="/nehraxterm-privacy.html"', `href="${b}/nehraxterm-privacy.html"`)}`;
   const js = between("/* ---- Downloads section", "applyLanguage(curLang);");
   const script = `<script type="application/json" id="downloads-json-data">${JSON.stringify(DL).replace(/</g, "\\u003c")}</script>
 <script>\n(function(){\n${shim(lang, `var I18N={en:${JSON.stringify(enDict)},hi:${JSON.stringify(lang === "hi" ? dict : {})}};`)}\n${js}\nrenderDownloads();\n})();\n</script>`;
@@ -299,7 +310,8 @@ for (const lang of ["en", "hi"]) {
   TOOLS.forEach((t) => tool(t, lang));
   xterm(lang);
 }
-privacy();
+privacy("en");
+privacy("hi");
 write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehra-xterm/">Nehra Xterm</a></p>' }));
 write("assets/site.css", css + read("partials/inner.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
