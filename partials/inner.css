@@ -9,7 +9,7 @@
 .cp-box{position:sticky;top:96px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .cp-box .btn{white-space:normal;text-align:center}
 .cp-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0;font-size:.93rem}
-.cp-box dt{color:var(--muted)}.cp-box dd{margin:0;font-weight:600}
+.cp-box dt{color:var(--muted);margin:0;font-size:.93rem}.cp-box dd{margin:0;font-weight:600;font-size:.93rem}
 .mods{list-style:none;margin:0;padding:0}
 .mods li{padding:14px 0;border-top:1px solid var(--line)}
 .mods b{display:block;font-weight:700}.mods span{color:var(--muted)}
