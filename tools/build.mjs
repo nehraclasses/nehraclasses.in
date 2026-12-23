@@ -76,14 +76,14 @@ const L = (o, k, lang) => (lang === "hi" ? o[k + "_hi"] ?? o[k] : o[k]);
 const rupee = (n) => "₹" + n.toLocaleString("en-IN");
 const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
 
-// ---------- Android app privacy policy (pop-up on the home page, and the page that the app opens) ----------
+// ---------- NehraXterm privacy policy (pop-up on the home page, and the page that the app opens) ----------
 const PRIVACY = `<p style="color:var(--muted)">Effective date: 23 December 2026</p>
-<p style="color:var(--muted)">This policy covers the Google Play version of NehraXterm (in.nehraclasses.nehraxterm), made by Nehra Classes. Contact: <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a>.</p>
+<p style="color:var(--muted)">This policy covers NehraXterm (in.nehraclasses.nehraxterm) for Android, Windows, Linux, macOS, iPhone and iPad, made by Nehra Classes. Contact: <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a>.</p>
 <div class="pol-list" lang="en">
 ${read("partials/xterm-privacy.html")}</div>`;
 function privacy() {
-  const url = SITE + "/nehraxterm-privacy", t = "NehraXterm for Android: Privacy Policy";
-  const html = layout({ p: "", lang: "en", title: t, desc: "Privacy policy of the NehraXterm Android app by Nehra Classes: no data collection, no ads, no analytics, no account.", body: `<h1>${t}</h1>\n${PRIVACY}` });
+  const url = SITE + "/nehraxterm-privacy", t = "NehraXterm: Privacy Policy";
+  const html = layout({ p: "", lang: "en", title: t, desc: "Privacy policy of NehraXterm by Nehra Classes, for Android, Windows, Linux, macOS and iOS: no data collection, no ads, no analytics, no account.", body: `<h1>${t}</h1>\n${PRIVACY}` });
   write("nehraxterm-privacy.html", html.replace('<meta name="robots" content="noindex">', `<link rel="canonical" href="${url}">`).replace(`<meta property="og:url" content="${SITE}/">`, `<meta property="og:url" content="${url}">`));
 }
 
