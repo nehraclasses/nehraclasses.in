@@ -85,17 +85,27 @@ const PRIV = {
     intro: "यह पॉलिसी Nehra Classes के बनाए NehraXterm (in.nehraclasses.nehraxterm) के Android, Windows, Linux, macOS, iPhone और iPad वर्ज़न पर लागू है। यह अंग्रेज़ी पॉलिसी का अनुवाद है; अंतर होने पर अंग्रेज़ी वाली मान्य होगी। संपर्क:", end: "",
     desc: "Nehra Classes के NehraXterm की प्राइवेसी पॉलिसी, Android, Windows, Linux, macOS और iOS के लिए: कोई डेटा कलेक्शन, विज्ञापन, एनालिटिक्स या अकाउंट नहीं।" },
 };
-const privacyText = (lang) => { const v = PRIV[lang]; return `<p style="color:var(--muted)">${v.date}</p>
+// ---------- Nehra Cyber Safety Challenge privacy policy (Google Play and the app link to this page) ----------
+const CYBER = {
+  en: { t: "Nehra Cyber Safety Challenge: Privacy Policy", date: "Effective date: 24 December 2026", file: "partials/cyber-privacy.html",
+    intro: "This policy covers the Nehra Cyber Safety Challenge app (in.nehraclasses.cybersafetychallenge) for Android, made by Nehra Classes. Contact:", end: ".",
+    desc: "Privacy policy of the Nehra Cyber Safety Challenge app by Nehra Classes: no data collection, no login, no ads and no analytics." },
+  hi: { t: "Nehra Cyber Safety Challenge: प्राइवेसी पॉलिसी", date: "लागू होने की तारीख़: 24 दिसंबर 2026", file: "partials/cyber-privacy.hi.html",
+    intro: "यह पॉलिसी Nehra Classes के बनाए Android ऐप Nehra Cyber Safety Challenge (in.nehraclasses.cybersafetychallenge) पर लागू है। यह अंग्रेज़ी पॉलिसी का अनुवाद है; अंतर होने पर अंग्रेज़ी वाली मान्य होगी। संपर्क:", end: "",
+    desc: "Nehra Classes के Nehra Cyber Safety Challenge ऐप की प्राइवेसी पॉलिसी: कोई डेटा कलेक्शन, लॉगिन, विज्ञापन या एनालिटिक्स नहीं।" },
+};
+const CYBER_PATH = "/cybersafety-privacy";
+const privacyText = (lang, P = PRIV) => { const v = P[lang]; return `<p style="color:var(--muted)">${v.date}</p>
 <p style="color:var(--muted)">${v.intro} <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a>${v.end}</p>
 <div class="pol-list">
 ${read(v.file)}</div>`; };
 const PRIVACY_PATH = "/nehraxterm-privacy";
-function privacy(lang) {
-  const v = PRIV[lang], url = SITE + base(lang) + PRIVACY_PATH, other = lang === "hi" ? "/" : "/hi/";
-  const html = layout({ p: "", lang, title: v.t, desc: v.desc, body: `<h1>${v.t}</h1>\n${privacyText(lang)}` });
-  write(base(lang) + PRIVACY_PATH + ".html", html.replace('<meta name="robots" content="noindex">', `<link rel="canonical" href="${url}">\n${alternates(PRIVACY_PATH)}`)
+function privacy(lang, P = PRIV, path = PRIVACY_PATH) {
+  const v = P[lang], url = SITE + base(lang) + path, other = lang === "hi" ? "/" : "/hi/";
+  const html = layout({ p: "", lang, title: v.t, desc: v.desc, body: `<h1>${v.t}</h1>\n${privacyText(lang, P)}` });
+  write(base(lang) + path + ".html", html.replace('<meta name="robots" content="noindex">', `<link rel="canonical" href="${url}">\n${alternates(path)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url)
-    .replace(`<a class="tool-btn" href="${other}"`, `<a class="tool-btn" href="${other}${PRIVACY_PATH.slice(1)}.html"`));
+    .replace(`<a class="tool-btn" href="${other}"`, `<a class="tool-btn" href="${other}${path.slice(1)}.html"`));
 }
 
 // ---------- home pages ----------
@@ -312,6 +322,8 @@ for (const lang of ["en", "hi"]) {
 }
 privacy("en");
 privacy("hi");
+privacy("en", CYBER, CYBER_PATH);
+privacy("hi", CYBER, CYBER_PATH);
 write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehra-xterm/">Nehra Xterm</a></p>' }));
 write("assets/site.css", css + read("partials/inner.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
