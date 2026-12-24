@@ -1,10 +1,10 @@
 {
   "tool": {
     "name": "Nehra Xterm",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "description": "Nehra Xterm - SSH and server-management tool by Nehra Classes.",
-    "released": "2026-12-23",
-    "changelog_url": "https://github.com/nehraclasses/NehraXterm/releases/tag/v1.6.0"
+    "released": "2026-12-24",
+    "changelog_url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/tag/v1.6.1"
   },
   "files": [
     {
@@ -12,72 +12,54 @@
       "type": "exe",
       "label": "Windows Setup (.exe)",
       "note": "Recommended for most users (Auto-updater enabled)",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm_1.6.0_x64-setup.exe",
-      "size": "10.9 MB",
-      "sha256": "14f09fc3cafa64c81d380253f39c9e851a04585f29aca1e0b781c17a8d7c8989"
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm_1.6.1_x64-setup.exe",
+      "size": "11.9 MB",
+      "sha256": "b36140aa5e0fbc02628a55eb405f05a364b758037943bfb85dfb0864b1841948"
     },
     {
       "platform": "windows",
       "type": "msi",
       "label": "Windows Installer (.msi)",
       "note": "For IT admins and managed deployment",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm_1.6.0_x64_en-US.msi",
-      "size": "14.7 MB",
-      "sha256": "67090cdc2499a3ee31942741a908cd042a5c43368069a055755ccdfa61e24236"
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm_1.6.1_x64_en-US.msi",
+      "size": "16.2 MB",
+      "sha256": "2a45d855ec007ed9c3d9a24787625535e40b36f44462115fd3dfcab8685f1523"
     },
     {
       "platform": "linux",
       "type": "deb",
       "label": "Linux Debian / Ubuntu (.deb)",
       "note": "For Debian, Ubuntu and other DEB-based distributions",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm_1.6.0_amd64.deb",
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm_1.6.1_amd64.deb",
       "size": "18.7 MB",
-      "sha256": "73d02fb1e8f3982f50feb92ff00c9b4d87caf44c6075de5ccdc72abc7871521d"
+      "sha256": "95366de01dc0df650ac9c98d3cc020ba2eb09b591bd528172972ecdaedae7f1d"
     },
     {
       "platform": "linux",
       "type": "rpm",
       "label": "Linux Fedora / Enterprise Linux (.rpm)",
       "note": "For Fedora, AlmaLinux and other RPM-based distributions",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm-1.6.0-1.x86_64.rpm",
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm-1.6.1-1.x86_64.rpm",
       "size": "18.7 MB",
-      "sha256": "be39990e1307e08370b6dd0f5c4fcf4727efbd36ee338b1e27e5cf09a434cdba"
+      "sha256": "74c55151fe98c6815c2da4ff112d10fb25a9337aa2e53d5217c1fff2f6103472"
     },
     {
       "platform": "macos",
       "type": "dmg",
       "label": "macOS Disk Image (.dmg)",
       "note": "macOS installer (Apple Silicon)",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm_1.6.0_aarch64.dmg",
-      "size": "15.3 MB",
-      "sha256": "ae871426bdcb2d1051e8ba88e56f7adfb0446c04ffba9200a726ff7a7ecfec7e"
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm_1.6.1_aarch64.dmg",
+      "size": "17.1 MB",
+      "sha256": "2b626b316e9786f159abea8cfc783fb479f7f9f5f2fb5201c26eb238aebb7e3b"
     },
     {
       "platform": "macos",
       "type": "zip",
       "label": "macOS Application (.app.zip)",
       "note": "Compressed macOS app bundle (Apple Silicon)",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm-1.6.0-macos.app.zip",
-      "size": "15.1 MB",
-      "sha256": "7a9d5dc0996c866ffc280778b009f9551634bb95aa1fcb78a01abfb30b1e9a45"
-    },
-    {
-      "platform": "macos",
-      "type": "dmg",
-      "label": "macOS Disk Image for Intel (.dmg)",
-      "note": "macOS installer (Intel Macs)",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm_1.6.0_x64.dmg",
-      "size": "15.9 MB",
-      "sha256": "100988d2033a9dcc48190d69ae78ce03d7d3dd42264c5cb112e49432d04ff144"
-    },
-    {
-      "platform": "macos",
-      "type": "zip",
-      "label": "macOS Application for Intel (.app.zip)",
-      "note": "Compressed macOS app bundle (Intel Macs)",
-      "url": "https://github.com/nehraclasses/NehraXterm/releases/download/v1.6.0/NehraXterm-1.6.0-macos-intel.app.zip",
-      "size": "15.7 MB",
-      "sha256": "060ed90c54cc84caaf00cdbaac7ba14d3f15762e26532e07ca59de86d69ffde7"
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm-1.6.1-macos.app.zip",
+      "size": "16.8 MB",
+      "sha256": "79d3303f5de3d13432ea1eb396df2a7e171b8e0e39a7060556bf5d207becc3e8"
     }
   ]
 }
