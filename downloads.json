@@ -60,6 +60,24 @@
       "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm-1.6.1-macos.app.zip",
       "size": "16.8 MB",
       "sha256": "79d3303f5de3d13432ea1eb396df2a7e171b8e0e39a7060556bf5d207becc3e8"
+    },
+    {
+      "platform": "macos",
+      "type": "dmg",
+      "label": "macOS Disk Image for Intel (.dmg)",
+      "note": "macOS installer (Intel Macs)",
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm_1.6.1_x64.dmg",
+      "size": "17.4 MB",
+      "sha256": "a6c20914e0e72e4976447004237d495c4275c1db6113b15f91492d40d633708c"
+    },
+    {
+      "platform": "macos",
+      "type": "zip",
+      "label": "macOS Application for Intel (.app.zip)",
+      "note": "Compressed macOS app bundle (Intel Macs)",
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/v1.6.1/NehraXterm-1.6.1-macos-intel.app.zip",
+      "size": "17.1 MB",
+      "sha256": "55ea073eacaa33a05ef432eaf674b348c33d53163d6a09d1f0e8820dee980002"
     }
   ]
 }
