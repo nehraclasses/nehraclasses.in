@@ -87,10 +87,10 @@ const PRIV = {
 };
 // ---------- Nehra Cyber Safety Challenge privacy policy (Google Play and the app link to this page) ----------
 const CYBER = {
-  en: { t: "Nehra Cyber Safety Challenge: Privacy Policy", date: "Effective date: 24 December 2026", file: "partials/cyber-privacy.html",
+  en: { t: "Nehra Cyber Safety Challenge: Privacy Policy", date: "Effective date: 25 December 2026", file: "partials/cyber-privacy.html",
     intro: "This policy covers the Nehra Cyber Safety Challenge app (in.nehraclasses.cybersafetychallenge) for Android, made by Nehra Classes. Contact:", end: ".",
     desc: "Privacy policy of the Nehra Cyber Safety Challenge app by Nehra Classes: no data collection, no login, no ads and no analytics." },
-  hi: { t: "Nehra Cyber Safety Challenge: प्राइवेसी पॉलिसी", date: "लागू होने की तारीख़: 24 दिसंबर 2026", file: "partials/cyber-privacy.hi.html",
+  hi: { t: "Nehra Cyber Safety Challenge: प्राइवेसी पॉलिसी", date: "लागू होने की तारीख़: 25 दिसंबर 2026", file: "partials/cyber-privacy.hi.html",
     intro: "यह पॉलिसी Nehra Classes के बनाए Android ऐप Nehra Cyber Safety Challenge (in.nehraclasses.cybersafetychallenge) पर लागू है। यह अंग्रेज़ी पॉलिसी का अनुवाद है; अंतर होने पर अंग्रेज़ी वाली मान्य होगी। संपर्क:", end: "",
     desc: "Nehra Classes के Nehra Cyber Safety Challenge ऐप की प्राइवेसी पॉलिसी: कोई डेटा कलेक्शन, लॉगिन, विज्ञापन या एनालिटिक्स नहीं।" },
 };
