@@ -3,7 +3,7 @@
     "name": "Nehra Cyber Safety Challenge",
     "version": "0.4.0",
     "released": "2026-12-25",
-    "changelog_url": ""
+    "changelog_url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/tag/cyber-v0.4.0"
   },
   "files": [
     {
@@ -12,10 +12,9 @@
       "label": "Android APK (.apk)",
       "note": "Free APK. Android 8.0 or newer.",
       "note_hi": "मुफ़्त APK। Android 8.0 या उससे नया",
-      "url": "",
-      "size": "",
-      "sha256": "",
-      "coming_soon": true
+      "url": "https://github.com/nehraclasses/NehraXterm-Releases/releases/download/cyber-v0.4.0/NehraCyberSafetyChallenge-v0.4.0.apk",
+      "size": "12.3 MB",
+      "sha256": "88ff24bba389037df900fe140feb73b7c45af9632b7a92837380b1e9e884b8ee"
     }
   ]
 }
