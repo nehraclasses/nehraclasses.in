@@ -567,6 +567,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       <details class="nav-more">
         <summary data-i18n="nav_more">More</summary>
         <div class="nav-drop">
+          <a href="/downloads/" data-open-downloads data-i18n="nav_apps">Downloads</a>
           <a href="#free-videos" data-i18n="sec_free">Free video classes</a>
           <a href="#testimonials" data-i18n="nav_reviews">Testimonials</a>
           <a href="#nc-dynamic-quiz" data-i18n="nav_quiz">IT Quiz</a>
@@ -1319,6 +1320,14 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
   <div class="cta" style="margin-top:20px"><button class="btn green" id="prvClose" type="button" data-i18n="btn_close">Close</button><a class="btn" href="/nehraxterm-privacy.html" data-i18n="prv_page">Open as a page</a></div>
 </div></dialog>
 
+<!-- Downloads of all apps (More > Downloads). The build fills it from downloads*.json; the same content is on /downloads/ -->
+<dialog id="appsDlg" class="policy-dlg apps-dlg" aria-labelledby="appsTitle"><div class="dlg">
+  <button type="button" class="x" id="appsX" aria-label="Close">&times;</button>
+  <h3 id="appsTitle" style="font-size:1.55rem;margin:0 0 14px" data-i18n="nav_apps">Downloads</h3>
+  <!-- downloads-popup -->
+  <div class="cta" style="margin-top:20px"><button class="btn green" id="appsClose" type="button" data-i18n="btn_close">Close</button><a class="btn" href="/downloads/" data-i18n="prv_page">Open as a page</a></div>
+</div></dialog>
+
 <!-- Application Course Refund Policy Modal -->
 <dialog id="polDlg" class="policy-dlg" aria-labelledby="polTitle"><div class="dlg">
   <button type="button" class="x" id="polX" aria-label="Close">&times;</button>
@@ -1411,7 +1420,7 @@ if(themeBtn){
 var curLang=document.documentElement.lang==='hi'?'hi':'en'; // '/' is English, '/hi/' is Hindi
 var I18N={
   en:{
-    nav_more:'More',nav_quiz:'IT Quiz',nav_games:'Games',nav_faq:'FAQs',
+    nav_more:'More',nav_apps:'Downloads',nav_quiz:'IT Quiz',nav_games:'Games',nav_faq:'FAQs',
     foot_all_syl:'All course pages',
     dl_all:'All installers and install guides',
     price_note:'Prices checked on the portal on 23 December 2026. Portal charges are extra, and the portal shows the final amount.',
@@ -1509,7 +1518,7 @@ var I18N={
     ai_fab_lbl:'Ask Nehra AI'
   },
   hi:{
-    nav_more:'और देखें',nav_quiz:'IT क्विज़',nav_games:'गेम्स',nav_faq:'सवाल-जवाब',
+    nav_more:'और देखें',nav_apps:'डाउनलोड्स',nav_quiz:'IT क्विज़',nav_games:'गेम्स',nav_faq:'सवाल-जवाब',
     foot_all_syl:'सभी कोर्स पेज',
     dl_all:'सभी इंस्टॉलर और इंस्टॉल गाइड',
     price_note:'कीमतें 23 दिसंबर 2026 को पोर्टल पर देखी गईं। पोर्टल शुल्क अलग है, अंतिम राशि पोर्टल पर दिखेगी।',
@@ -1720,6 +1729,16 @@ $('prvX').onclick=$('prvClose').onclick=function(){closeModalSafe(prvDlg)};
 prvDlg.addEventListener('click',function(e){if(e.target===prvDlg)closeModalSafe(prvDlg)});
 if(location.hash==='#app-privacy')openPrivacy();
 window.addEventListener('hashchange',function(){if(location.hash==='#app-privacy')openPrivacy()});
+
+/* ---------- Downloads of all apps ---------- */
+var appsDlg=$('appsDlg');
+document.querySelectorAll('[data-open-downloads]').forEach(function(el){el.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openModalSafe(appsDlg)})});
+$('appsX').onclick=$('appsClose').onclick=function(){closeModalSafe(appsDlg)};
+appsDlg.addEventListener('click',function(e){
+  if(e.target===appsDlg)return closeModalSafe(appsDlg);
+  var a=e.target.closest('.apps-jump a');
+  if(a){e.preventDefault();appsDlg.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}
+});
 
 /* ---------- Courses (Updated URLs + Full PDF Syllabi in EN & HI) ---------- */
 /* Free playlists on YouTube. n = videos in the playlist, free = videos without "Members only" (counted 23 Dec 2026).

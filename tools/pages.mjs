@@ -18,6 +18,51 @@ export const UI = {
   },
 };
 
+// Downloads page and pop-up. Versions, sizes and links come from downloads*.json. notes: by platform and file type, otherwise the note in the JSON file.
+export const APPS = {
+  en: {
+    h1: "Downloads", title: "Downloads: Nehra Xterm and Cyber Safety Challenge | Nehra Classes",
+    lead: "The latest versions of all software and apps by Nehra Classes, free to download and use.",
+    guides: "Install guides and help", privacy: "Privacy policy", notes: {},
+    xterm: {
+      name: "Nehra Xterm", tag: "Remote access and server management for computers and phones",
+      desc: "SSH terminal, SFTP file manager, remote desktop, tunnels, SSH key tool and an encrypted password vault in one app. No account needed.",
+      chips: ["SSH", "SFTP", "RDP", "VNC", "FTP", "Tunnels", "Encrypted vault"],
+      note: "Windows, macOS or Android may show a warning, because the apps are not from a store. Continue only with files downloaded from this website.",
+    },
+    cyber: {
+      name: "Nehra Cyber Safety Challenge", tag: "Learn to spot online fraud in 5 minutes a day",
+      desc: "A 30-day story in Hindi and English that teaches your family to recognise UPI, OTP, KYC and \"digital arrest\" fraud, with games, a message check and help after a fraud. It works offline, without login or ads.",
+      chips: ["Hindi and English", "30-day story", "Games and quiz", "QR and message check", "1930 help", "Certificate"],
+      note: "Made by Nehra Classes. Not a government app.",
+      shots: [["1-home", "Home screen of the app"], ["2-day", "Story of the day"], ["3-stop", "Questions before you pay"], ["4-msg", "Check of a suspicious message"]],
+    },
+  },
+  hi: {
+    h1: "डाउनलोड्स", title: "डाउनलोड्स: Nehra Xterm और साइबर सुरक्षा चैलेंज | Nehra Classes",
+    lead: "Nehra Classes के सभी सॉफ़्टवेयर और ऐप्स के लेटेस्ट वर्ज़न, डाउनलोड और इस्तेमाल के लिए मुफ़्त।",
+    guides: "इंस्टॉल गाइड और मदद", privacy: "प्राइवेसी पॉलिसी",
+    notes: {
+      "windows-exe": "ज़्यादातर लोगों के लिए यही सही है (अपने-आप अपडेट)", "windows-msi": "IT एडमिन और एक साथ कई कंप्यूटरों के लिए",
+      "linux-deb": "Debian, Ubuntu और दूसरे DEB वाले सिस्टम के लिए", "linux-rpm": "Fedora, AlmaLinux और दूसरे RPM वाले सिस्टम के लिए",
+      "android-apk": "मुफ़्त APK। Android 7.0 या उससे नया",
+    },
+    xterm: {
+      name: "Nehra Xterm", tag: "कंप्यूटर और फ़ोन के लिए रिमोट एक्सेस और सर्वर मैनेजमेंट",
+      desc: "SSH टर्मिनल, SFTP फ़ाइल मैनेजर, रिमोट डेस्कटॉप, टनल, SSH key टूल और एन्क्रिप्टेड पासवर्ड वॉल्ट, एक ही ऐप में। अकाउंट की ज़रूरत नहीं।",
+      chips: ["SSH", "SFTP", "RDP", "VNC", "FTP", "टनल", "एन्क्रिप्टेड वॉल्ट"],
+      note: "Windows, macOS या Android चेतावनी दिखा सकता है, क्योंकि ये ऐप किसी स्टोर से नहीं हैं। सिर्फ़ इसी वेबसाइट से डाउनलोड की हुई फ़ाइल इंस्टॉल करें।",
+    },
+    cyber: {
+      name: "नेहरा साइबर सुरक्षा चैलेंज", tag: "रोज़ 5 मिनट में ऑनलाइन ठगी पहचानना सीखें",
+      desc: "हिंदी और English में 30 दिन की कहानी, जो आपके परिवार को UPI, OTP, KYC और \"डिजिटल अरेस्ट\" की ठगी पहचानना सिखाती है। साथ में गेम, मैसेज की जाँच और ठगी के बाद की मदद। बिना इंटरनेट, लॉगिन और विज्ञापन के चलता है।",
+      chips: ["हिंदी और English", "30 दिन की कहानी", "गेम और क्विज़", "QR और मैसेज की जाँच", "1930 मदद", "सर्टिफ़िकेट"],
+      note: "यह ऐप Nehra Classes ने बनाया है। यह सरकारी ऐप नहीं है।",
+      shots: [["1-home", "ऐप की होम स्क्रीन"], ["2-day", "आज की कहानी"], ["3-stop", "पैसा भेजने से पहले के सवाल"], ["4-msg", "संदिग्ध मैसेज की जाँच"]],
+    },
+  },
+};
+
 // js: start and end markers of the tool's code in index.html. init: runs once on the page.
 export const TOOLS = [
   {

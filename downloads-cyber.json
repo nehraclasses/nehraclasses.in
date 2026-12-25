@@ -1,0 +1,21 @@
+{
+  "tool": {
+    "name": "Nehra Cyber Safety Challenge",
+    "version": "0.4.0",
+    "released": "2026-12-25",
+    "changelog_url": ""
+  },
+  "files": [
+    {
+      "platform": "android",
+      "type": "apk",
+      "label": "Android APK (.apk)",
+      "note": "Free APK. Android 8.0 or newer.",
+      "note_hi": "मुफ़्त APK। Android 8.0 या उससे नया",
+      "url": "",
+      "size": "",
+      "sha256": "",
+      "coming_soon": true
+    }
+  ]
+}

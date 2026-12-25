@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { TOOLS, UI } from "./pages.mjs";
+import { TOOLS, UI, APPS } from "./pages.mjs";
 
 process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
 const SITE = "https://www.nehraclasses.in";
@@ -108,6 +108,49 @@ function privacy(lang, P = PRIV, path = PRIVACY_PATH) {
     .replace(`<a class="tool-btn" href="${other}"`, `<a class="tool-btn" href="${other}${path.slice(1)}.html"`));
 }
 
+// ---------- downloads of all apps (pop-up on the home page, and /downloads/) ----------
+const DL_ICON = literal(src, "var DL_ICON={");
+const dlData = (f) => (fs.existsSync(f) ? JSON.parse(read(f)) : { tool: {}, files: [] });
+const OS_NAME = { windows: "Windows", linux: "Linux", macos: "macOS", android: "Android", ios: "iPhone / iPad" };
+function platformBlock(os, data, lang, head) {
+  const d = I18N[lang], a = APPS[lang], t = data.tool ?? {};
+  const files = (data.files ?? []).filter((f) => f.platform === os);
+  const rows = files.map((f) => {
+    const soon = f.coming_soon || !f.url;
+    must(soon || /^https:\/\//.test(f.url), `download address of ${f.label}`);
+    const note = [L(f, "note", lang) !== f.note ? f.note_hi : a.notes[`${os}-${f.type}`] ?? f.note, f.size].filter(Boolean).join(" · ");
+    return `<div class="app-file"><div><b>${esc(f.label)}</b><small>${esc(note)}</small></div>${soon ? `<span class="app-soon">${esc(d.dl_soon)}</span>`
+      : `<a class="btn green sm" href="${esc(f.url)}" aria-label="${esc(`${d.dl_btn}: ${t.name} ${f.label}`)}">&#11015; ${esc(d.dl_btn)}</a>`}${!soon && f.sha256 ? `<details><summary>SHA-256</summary><p class="dl-sha">${esc(f.sha256)}</p></details>` : ""}</div>`;
+  });
+  if (!rows.length) rows.push(`<div class="app-file"><div><b>${OS_NAME[os]}</b><small>${esc(os === "ios" ? d.dl_ios_soon : d.dl_none)}</small></div><span class="app-soon">${esc(d.dl_soon)}</span></div>`);
+  const link = /^https:\/\//.test(t.changelog_url ?? "") ? `<a href="${esc(t.changelog_url)}" target="_blank" rel="noopener">${esc(d.dl_changelog)}</a>` : "";
+  return `<div class="app-plat"><div class="app-plat-h"><span class="dl-ico">${DL_ICON[os]}</span><${head} class="os-name">${OS_NAME[os]}</${head}>${files.length && t.version ? `<span>${esc(d.dl_version)} ${esc(t.version)}</span><span>${esc(d.dl_released)}: ${esc(t.released)}</span>${link}` : ""}</div>${rows.join("")}</div>`;
+}
+// popup: smaller headings, no screenshots
+function downloadsBody(lang, popup) {
+  const a = APPS[lang], b = base(lang), h = popup ? 4 : 2, pre = popup ? "pop-" : "";
+  const pc = DL, android = dlData("downloads-android.json"), ios = dlData("downloads-ios.json"), cyber = dlData("downloads-cyber.json");
+  const sec = (id, icon, x, blocks, links, extra = "") => `<section class="app-sec" id="${pre}${id}" style="padding-block:24px">
+<div class="app-top"><img src="/apps/${icon}.webp" alt="" width="64" height="64" loading="lazy"><div><h${h} class="app-name">${esc(x.name)}</h${h}><p>${esc(x.tag)}</p></div></div>
+<p class="app-desc">${esc(x.desc)}</p>
+<ul class="dl-chips">${x.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+${extra}${blocks.map(([os, data]) => platformBlock(os, data, lang, `h${h + 1}`)).join("\n")}
+${x.note ? `<p class="app-note">${esc(x.note)}</p>` : ""}
+<p class="app-links">${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join("")}</p>
+</section>`;
+  const shots = popup ? "" : `<div class="app-shots">${a.cyber.shots.map(([f, alt]) => `<img src="/apps/cyber-${f}-${lang}.webp" alt="${esc(alt)}" width="480" height="853" loading="lazy">`).join("")}</div>\n`;
+  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehra-xterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a></p>
+${sec("nehra-xterm", "nehra-xterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.guides, `${b}/nehra-xterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
+${sec("cyber-safety", "cyber-safety", a.cyber, [["android", cyber]], [[a.privacy, `${b}${CYBER_PATH}.html`]], shots)}`;
+}
+function downloads(lang) {
+  const a = APPS[lang], u = UI[lang], b = base(lang), p = "/downloads/", t = I18N[lang].nav_apps;
+  const body = `${trail(lang, [[u.home, b + "/"], [t]])}
+<h1>${esc(a.h1)}</h1><p class="lead">${esc(a.lead)}</p>
+${downloadsBody(lang, false)}`;
+  page(p, lang, layout({ p, lang, title: a.title, desc: a.lead, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body }));
+}
+
 // ---------- home pages ----------
 function home(lang) {
   const hi = lang === "hi";
@@ -120,11 +163,14 @@ function home(lang) {
   const faq = FAQS.map((f) => `<details class="nc-faq-item"><summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
   must(h.includes("<!-- privacy-text -->"), "privacy pop-up");
   h = h.replace("<!-- privacy-text -->", () => privacyText(lang).replace(/(<\/?)h2>/g, "$1h4>"));
+  must(h.includes("<!-- downloads-popup -->"), "downloads pop-up");
+  h = h.replace("</style>", () => read("partials/downloads.css") + "</style>");
+  h = h.replace("<!-- downloads-popup -->", () => downloadsBody(lang, true));
   h = h.replace('<div id="nc-faq-list"></div>', () => `<div id="nc-faq-list">${faq}</div>`);
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|nehra-xterm)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"')
+    h = h.replace(/href="\/(courses|nehra-xterm|downloads)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -179,7 +225,7 @@ ${graph ? ld(graph) : ""}
 <header>
   <div class="wrap bar">
     ${brand}
-    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop">${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}</div></details></nav>
+    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop"><a href="${b}/downloads/">${esc(d.nav_apps)}</a>${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}</div></details></nav>
     <div class="hdr-tools">
       <a class="tool-btn" href="${other}${p || "/"}" hreflang="${lang === "hi" ? "en" : "hi"}" style="text-decoration:none">${lang === "hi" ? "EN" : "हिन्दी"}</a>
       <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
@@ -319,18 +365,19 @@ for (const lang of ["en", "hi"]) {
   COURSES.forEach((c) => course(c, lang));
   TOOLS.forEach((t) => tool(t, lang));
   xterm(lang);
+  downloads(lang);
 }
 privacy("en");
 privacy("hi");
 privacy("en", CYBER, CYBER_PATH);
 privacy("hi", CYBER, CYBER_PATH);
 write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehra-xterm/">Nehra Xterm</a></p>' }));
-write("assets/site.css", css + read("partials/inner.css"));
+write("assets/site.css", css + read("partials/inner.css") + read("partials/downloads.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
   + urls.map(({ p, lang }) => `  <url><loc>${SITE}${base(lang)}${p}</loc>${["en", "hi"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}"/>`).join("")}</url>\n`).join("")
   + pdfs.map((f) => `  <url><loc>${SITE}/syllabus/${f}</loc></url>\n`).join("") + "</urlset>\n");
 // Only public files are copied. PHP files, private/ and config files never reach dist/.
-for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads.json", "downloads-android.json", "downloads-ios.json", "vendor", "v86", "syllabus", "reviews"])
+for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads.json", "downloads-android.json", "downloads-ios.json", "downloads-cyber.json", "apps", "vendor", "v86", "syllabus", "reviews"])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
 console.log(`Built ${urls.length} pages into ${OUT}/`);

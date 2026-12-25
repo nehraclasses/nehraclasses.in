@@ -26,6 +26,8 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | FAQ | `faq-data.js` |
 | NehraXterm privacy policy (all platforms) | `partials/xterm-privacy.html` and `partials/xterm-privacy.hi.html`; change both (date and first lines: `PRIV` in `tools/build.mjs`). Keep the address `/nehraxterm-privacy.html`: the app opens it |
 | Nehra Xterm downloads | `downloads.json`, `downloads-android.json`, and `downloads-ios.json` when the iOS app is out |
+| Cyber Safety Challenge download | `downloads-cyber.json`: fill in `url`, `size` and `sha256`, and remove `coming_soon` |
+| Downloads page and pop-up (More > Downloads) | Texts: `APPS` in `tools/pages.mjs`; styles: `partials/downloads.css`; pictures: `apps/`. Versions and links come from `downloads*.json` |
 | Install guides | `partials/xterm-guides.html` |
 | Tool pages and page titles | `tools/pages.mjs` |
 | Styles of the inner pages | `partials/inner.css` |

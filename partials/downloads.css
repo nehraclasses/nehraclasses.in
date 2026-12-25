@@ -1,0 +1,31 @@
+
+/* Downloads page and pop-up (built by downloadsBody in tools/build.mjs) */
+dialog.apps-dlg{max-width:900px}
+.apps-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.app-sec{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:24px;margin:0 0 22px;scroll-margin-top:96px}
+.app-top{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.app-top img{width:64px;height:64px;border-radius:14px;flex-shrink:0}
+.app-sec .app-name{margin:0;font:800 1.35rem/1.25 var(--display)}
+.app-top p{margin:2px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.app-desc{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.app-plat{border-top:1px solid var(--line);padding:18px 0 4px;margin-top:18px}
+.app-plat-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:6px}
+.app-plat-h .dl-ico svg{width:24px;height:24px}
+.app-plat-h .os-name{margin:0;font:700 1.05rem var(--display)}
+.app-plat-h span,.app-plat-h a{font-size:.88rem;color:var(--muted)}
+.app-plat-h a{color:var(--green-d);font-weight:600}
+.app-file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:11px 0}
+.app-file+.app-file{border-top:1px dashed var(--line)}
+.app-file b{display:block;font-size:.96rem;line-height:1.4}
+.app-file small{display:block;color:var(--muted);font-size:.86rem;line-height:1.5}
+.app-file details{grid-column:1/-1;border:0;margin:0;padding:0;font-size:.82rem}
+.app-file summary{display:inline-block;list-style:none;cursor:pointer;color:var(--muted);font:500 .82rem var(--body);padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.app-file summary::-webkit-details-marker{display:none}
+.app-file summary::after{content:none}
+.app-soon{font:600 .88rem var(--body);color:var(--muted);border:1.5px dashed var(--line);border-radius:8px;padding:7px 14px;white-space:nowrap}
+.app-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 0;font-size:.92rem;font-weight:600}
+.app-links a{color:var(--green-d)}
+.app-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.app-shots img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.app-note{color:var(--muted);font-size:.86rem;margin:14px 0 0}
+@media(max-width:560px){.app-sec{padding:18px}.app-file{grid-template-columns:minmax(0,1fr)}.app-file .btn,.app-soon{justify-self:start;margin-top:6px}.app-shots{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg:has(.app-sec){padding:20px 14px}}
