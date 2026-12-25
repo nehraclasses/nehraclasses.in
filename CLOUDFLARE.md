@@ -31,7 +31,7 @@ Change plain variables in `wrangler.jsonc`, not in the dashboard, because each d
 
 ## 3. Check the `*.workers.dev` address
 
-- Home page, `/hi/`, `/courses/`, `/nehra-xterm/`
+- Home page, `/hi/`, `/courses/`, `/nehraxterm/`
 - `/counter.php` returns `{"count": ...}`
 - The AI assistant answers a question
 

@@ -140,8 +140,8 @@ ${x.note ? `<p class="app-note">${esc(x.note)}</p>` : ""}
 <p class="app-links">${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join("")}</p>
 </section>`;
   const shots = popup ? "" : `<div class="app-shots">${a.cyber.shots.map(([f, alt]) => `<img src="/apps/cyber-${f}-${lang}.webp" alt="${esc(alt)}" width="480" height="853" loading="lazy">`).join("")}</div>\n`;
-  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehra-xterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a><a class="btn sm" href="${b}/install/">${esc(a.install)}</a></p>
-${sec("nehra-xterm", "nehra-xterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.install, `${b}/install/`], [a.guides, `${b}/nehra-xterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
+  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehraxterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a><a class="btn sm" href="${b}/install/">${esc(a.install)}</a></p>
+${sec("nehraxterm", "nehraxterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.install, `${b}/install/`], [a.guides, `${b}/nehraxterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
 ${sec("cyber-safety", "cyber-safety", a.cyber, [["android", cyber]], [[a.privacy, `${b}${CYBER_PATH}.html`]], shots)}`;
 }
 function downloads(lang) {
@@ -184,7 +184,7 @@ function home(lang) {
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|nehra-xterm|downloads|install)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
+    h = h.replace(/href="\/(courses|nehraxterm|downloads|install)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -207,7 +207,7 @@ function home(lang) {
 const fonts = src.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
 function layout({ p, lang, title, desc, graph, body, script = "" }) {
   const u = UI[lang], b = base(lang), d = I18N[lang], other = lang === "hi" ? "" : "/hi";
-  const nav = [["/courses/", d.nav_courses], ["/#tools-hub", d.nav_tools], ["/nehra-xterm/", d.nav_downloads], ["/#roadmap", d.nav_roadmap], ["/#about", d.nav_about], ["/#contact", d.nav_contact]];
+  const nav = [["/courses/", d.nav_courses], ["/#tools-hub", d.nav_tools], ["/nehraxterm/", d.nav_downloads], ["/#roadmap", d.nav_roadmap], ["/#about", d.nav_about], ["/#contact", d.nav_contact]];
   const more = [["free-videos", d.sec_free], ["testimonials", d.nav_reviews], ["nc-dynamic-quiz", d.nav_quiz], ["nc-it-games", d.nav_games], ["community", d.nav_podcast], ["mission", d.nav_mission], ["founder", d.nav_founder], ["faq", d.nav_faq], ["refund", d.nav_refund], ["app-privacy", d.nav_privacy]];
   const brand = `<a class="brand" href="${b}/"><picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Nehra Classes® logo" width="46" height="46"></picture><div class="brand-txt"><span>Nehra <b>Classes</b><sup>&reg;</sup></span><small>Igniting The Minds</small></div></a>`;
   return `<!DOCTYPE html>
@@ -258,7 +258,7 @@ ${body}
     <div class="cols">
       <div>${brand}<p style="margin-top:14px;max-width:34ch">${esc(d.foot_desc)}</p></div>
       <div><h4>${esc(d.nav_courses)}</h4><ul>${COURSES.map((c) => `<li><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></li>`).join("")}</ul></div>
-      <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/nehra-xterm/">Nehra Xterm</a></li></ul></div>
+      <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/nehraxterm/">Nehra Xterm</a></li></ul></div>
       <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li><li><a href="${b}/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a></li></ul></div>
     </div>
     <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
@@ -354,7 +354,7 @@ function tool(t, lang) {
 
 // ---------- Nehra Xterm ----------
 function xterm(lang) {
-  const u = UI[lang], b = base(lang), p = "/nehra-xterm/", d = I18N[lang];
+  const u = UI[lang], b = base(lang), p = "/nehraxterm/", d = I18N[lang];
   const sec = between('<section id="downloads">', "</section>");
   const inner = sec.slice(sec.indexOf('    <div class="dl-about">')).replace(/\s*<\/div>\s*$/, "")
     .replace(" data-compact", "").replace(/    <div class="cta"[^\n]*data-href="xterm"[^\n]*\n/, () => read("partials/xterm-guides.html").replace("<!-- install-link -->", `<p><a class="btn green sm" href="${b}/install/">${esc(APPS[lang].install)}</a></p>`));
@@ -386,7 +386,7 @@ privacy("en");
 privacy("hi");
 privacy("en", CYBER, CYBER_PATH);
 privacy("hi", CYBER, CYBER_PATH);
-write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehra-xterm/">Nehra Xterm</a></p>' }));
+write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehraxterm/">Nehra Xterm</a></p>' }));
 write("assets/site.css", css + read("partials/inner.css") + read("partials/downloads.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

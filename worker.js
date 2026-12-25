@@ -16,6 +16,14 @@ export default {
       if (request.method !== "GET") return new Response("Method not allowed", { status: 405, headers: { Allow: "GET" } });
       return (pathname === "/live.json" ? live : counter)({ request, env });
     }
+    // The page was called /nehra-xterm/ before. Old links, bookmarks and search results still work.
+    const renamed = pathname.replace(/^(\/hi)?\/nehra-xterm(\/.*)?$/, (_, hi = "", rest = "/") => `${hi}/nehraxterm${rest}`);
+    if (renamed !== pathname) {
+      url.hostname = url.hostname === ROOT ? WWW : url.hostname;
+      if (url.hostname === WWW) url.protocol = "https:";
+      url.pathname = renamed;
+      return Response.redirect(url.href, 301);
+    }
     // One address for every page: https://www.nehraclasses.in
     if (url.hostname === ROOT || (url.hostname === WWW && url.protocol === "http:")) {
       url.hostname = WWW;
