@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import zlib from "node:zlib";
 import { TOOLS, UI, APPS } from "./pages.mjs";
 import { installPage } from "./install.mjs";
 
@@ -153,8 +154,14 @@ ${downloadsBody(lang, false)}`;
 }
 // The guide was part of /downloads/ for a short time: old links such as /downloads/#install-ubuntu go to /install/#ubuntu.
 const OLD_INSTALL_LINKS = `<script>(function(){var m=/^#install(?:-([a-z-]+))?$/.exec(location.hash);if(m)location.replace(location.pathname.replace('/downloads/','/install/')+(m[1]?'#'+m[1]:''))})();</script>`;
+// Name of the package in our own DNF repository, read from its list (needs Node 22.15+; otherwise the name of the .rpm decides).
+function dnfPackage() {
+  const dir = "rpm/el10/x86_64/repodata", f = fs.existsSync(dir) && fs.readdirSync(dir).find((x) => x.endsWith("-primary.xml.zst"));
+  if (f && zlib.zstdDecompressSync) { const m = /<name>([^<]+)<\/name>/.exec(zlib.zstdDecompressSync(fs.readFileSync(path.join(dir, f))).toString()); if (m) return m[1]; }
+  return DL.files.some((x) => x.type === "rpm" && /\/nehraxterm-[^/]*$/.test(x.url)) ? "nehraxterm" : "nehra-xterm";
+}
 function install(lang) {
-  const x = installPage(lang, { pc: DL, android: dlData("downloads-android.json"), esc });
+  const x = installPage(lang, { pc: DL, android: dlData("downloads-android.json"), dnfPkg: dnfPackage(), esc });
   const u = UI[lang], b = base(lang), p = "/install/", t = I18N[lang].nav_install;
   const body = `${trail(lang, [[u.home, b + "/"], [t]])}
 <h1>${esc(x.h)}</h1><p class="lead">${esc(x.lead)}</p>

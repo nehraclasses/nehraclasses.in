@@ -11,12 +11,12 @@ const KEY_FPR = "C968 7937 A138 004E ABD3 7C62 08BE 91D2 7ECA 1DF5";
 
 const T = {
   en: { h: "How to install Nehra Xterm", title: "Install Nehra Xterm on Windows, Ubuntu, AlmaLinux, macOS and Android | Nehra Classes", desc: "Step-by-step guide to install, update and remove Nehra Xterm on Windows, Linux, macOS and Android, with the mouse or with commands.", files: "All download files", lead: "Choose your system. Every system has two ways: with the mouse (GUI) or with commands. You need only one of them.", nav: "Choose your system",
-    gui: "With the mouse (GUI)", cli: "With commands", upd: "Update", rem: "Uninstall", help: "Problems and solutions", copy: "Copy", copied: "Copied", soon: "Coming soon", need: "Works on", other: "Other Linux" },
+    gui: "With the mouse (GUI)", cli: "With commands", upd: "Update", rem: "Uninstall", help: "Problems and solutions", copy: "Copy", copied: "Copied", soon: "Coming soon", need: "Works on", ver: "Latest version", rel: "Released", other: "Other Linux" },
   hi: { h: "Nehra Xterm कैसे इंस्टॉल करें", title: "Nehra Xterm इंस्टॉल करें: Windows, Ubuntu, AlmaLinux, macOS, Android | Nehra Classes", desc: "Windows, Linux, macOS और Android पर Nehra Xterm इंस्टॉल, अपडेट और हटाने का पूरा तरीका, माउस से या कमांड से।", files: "सभी डाउनलोड फ़ाइलें", lead: "अपना सिस्टम चुनें। हर सिस्टम के लिए दो तरीके हैं: माउस से (GUI) या कमांड से। दोनों में से कोई एक ही काफ़ी है।", nav: "अपना सिस्टम चुनें",
-    gui: "माउस से (GUI)", cli: "कमांड से", upd: "अपडेट करना", rem: "हटाना (Uninstall)", help: "दिक्कतें और उनके हल", copy: "कॉपी करें", copied: "कॉपी हो गया", soon: "जल्द आ रहा है", need: "किस पर चलेगा", other: "बाकी Linux" },
+    gui: "माउस से (GUI)", cli: "कमांड से", upd: "अपडेट करना", rem: "हटाना (Uninstall)", help: "दिक्कतें और उनके हल", copy: "कॉपी करें", copied: "कॉपी हो गया", soon: "जल्द आ रहा है", need: "किस पर चलेगा", ver: "लेटेस्ट वर्ज़न", rel: "रिलीज़", other: "बाकी Linux" },
 };
 
-export function installPage(lang, { pc, android, esc }) {
+export function installPage(lang, { pc, android, dnfPkg, esc }) {
   const t = T[lang], hi = lang === "hi", s = (en, h) => (hi ? h : en);
   const file = (data, type, not = /$^/) => {
     const f = (data.files ?? []).find((x) => x.type === type && x.url && !not.test(x.label));
@@ -24,6 +24,12 @@ export function installPage(lang, { pc, android, esc }) {
     return { url: f.url, sha: f.sha256, name: f.url.split("/").pop() };
   };
   const exe = file(pc, "exe"), msi = file(pc, "msi"), deb = file(pc, "deb"), rpm = file(pc, "rpm"), dmg = file(pc, "dmg", /Intel/i), dmgIntel = file(pc, "dmg", /^(?!.*Intel)/i), apk = file(android, "apk");
+
+  // The Linux package was called nehra-xterm up to v1.6.3 and is called nehraxterm from v1.6.4 on
+  const debPkg = /^nehraxterm_/.test(deb.name) ? "nehraxterm" : "nehra-xterm", rpmPkg = /^nehraxterm-/.test(rpm.name) ? "nehraxterm" : "nehra-xterm";
+  const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString(hi ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const late = { windows: (live) => live && s("The Microsoft Store can show it a few days later, after the check by Microsoft.", "Microsoft Store में यह Microsoft की जाँच के बाद, कुछ दिन देर से दिख सकता है।"), ubuntu: () => s("The Snap Store can show it a little later.", "Snap Store में यह थोड़ी देर बाद दिख सकता है।") };
+  const version = (id) => { const x = (id === "android" ? android : pc).tool, n = late[id]?.(MS_STORE.live); return `<p class="ins-ver"><b>${t.ver}: ${esc(x.version)}</b> · ${t.rel}: ${day(x.released)}${n ? `<br>${n}` : ""}</p>`; };
 
   const code = (c) => `<div class="ins-code"><pre><code>${esc(c)}</code></pre><button type="button" class="ins-copy" hidden>${t.copy}</button></div>`;
   const ol = (...x) => `<ol>${x.map((i) => `<li>${i}</li>`).join("")}</ol>`;
@@ -65,7 +71,7 @@ ${way(t.cli, `${getLinux(deb)}<p>${shaOk}</p>${code(`sudo apt update\nsudo apt i
 <h3>${t.upd}</h3>
 <ul><li>${s("<b>Snap:</b> updates arrive by themselves. To update now, open <b>App Center → Manage</b>, or run:", "<b>Snap:</b> अपडेट अपने-आप आते हैं। अभी अपडेट करना हो, तो <b>App Center → Manage</b> खोलें, या यह चलाएँ:")}${code("sudo snap refresh nehraxterm")}</li><li>${s("<b>.deb:</b> download the new file and install it in the same way.", "<b>.deb:</b> नई फ़ाइल डाउनलोड करके उसी तरह इंस्टॉल करें।")}</li></ul>
 <h3>${t.rem}</h3>
-<p>${s("Open <b>App Center → Manage</b>, choose <b>NehraXterm</b> and uninstall it. Or run the command for your version:", "<b>App Center → Manage</b> में <b>NehraXterm</b> चुनकर हटाएँ। या अपने वर्ज़न वाली कमांड चलाएँ:")}</p>${code("sudo snap remove nehraxterm")}${code("sudo apt remove nehra-xterm")}
+<p>${s("Open <b>App Center → Manage</b>, choose <b>NehraXterm</b> and uninstall it. Or run the command for your version:", "<b>App Center → Manage</b> में <b>NehraXterm</b> चुनकर हटाएँ। या अपने वर्ज़न वाली कमांड चलाएँ:")}</p>${code("sudo snap remove nehraxterm")}${code(`sudo apt remove ${debPkg}`)}
 ${faq([s("“snap: command not found”", "“snap: command not found” आ रहा है"), `${s("Install snapd, then sign out and in again:", "snapd इंस्टॉल करें, फिर एक बार लॉग आउट करके लॉग इन करें:")}${code("sudo apt update\nsudo apt install snapd")}`],
   [s("My SSH keys are not found", "मेरी SSH keys नहीं मिल रहीं"), s("The snap may not read <code>~/.ssh</code> until you run the <code>snap connect</code> command above.", "ऊपर वाली <code>snap connect</code> कमांड चलाने तक snap को <code>~/.ssh</code> पढ़ने की अनुमति नहीं होती।")],
   [s("NehraXterm appears twice", "NehraXterm दो बार दिख रहा है"), s("You installed both the snap and the .deb file. Remove one of them.", "आपने snap और .deb दोनों इंस्टॉल कर लिए हैं। एक को हटा दें।")])}`],
@@ -74,14 +80,14 @@ ${faq([s("“snap: command not found”", "“snap: command not found” आ र
 <h3>${s("Step 1: turn on EPEL (once)", "स्टेप 1: EPEL चालू करें (एक बार)")}</h3>
 <p>${s("NehraXterm needs a few libraries from the EPEL repository. Both ways below need this step. Open <b>Terminal</b> and run:", "NehraXterm को EPEL repository की कुछ लाइब्रेरी चाहिए। नीचे के दोनों तरीकों में यह स्टेप ज़रूरी है। <b>Terminal</b> खोलकर यह चलाएँ:")}</p>${code("sudo dnf install -y epel-release\nsudo crb enable")}
 <h3>${s("Step 2: install NehraXterm", "स्टेप 2: NehraXterm इंस्टॉल करें")}</h3>
-${way(`${t.cli} (${s("recommended", "यही तरीका अपनाएँ")})`, `<p>${s("Add the Nehra Classes repository. New versions then arrive with your system updates:", "Nehra Classes की repository जोड़ें। इसके बाद नए वर्ज़न सिस्टम अपडेट के साथ आएँगे:")}</p>${code(`sudo curl -fsSL -o /etc/yum.repos.d/nehraxterm.repo ${REPO_URL}\nsudo dnf install nehra-xterm`)}<p>${s("DNF asks you to accept the signing key. Type <b>y</b> only if the fingerprint is:", "DNF signing key मानने के लिए पूछेगा। <b>y</b> तभी लिखें जब fingerprint यह हो:")}</p><p class="dl-sha">${KEY_FPR}</p><p>${s("Check it and start it. The package is called <code>nehra-xterm</code>, the command <code>nehraxterm</code>:", "जाँचें और चलाएँ। पैकेज का नाम <code>nehra-xterm</code> है और कमांड <code>nehraxterm</code>:")}</p>${code("rpm -q nehra-xterm\nnehraxterm")}<p>${s("Links:", "लिंक:")} ${link(REPO_URL, s("repository file", "repository फ़ाइल"))} · ${link(KEY_URL, "signing key")}</p>`)}
+${way(`${t.cli} (${s("recommended", "यही तरीका अपनाएँ")})`, `<p>${s("Add the Nehra Classes repository. New versions then arrive with your system updates:", "Nehra Classes की repository जोड़ें। इसके बाद नए वर्ज़न सिस्टम अपडेट के साथ आएँगे:")}</p>${code(`sudo curl -fsSL -o /etc/yum.repos.d/nehraxterm.repo ${REPO_URL}\nsudo dnf install ${dnfPkg}`)}<p>${s("DNF asks you to accept the signing key. Type <b>y</b> only if the fingerprint is:", "DNF signing key मानने के लिए पूछेगा। <b>y</b> तभी लिखें जब fingerprint यह हो:")}</p><p class="dl-sha">${KEY_FPR}</p><p>${dnfPkg === "nehraxterm" ? s("Check it and start it:", "जाँचें और चलाएँ:") : s("Check it and start it. The package is called <code>nehra-xterm</code>, the command <code>nehraxterm</code>:", "जाँचें और चलाएँ। पैकेज का नाम <code>nehra-xterm</code> है और कमांड <code>nehraxterm</code>:")}</p>${code(`rpm -q ${dnfPkg}\nnehraxterm`)}<p>${s("Links:", "लिंक:")} ${link(REPO_URL, s("repository file", "repository फ़ाइल"))} · ${link(KEY_URL, "signing key")}</p>`)}
 ${way(t.gui, `${ol(s(`Download the ${link(rpm.url, ".rpm file")}.`, `${link(rpm.url, ".rpm फ़ाइल")} डाउनलोड करें।`), s("In the <b>Downloads</b> folder, double-click the file. The <b>Software</b> app opens.", "<b>Downloads</b> फ़ोल्डर में फ़ाइल पर डबल-क्लिक करें। <b>Software</b> ऐप खुलेगा।"), s("Click <b>Install</b> and enter your password.", "<b>Install</b> दबाएँ और अपना पासवर्ड डालें।"), s("Open <b>NehraXterm</b> from <b>Activities</b>.", "<b>Activities</b> से <b>NehraXterm</b> खोलें।"))}<p>${s("NehraXterm does not appear when you search inside the Software app, so open the downloaded file.", "Software ऐप के अंदर सर्च करने पर NehraXterm नहीं दिखेगा, इसलिए डाउनलोड की हुई फ़ाइल ही खोलें।")}</p>`)}
 <h3>${t.upd}</h3>
-<p>${s("With the repository, NehraXterm is updated together with the system. To update only NehraXterm:", "repository जोड़ने पर NehraXterm सिस्टम के साथ अपडेट होता है। सिर्फ़ NehraXterm अपडेट करना हो, तो:")}</p>${code("sudo dnf upgrade --refresh nehra-xterm")}<p>${s("Without the repository, download the new .rpm file and open it.", "repository नहीं जोड़ी है, तो नई .rpm फ़ाइल डाउनलोड करके खोलें।")}</p>
+<p>${s("With the repository, NehraXterm is updated together with the system. To update only NehraXterm:", "repository जोड़ने पर NehraXterm सिस्टम के साथ अपडेट होता है। सिर्फ़ NehraXterm अपडेट करना हो, तो:")}</p>${code(`sudo dnf upgrade --refresh ${dnfPkg}`)}<p>${s("Without the repository, download the new .rpm file and open it.", "repository नहीं जोड़ी है, तो नई .rpm फ़ाइल डाउनलोड करके खोलें।")}</p>
 <h3>${t.rem}</h3>
-${code("sudo dnf remove nehra-xterm\nsudo rm -f /etc/yum.repos.d/nehraxterm.repo")}
+${code(`sudo dnf remove ${dnfPkg}\nsudo rm -f /etc/yum.repos.d/nehraxterm.repo`)}
 ${faq([s("“nothing provides libwebkit2gtk-4.1” or “libayatana-appindicator3”", "“nothing provides libwebkit2gtk-4.1” या “libayatana-appindicator3” आ रहा है"), s("EPEL is not turned on. Do step 1, then install again. On version 9 this message stays, because the repository is made for version 10.", "EPEL चालू नहीं है। स्टेप 1 करके दोबारा इंस्टॉल करें। वर्ज़न 9 पर यह मैसेज आता रहेगा, क्योंकि repository वर्ज़न 10 के लिए बनी है।")],
-  [s("“Unable to find a match: nehra-xterm”", "“Unable to find a match: nehra-xterm” आ रहा है"), `${s("Clear the old lists and check that the repository is there:", "पुरानी सूची साफ़ करें और देखें कि repository जुड़ी है:")}${code("sudo dnf clean all\ndnf repolist | grep nehraxterm")}`])}`],
+  [s(`“Unable to find a match: ${dnfPkg}”`, `“Unable to find a match: ${dnfPkg}” आ रहा है`), `${s("Clear the old lists and check that the repository is there:", "पुरानी सूची साफ़ करें और देखें कि repository जुड़ी है:")}${code("sudo dnf clean all\ndnf repolist | grep nehraxterm")}`])}`],
 
     ["linux", t.other, s("Debian, Fedora and other 64-bit systems (Intel or AMD)", "Debian, Fedora और दूसरे 64-bit सिस्टम (Intel या AMD)"), `
 <h3>Debian</h3>
@@ -96,7 +102,7 @@ ${way(t.cli, `${getLinux(rpm)}<p>${shaOk}</p>${code(`sudo dnf install ./${rpm.na
 <h3>${t.upd}</h3>
 <p>${s("Debian and Fedora: download the new file and install it in the same way. Snap:", "Debian और Fedora: नई फ़ाइल डाउनलोड करके उसी तरह इंस्टॉल करें। Snap:")}</p>${code("sudo snap refresh nehraxterm")}
 <h3>${t.rem}</h3>
-<p>Debian:</p>${code("sudo apt remove nehra-xterm")}<p>Fedora:</p>${code("sudo dnf remove nehra-xterm")}<p>Snap:</p>${code("sudo snap remove nehraxterm")}`],
+<p>Debian:</p>${code(`sudo apt remove ${debPkg}`)}<p>Fedora:</p>${code(`sudo dnf remove ${rpmPkg}`)}<p>Snap:</p>${code("sudo snap remove nehraxterm")}`],
 
     ["macos", "macOS", s("Macs with Apple Silicon (M1 or newer) and Intel Macs", "Apple Silicon (M1 या नए) और Intel, दोनों तरह के Mac"), `
 ${way(t.gui, ol(s(`Download the file for your Mac: ${link(dmg.url, "Apple Silicon")} or ${link(dmgIntel.url, "Intel")}. <b>Apple menu → About This Mac</b> shows which one you have.`, `अपने Mac की फ़ाइल डाउनलोड करें: ${link(dmg.url, "Apple Silicon")} या ${link(dmgIntel.url, "Intel")}। आपका Mac कौन सा है, यह <b>Apple मेन्यू → About This Mac</b> में दिखेगा।`), s("Double-click the .dmg file and drag <b>NehraXterm</b> into <b>Applications</b>.", ".dmg फ़ाइल पर डबल-क्लिक करें और <b>NehraXterm</b> को <b>Applications</b> में खींचें।"), s("Open NehraXterm. If macOS blocks it, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.", "NehraXterm खोलें। macOS रोके, तो <b>System Settings → Privacy &amp; Security</b> में जाकर <b>Open Anyway</b> दबाएँ।")))}
@@ -118,7 +124,7 @@ ${way(`${t.cli} (adb)`, `<p>${s("From a computer with <code>adb</code>, with USB
 
   const html = `<section class="app-sec ins" id="install" style="padding-block:24px">
 <nav class="ins-tabs" aria-label="${t.nav}">${panels.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("")}</nav>
-${panels.map(([id, name, need, body]) => `<div class="ins-panel" id="${id}"><h2 class="ins-os">${name}</h2><p class="ins-need"><b>${t.need}:</b> ${need}</p>${body}</div>`).join("\n")}
+${panels.map(([id, name, need, body]) => `<div class="ins-panel" id="${id}"><h2 class="ins-os">${name}</h2><p class="ins-need"><b>${t.need}:</b> ${need}</p>${version(id)}${body}</div>`).join("\n")}
 </section>`;
 
   // Without JavaScript all guides are shown one below the other. The script turns them into tabs; every tab has its own link.
