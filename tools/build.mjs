@@ -163,6 +163,8 @@ function home(lang) {
   const faq = FAQS.map((f) => `<details class="nc-faq-item"><summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
   must(h.includes("<!-- privacy-text -->"), "privacy pop-up");
   h = h.replace("<!-- privacy-text -->", () => privacyText(lang).replace(/(<\/?)h2>/g, "$1h4>"));
+  must(h.includes("<!-- cyber-privacy-text -->"), "cyber privacy pop-up");
+  h = h.replace("<!-- cyber-privacy-text -->", () => privacyText(lang, CYBER).replace(/(<\/?)h2>/g, "$1h4>"));
   must(h.includes("<!-- downloads-popup -->"), "downloads pop-up");
   h = h.replace("</style>", () => read("partials/downloads.css") + "</style>");
   h = h.replace("<!-- downloads-popup -->", () => downloadsBody(lang, true));
@@ -170,7 +172,7 @@ function home(lang) {
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|nehra-xterm|downloads)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"')
+    h = h.replace(/href="\/(courses|nehra-xterm|downloads)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -225,7 +227,7 @@ ${graph ? ld(graph) : ""}
 <header>
   <div class="wrap bar">
     ${brand}
-    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop"><a href="${b}/downloads/">${esc(d.nav_apps)}</a>${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}</div></details></nav>
+    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop"><a href="${b}/downloads/">${esc(d.nav_apps)}</a>${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}<a href="${b}${CYBER_PATH}.html">${esc(d.nav_cyber_privacy)}</a></div></details></nav>
     <div class="hdr-tools">
       <a class="tool-btn" href="${other}${p || "/"}" hreflang="${lang === "hi" ? "en" : "hi"}" style="text-decoration:none">${lang === "hi" ? "EN" : "हिन्दी"}</a>
       <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
