@@ -28,6 +28,7 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | Nehra Xterm downloads | `downloads.json`, `downloads-android.json`, and `downloads-ios.json` when the iOS app is out |
 | Cyber Safety Challenge download | `downloads-cyber.json`. The workflow "Publish to website" in `NehraCyberSafetyChallenge` replaces it with every version tag |
 | Downloads page and pop-up (More > Downloads) | Texts: `APPS` in `tools/pages.mjs`; styles: `partials/downloads.css`; pictures: `apps/`. Versions and links come from `downloads*.json` |
+| "How to install" at the bottom of the Downloads page | `tools/install.mjs` (English and Hindi). When the app is live in the Microsoft Store, set `MS_STORE.live` to `true` there |
 | Install guides | `partials/xterm-guides.html` |
 | Tool pages and page titles | `tools/pages.mjs` |
 | Styles of the inner pages | `partials/inner.css` |

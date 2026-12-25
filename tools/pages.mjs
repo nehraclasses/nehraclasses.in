@@ -23,12 +23,12 @@ export const APPS = {
   en: {
     h1: "Downloads", title: "Downloads: Nehra Xterm and Cyber Safety Challenge | Nehra Classes",
     lead: "The latest versions of all software and apps by Nehra Classes, free to download and use.",
-    guides: "Install guides and help", privacy: "Privacy policy", notes: {},
+    guides: "More help", install: "How to install", privacy: "Privacy policy", notes: {},
     xterm: {
       name: "Nehra Xterm", tag: "Remote access and server management for computers and phones",
       desc: "SSH terminal, SFTP file manager, remote desktop, tunnels, SSH key tool and an encrypted password vault in one app. No account needed.",
       chips: ["SSH", "SFTP", "RDP", "VNC", "FTP", "Tunnels", "Encrypted vault"],
-      note: "Windows, macOS or Android may show a warning, because the apps are not from a store. Continue only with files downloaded from this website.",
+      note: "Windows, macOS or Android may show a warning, because files downloaded here do not come from an app store. Continue only with files downloaded from this website.",
     },
     cyber: {
       name: "Nehra Cyber Safety Challenge", tag: "Learn to spot online fraud in 5 minutes a day",
@@ -41,7 +41,7 @@ export const APPS = {
   hi: {
     h1: "डाउनलोड्स", title: "डाउनलोड्स: Nehra Xterm और साइबर सुरक्षा चैलेंज | Nehra Classes",
     lead: "Nehra Classes के सभी सॉफ़्टवेयर और ऐप्स के लेटेस्ट वर्ज़न, डाउनलोड और इस्तेमाल के लिए मुफ़्त।",
-    guides: "इंस्टॉल गाइड और मदद", privacy: "प्राइवेसी पॉलिसी",
+    guides: "और मदद", install: "इंस्टॉल कैसे करें", privacy: "प्राइवेसी पॉलिसी",
     notes: {
       "windows-exe": "ज़्यादातर लोगों के लिए यही सही है (अपने-आप अपडेट)", "windows-msi": "IT एडमिन और एक साथ कई कंप्यूटरों के लिए",
       "linux-deb": "Debian, Ubuntu और दूसरे DEB वाले सिस्टम के लिए", "linux-rpm": "Fedora, AlmaLinux और दूसरे RPM वाले सिस्टम के लिए",
@@ -51,7 +51,7 @@ export const APPS = {
       name: "Nehra Xterm", tag: "कंप्यूटर और फ़ोन के लिए रिमोट एक्सेस और सर्वर मैनेजमेंट",
       desc: "SSH टर्मिनल, SFTP फ़ाइल मैनेजर, रिमोट डेस्कटॉप, टनल, SSH key टूल और एन्क्रिप्टेड पासवर्ड वॉल्ट, एक ही ऐप में। अकाउंट की ज़रूरत नहीं।",
       chips: ["SSH", "SFTP", "RDP", "VNC", "FTP", "टनल", "एन्क्रिप्टेड वॉल्ट"],
-      note: "Windows, macOS या Android चेतावनी दिखा सकता है, क्योंकि ये ऐप किसी स्टोर से नहीं हैं। सिर्फ़ इसी वेबसाइट से डाउनलोड की हुई फ़ाइल इंस्टॉल करें।",
+      note: "Windows, macOS या Android चेतावनी दिखा सकता है, क्योंकि यहाँ से डाउनलोड की हुई फ़ाइलें किसी ऐप स्टोर से नहीं आतीं। सिर्फ़ इसी वेबसाइट से डाउनलोड की हुई फ़ाइल इंस्टॉल करें।",
     },
     cyber: {
       name: "नेहरा साइबर सुरक्षा चैलेंज", tag: "रोज़ 5 मिनट में ऑनलाइन ठगी पहचानना सीखें",

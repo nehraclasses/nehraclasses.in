@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { TOOLS, UI, APPS } from "./pages.mjs";
+import { installSection } from "./install.mjs";
 
 process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
 const SITE = "https://www.nehraclasses.in";
@@ -139,16 +140,18 @@ ${x.note ? `<p class="app-note">${esc(x.note)}</p>` : ""}
 <p class="app-links">${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join("")}</p>
 </section>`;
   const shots = popup ? "" : `<div class="app-shots">${a.cyber.shots.map(([f, alt]) => `<img src="/apps/cyber-${f}-${lang}.webp" alt="${esc(alt)}" width="480" height="853" loading="lazy">`).join("")}</div>\n`;
-  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehra-xterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a></p>
-${sec("nehra-xterm", "nehra-xterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.guides, `${b}/nehra-xterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
+  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehra-xterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a><a class="btn sm" href="${popup ? `${b}/downloads/` : ""}#install">${esc(a.install)}</a></p>
+${sec("nehra-xterm", "nehra-xterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.install, `${popup ? `${b}/downloads/` : ""}#install`], [a.guides, `${b}/nehra-xterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
 ${sec("cyber-safety", "cyber-safety", a.cyber, [["android", cyber]], [[a.privacy, `${b}${CYBER_PATH}.html`]], shots)}`;
 }
 function downloads(lang) {
   const a = APPS[lang], u = UI[lang], b = base(lang), p = "/downloads/", t = I18N[lang].nav_apps;
+  const install = installSection(lang, { pc: DL, android: dlData("downloads-android.json"), esc });
   const body = `${trail(lang, [[u.home, b + "/"], [t]])}
 <h1>${esc(a.h1)}</h1><p class="lead">${esc(a.lead)}</p>
-${downloadsBody(lang, false)}`;
-  page(p, lang, layout({ p, lang, title: a.title, desc: a.lead, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body }));
+${downloadsBody(lang, false)}
+${install.html}`;
+  page(p, lang, layout({ p, lang, title: a.title, desc: a.lead, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body, script: install.script }));
 }
 
 // ---------- home pages ----------

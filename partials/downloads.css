@@ -30,3 +30,34 @@ dialog.apps-dlg{max-width:900px}
 .app-note{color:var(--muted);font-size:.86rem;margin:14px 0 0}
 @media(max-width:560px){.app-sec{padding:18px}.app-file{grid-template-columns:minmax(0,1fr)}.app-file .btn,.app-soon{justify-self:start;margin-top:6px}.app-shots{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg:has(.app-sec){padding:20px 14px}}
 .app-sec .dl-chips{padding:0}.app-sec .dl-chips li{margin:0}
+
+/* How to install (tools/install.mjs) */
+.ins-tabs{display:none}
+.ins.js .ins-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}
+.ins-tabs a{font:600 .9rem var(--body);color:var(--ink,var(--navy));border:1.5px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none;background:var(--card)}
+.ins-tabs a:hover{border-color:var(--green-d)}
+.ins-tabs a[aria-current]{background:var(--green-d);border-color:var(--green-d);color:#fff}
+html.dark .ins-tabs a[aria-current]{color:#070B34}
+.ins-panel{line-height:1.65}
+.ins-panel+.ins-panel{border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
+.ins.js .ins-panel{border:0;margin:0;padding:0}
+.ins h3{font:700 1.12rem/1.35 var(--display);margin:28px 0 10px}
+.ins h3.ins-os{font-size:1.3rem;margin:0 0 4px}
+.ins-need{color:var(--muted);font-size:.93rem;margin:0 0 18px}
+.ins h4{font:700 1rem/1.4 var(--display);margin:0 0 8px}
+.ins p,.ins ol,.ins ul{margin:0 0 12px;max-width:72ch}
+.ins ol,.ins ul{padding-left:1.35rem}
+.ins li{margin:0 0 7px}
+.ins-panel a:not(.btn){color:var(--green-d);font-weight:600}
+.ins-way{margin:0 0 20px}
+.ins :not(pre)>code{font:500 .88em var(--mono);background:var(--tint);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+.ins-code{position:relative;margin:0 0 12px;background:#070B34;border-radius:8px;display:flex;align-items:flex-start}
+.ins-code pre{flex:1;min-width:0;margin:0;padding:13px 14px;overflow-x:auto;color:#8CF07C;background:none;font:500 .84rem/1.65 var(--mono)}
+.ins-code code{font:inherit;color:inherit;background:none;padding:0;white-space:pre}
+.ins-copy{flex:none;margin:8px 8px 8px 0;font:600 .8rem var(--body);color:#fff;background:#1d2358;border:1px solid #49508c;border-radius:6px;padding:7px 11px;cursor:pointer}
+.ins-copy:hover{background:#2b3270}
+.ins-copy[hidden]{display:none}
+.ins-help{margin-top:24px}
+.ins-help dt{font-weight:700;margin:12px 0 4px}
+.ins-help dd{margin:0 0 12px}
+@media(max-width:560px){.ins-code{display:block}.ins-copy{margin:0 0 10px 14px}}
