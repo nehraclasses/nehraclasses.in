@@ -362,7 +362,7 @@ function tool(t, lang) {
 // ---------- Nehra Xterm ----------
 function xterm(lang) {
   const u = UI[lang], b = base(lang), p = "/nehraxterm/", d = I18N[lang];
-  const sec = between('<section id="downloads">', "</section>");
+  const sec = between('<section id="nehraxterm">', "</section>");
   const inner = sec.slice(sec.indexOf('    <div class="dl-about">')).replace(/\s*<\/div>\s*$/, "")
     .replace(" data-compact", "").replace(/    <div class="cta"[^\n]*data-href="xterm"[^\n]*\n/, () => read("partials/xterm-guides.html").replace("<!-- install-link -->", `<p><a class="btn green sm" href="${b}/install/">${esc(APPS[lang].install)}</a></p>`));
   const dict = Object.fromEntries(Object.entries(d).filter(([k]) => k.startsWith("dl_")));

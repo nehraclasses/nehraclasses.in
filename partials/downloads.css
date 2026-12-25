@@ -63,3 +63,7 @@ html.dark .ins-tabs a[aria-current]{color:#070B34}
 .ins-help dt{font-weight:700;margin:12px 0 4px}
 .ins-help dd{margin:0 0 12px}
 @media(max-width:560px){.ins-code{display:block}.ins-copy{margin:0 0 10px 14px}}
+/* Logo beside the Nehra Xterm heading (home page, tool page, install page) */
+.tool-head{display:flex;gap:22px;align-items:center}
+.tool-head img{width:96px;height:96px;flex-shrink:0}
+@media (max-width:600px){.tool-head{gap:14px;align-items:flex-start}.tool-head img{width:60px;height:60px}}

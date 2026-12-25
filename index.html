@@ -560,7 +560,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
     <nav class="main" id="nav" aria-label="Main">
       <a href="#courses" data-i18n="nav_courses">Courses</a>
       <a href="#tools-hub" data-i18n="nav_tools">Lab Tools</a>
-      <a href="#downloads" data-i18n="nav_downloads">Nehra Xterm</a>
+      <a href="#nehraxterm" data-i18n="nav_downloads">Nehra Xterm</a>
       <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -962,10 +962,10 @@ spec:
   <div id="nc-game-stage"><p>Test your Linux &amp; DevOps speed. Beat your personal best!</p></div>
 </section>
 
-<section id="downloads">
+<section id="nehraxterm">
   <div class="wrap">
-    <h2 data-i18n="sec_downloads">Download</h2>
-    <p class="lead" data-i18n="dl_lead">Download Nehra Xterm for Windows, Linux, macOS, Android and iOS. Choose the installer that matches your system.</p>
+    <div class="tool-head"><img src="/apps/nehraxterm.webp" alt="Nehra Xterm logo" width="96" height="96" loading="lazy"><div><h2 data-i18n="sec_downloads">Download</h2>
+    <p class="lead" data-i18n="dl_lead">Download Nehra Xterm for Windows, Linux, macOS, Android and iOS. Choose the installer that matches your system.</p></div></div>
     <div class="dl-about">
       <h3 data-i18n="dl_about_h">About Nehra Xterm</h3>
       <p data-i18n="dl_about_p">Nehra Xterm is an all-in-one remote access toolbox for students, sysadmins and developers: SSH terminal, SFTP file manager, RDP desktop, port tunnels, SSH key tool and an encrypted vault in one app. Passwords are never saved in sessions or exports. Free to use, no account needed.</p>
@@ -1257,7 +1257,7 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
       <div><h4 data-i18n="foot_explore">Explore</h4><ul>
         <li><a href="#courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span data-i18n="nav_courses">Courses</span></a></li>
         <li><a href="#tools-hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="nav_tools">Lab Tools</span></a></li>
-        <li><a href="#downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="nav_downloads">Download</span></a></li>
+        <li><a href="#nehraxterm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="nav_downloads">Download</span></a></li>
         <li><a href="#roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span data-i18n="nav_roadmap">Career Roadmap</span></a></li>
         <li><a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span data-i18n="nav_about">About Us</span></a></li>
         <li><a href="#testimonials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="nav_reviews">Testimonials</span></a></li>
@@ -1748,6 +1748,9 @@ $('cybX').onclick=$('cybClose').onclick=function(){closeModalSafe(cybDlg)};
 cybDlg.addEventListener('click',function(e){if(e.target===cybDlg)closeModalSafe(cybDlg)});
 
 /* ---------- Downloads of all apps ---------- */
+/* The Nehra Xterm section was #downloads before: that address now opens the Downloads page */
+function oldDownloads(){if(location.hash==='#downloads')location.replace((document.documentElement.lang==='hi'?'/hi':'')+'/downloads/')}
+oldDownloads();window.addEventListener('hashchange',oldDownloads);
 var appsDlg=$('appsDlg');
 document.querySelectorAll('[data-open-downloads]').forEach(function(el){el.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openModalSafe(appsDlg)})});
 $('appsX').onclick=$('appsClose').onclick=function(){closeModalSafe(appsDlg)};
@@ -2344,7 +2347,7 @@ if($('langBtn'))$('langBtn').onclick=function(){location.href=(curLang==='en'?'/
 
 /* ---------- Enhanced Interactive Terminal with Guided Lab Challenges ---------- */
 var out=$('tout'),inp=$('ti'),hist=[],hi=0,solvedLabs={};
-var SECTIONS={free:'free-videos',about:'about',courses:'courses',tools:'tools-hub',downloads:'downloads',download:'downloads',roadmap:'roadmap',mission:'mission',vision:'mission',testimonials:'testimonials',reviews:'testimonials',modes:'modes',community:'community',podcast:'community',founder:'founder',faq:'faq',contact:'contact',home:'home'};
+var SECTIONS={free:'free-videos',about:'about',courses:'courses',tools:'tools-hub',nehraxterm:'nehraxterm',downloads:'nehraxterm',download:'nehraxterm',roadmap:'roadmap',mission:'mission',vision:'mission',testimonials:'testimonials',reviews:'testimonials',modes:'modes',community:'community',podcast:'community',founder:'founder',faq:'faq',contact:'contact',home:'home'};
 var FILES={
  'README.md':'Nehra Classes® — Igniting The Minds\nIT Trainings: Computer Networking, Linux, Cloud Computing, DevOps & SRE.\nType "challenge" to try a hands-on terminal lab!',
  'mission.txt':'शिक्षा व्यापार नहीं सेवा है (Education is not a business, it is a service)\nMission: Provide affordable, hands-on IT training in learners\' native languages.\nVision: Creating inventors for the future.',
