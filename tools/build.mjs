@@ -164,7 +164,7 @@ function install(lang) {
   const x = installPage(lang, { pc: DL, android: dlData("downloads-android.json"), dnfPkg: dnfPackage(), esc });
   const u = UI[lang], b = base(lang), p = "/install/", t = I18N[lang].nav_install;
   const body = `${trail(lang, [[u.home, b + "/"], [t]])}
-<h1>${esc(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
+<div class="tool-head"><img src="/apps/nehraxterm.webp" alt="Nehra Xterm logo" width="96" height="96"><div><h1>${esc(x.h)}</h1><p class="lead">${esc(x.lead)}</p></div></div>
 ${x.html}
 <p class="links"><a class="btn sm" href="${b}/downloads/">${esc(x.files)}</a></p>`;
   page(p, lang, layout({ p, lang, title: x.title, desc: x.desc, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body, script: x.script }));
@@ -368,7 +368,7 @@ function xterm(lang) {
   const dict = Object.fromEntries(Object.entries(d).filter(([k]) => k.startsWith("dl_")));
   const enDict = Object.fromEntries(Object.entries(I18N.en).filter(([k]) => k.startsWith("dl_")));
   const body = `${trail(lang, [[u.home, b + "/"], ["Nehra Xterm"]])}
-<h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p>
+<div class="tool-head"><img src="/apps/nehraxterm.webp" alt="Nehra Xterm logo" width="96" height="96"><div><h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p></div></div>
 ${translate(inner, d).replaceAll('href="/nehraxterm-privacy.html"', `href="${b}/nehraxterm-privacy.html"`)}`;
   const js = between("/* ---- Downloads section", "applyLanguage(curLang);");
   const script = `<script type="application/json" id="downloads-json-data">${JSON.stringify(DL).replace(/</g, "\\u003c")}</script>

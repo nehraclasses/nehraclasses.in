@@ -3,6 +3,9 @@
 .inner{padding:34px 0 70px}
 .inner h1{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;margin:0 0 14px}
 .inner h2{font-size:1.5rem;margin:44px 0 16px}
+.tool-head{display:flex;gap:22px;align-items:center}
+.tool-head img{width:96px;height:96px;flex-shrink:0}
+@media (max-width:600px){.tool-head{gap:14px;align-items:flex-start}.tool-head img{width:60px;height:60px}}
 .crumbs{font-size:.88rem;color:var(--muted);margin-bottom:20px}
 .crumbs a{color:var(--green-d)}
 .cp{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start}
