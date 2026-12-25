@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { TOOLS, UI, APPS } from "./pages.mjs";
-import { installSection } from "./install.mjs";
+import { installPage } from "./install.mjs";
 
 process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
 const SITE = "https://www.nehraclasses.in";
@@ -140,18 +140,27 @@ ${x.note ? `<p class="app-note">${esc(x.note)}</p>` : ""}
 <p class="app-links">${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join("")}</p>
 </section>`;
   const shots = popup ? "" : `<div class="app-shots">${a.cyber.shots.map(([f, alt]) => `<img src="/apps/cyber-${f}-${lang}.webp" alt="${esc(alt)}" width="480" height="853" loading="lazy">`).join("")}</div>\n`;
-  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehra-xterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a><a class="btn sm" href="${popup ? `${b}/downloads/` : ""}#install">${esc(a.install)}</a></p>
-${sec("nehra-xterm", "nehra-xterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.install, `${popup ? `${b}/downloads/` : ""}#install`], [a.guides, `${b}/nehra-xterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
+  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehra-xterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a><a class="btn sm" href="${b}/install/">${esc(a.install)}</a></p>
+${sec("nehra-xterm", "nehra-xterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.install, `${b}/install/`], [a.guides, `${b}/nehra-xterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
 ${sec("cyber-safety", "cyber-safety", a.cyber, [["android", cyber]], [[a.privacy, `${b}${CYBER_PATH}.html`]], shots)}`;
 }
 function downloads(lang) {
   const a = APPS[lang], u = UI[lang], b = base(lang), p = "/downloads/", t = I18N[lang].nav_apps;
-  const install = installSection(lang, { pc: DL, android: dlData("downloads-android.json"), esc });
   const body = `${trail(lang, [[u.home, b + "/"], [t]])}
 <h1>${esc(a.h1)}</h1><p class="lead">${esc(a.lead)}</p>
-${downloadsBody(lang, false)}
-${install.html}`;
-  page(p, lang, layout({ p, lang, title: a.title, desc: a.lead, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body, script: install.script }));
+${downloadsBody(lang, false)}`;
+  page(p, lang, layout({ p, lang, title: a.title, desc: a.lead, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body, script: OLD_INSTALL_LINKS }));
+}
+// The guide was part of /downloads/ for a short time: old links such as /downloads/#install-ubuntu go to /install/#ubuntu.
+const OLD_INSTALL_LINKS = `<script>(function(){var m=/^#install(?:-([a-z-]+))?$/.exec(location.hash);if(m)location.replace(location.pathname.replace('/downloads/','/install/')+(m[1]?'#'+m[1]:''))})();</script>`;
+function install(lang) {
+  const x = installPage(lang, { pc: DL, android: dlData("downloads-android.json"), esc });
+  const u = UI[lang], b = base(lang), p = "/install/", t = I18N[lang].nav_install;
+  const body = `${trail(lang, [[u.home, b + "/"], [t]])}
+<h1>${esc(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
+${x.html}
+<p class="links"><a class="btn sm" href="${b}/downloads/">${esc(x.files)}</a></p>`;
+  page(p, lang, layout({ p, lang, title: x.title, desc: x.desc, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body, script: x.script }));
 }
 
 // ---------- home pages ----------
@@ -175,7 +184,7 @@ function home(lang) {
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|nehra-xterm|downloads)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
+    h = h.replace(/href="\/(courses|nehra-xterm|downloads|install)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -230,7 +239,7 @@ ${graph ? ld(graph) : ""}
 <header>
   <div class="wrap bar">
     ${brand}
-    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop"><a href="${b}/downloads/">${esc(d.nav_apps)}</a>${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}<a href="${b}${CYBER_PATH}.html">${esc(d.nav_cyber_privacy)}</a></div></details></nav>
+    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop"><a href="${b}/downloads/">${esc(d.nav_apps)}</a><a href="${b}/install/">${esc(d.nav_install)}</a>${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}<a href="${b}${CYBER_PATH}.html">${esc(d.nav_cyber_privacy)}</a></div></details></nav>
     <div class="hdr-tools">
       <a class="tool-btn" href="${other}${p || "/"}" hreflang="${lang === "hi" ? "en" : "hi"}" style="text-decoration:none">${lang === "hi" ? "EN" : "हिन्दी"}</a>
       <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
@@ -348,7 +357,7 @@ function xterm(lang) {
   const u = UI[lang], b = base(lang), p = "/nehra-xterm/", d = I18N[lang];
   const sec = between('<section id="downloads">', "</section>");
   const inner = sec.slice(sec.indexOf('    <div class="dl-about">')).replace(/\s*<\/div>\s*$/, "")
-    .replace(" data-compact", "").replace(/    <div class="cta"[^\n]*data-href="xterm"[^\n]*\n/, () => read("partials/xterm-guides.html"));
+    .replace(" data-compact", "").replace(/    <div class="cta"[^\n]*data-href="xterm"[^\n]*\n/, () => read("partials/xterm-guides.html").replace("<!-- install-link -->", `<p><a class="btn green sm" href="${b}/install/">${esc(APPS[lang].install)}</a></p>`));
   const dict = Object.fromEntries(Object.entries(d).filter(([k]) => k.startsWith("dl_")));
   const enDict = Object.fromEntries(Object.entries(I18N.en).filter(([k]) => k.startsWith("dl_")));
   const body = `${trail(lang, [[u.home, b + "/"], ["Nehra Xterm"]])}
@@ -371,6 +380,7 @@ for (const lang of ["en", "hi"]) {
   TOOLS.forEach((t) => tool(t, lang));
   xterm(lang);
   downloads(lang);
+  install(lang);
 }
 privacy("en");
 privacy("hi");

@@ -1,4 +1,4 @@
-// "How to install Nehra Xterm" at the bottom of /downloads/ (English and Hindi).
+// The page /install/ ("How to install Nehra Xterm", More > Install), English and Hindi.
 // Versions, file names, links and SHA-256 values come from downloads*.json, so a new release needs no change here.
 
 // Set live to true when Partner Center shows "In the Store". The button and the "Coming soon" texts then change by themselves.
@@ -10,13 +10,13 @@ const KEY_URL = "https://www.nehraclasses.in/rpm/RPM-GPG-KEY-nehraclasses";
 const KEY_FPR = "C968 7937 A138 004E ABD3 7C62 08BE 91D2 7ECA 1DF5";
 
 const T = {
-  en: { h: "How to install Nehra Xterm", lead: "Choose your system. Every system has two ways: with the mouse (GUI) or with commands. You need only one of them.", nav: "Choose your system",
+  en: { h: "How to install Nehra Xterm", title: "Install Nehra Xterm on Windows, Ubuntu, AlmaLinux, macOS and Android | Nehra Classes", desc: "Step-by-step guide to install, update and remove Nehra Xterm on Windows, Linux, macOS and Android, with the mouse or with commands.", files: "All download files", lead: "Choose your system. Every system has two ways: with the mouse (GUI) or with commands. You need only one of them.", nav: "Choose your system",
     gui: "With the mouse (GUI)", cli: "With commands", upd: "Update", rem: "Uninstall", help: "Problems and solutions", copy: "Copy", copied: "Copied", soon: "Coming soon", need: "Works on", other: "Other Linux" },
-  hi: { h: "Nehra Xterm कैसे इंस्टॉल करें", lead: "अपना सिस्टम चुनें। हर सिस्टम के लिए दो तरीके हैं: माउस से (GUI) या कमांड से। दोनों में से कोई एक ही काफ़ी है।", nav: "अपना सिस्टम चुनें",
+  hi: { h: "Nehra Xterm कैसे इंस्टॉल करें", title: "Nehra Xterm इंस्टॉल करें: Windows, Ubuntu, AlmaLinux, macOS, Android | Nehra Classes", desc: "Windows, Linux, macOS और Android पर Nehra Xterm इंस्टॉल, अपडेट और हटाने का पूरा तरीका, माउस से या कमांड से।", files: "सभी डाउनलोड फ़ाइलें", lead: "अपना सिस्टम चुनें। हर सिस्टम के लिए दो तरीके हैं: माउस से (GUI) या कमांड से। दोनों में से कोई एक ही काफ़ी है।", nav: "अपना सिस्टम चुनें",
     gui: "माउस से (GUI)", cli: "कमांड से", upd: "अपडेट करना", rem: "हटाना (Uninstall)", help: "दिक्कतें और उनके हल", copy: "कॉपी करें", copied: "कॉपी हो गया", soon: "जल्द आ रहा है", need: "किस पर चलेगा", other: "बाकी Linux" },
 };
 
-export function installSection(lang, { pc, android, esc }) {
+export function installPage(lang, { pc, android, esc }) {
   const t = T[lang], hi = lang === "hi", s = (en, h) => (hi ? h : en);
   const file = (data, type, not = /$^/) => {
     const f = (data.files ?? []).find((x) => x.type === type && x.url && !not.test(x.label));
@@ -117,9 +117,8 @@ ${way(`${t.cli} (adb)`, `<p>${s("From a computer with <code>adb</code>, with USB
   ];
 
   const html = `<section class="app-sec ins" id="install" style="padding-block:24px">
-<h2 class="app-name">${t.h}</h2><p class="app-desc">${t.lead}</p>
-<nav class="ins-tabs" aria-label="${t.nav}">${panels.map(([id, name]) => `<a href="#install-${id}">${name}</a>`).join("")}</nav>
-${panels.map(([id, name, need, body]) => `<div class="ins-panel" id="install-${id}"><h3 class="ins-os">${name}</h3><p class="ins-need"><b>${t.need}:</b> ${need}</p>${body}</div>`).join("\n")}
+<nav class="ins-tabs" aria-label="${t.nav}">${panels.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("")}</nav>
+${panels.map(([id, name, need, body]) => `<div class="ins-panel" id="${id}"><h2 class="ins-os">${name}</h2><p class="ins-need"><b>${t.need}:</b> ${need}</p>${body}</div>`).join("\n")}
 </section>`;
 
   // Without JavaScript all guides are shown one below the other. The script turns them into tabs; every tab has its own link.
@@ -127,12 +126,12 @@ ${panels.map(([id, name, need, body]) => `<div class="ins-panel" id="install-${i
 (function(){
 var box=document.getElementById('install'),tabs=box.querySelectorAll('.ins-tabs a'),panels=box.querySelectorAll('.ins-panel');
 function show(id){if(!document.getElementById(id))return;panels.forEach(function(p){p.hidden=p.id!==id});tabs.forEach(function(a){if(a.hash==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
-function fromHash(){var id=location.hash.slice(1);if(id.indexOf('install-')!==0||!document.getElementById(id))return false;show(id);box.scrollIntoView();return true}
+function fromHash(){var id=location.hash.slice(1);if(!box.querySelector('.ins-panel[id="'+id.replace(/[^a-z-]/g,'')+'"]'))return false;show(id);box.scrollIntoView();return true}
 var u=navigator.userAgent,os=/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'macos':/Ubuntu/.test(u)?'ubuntu':/Fedora|Debian/.test(u)?'linux':/Linux/.test(u)?'ubuntu':'windows';
-box.classList.add('js');show('install-'+os);fromHash();window.addEventListener('hashchange',fromHash);
+box.classList.add('js');show(os);fromHash();window.addEventListener('hashchange',fromHash);
 tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.hash.slice(1));history.replaceState(null,'',a.hash)})});
 box.querySelectorAll('.ins-copy').forEach(function(b){if(!navigator.clipboard)return;b.hidden=false;b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent=${JSON.stringify(t.copied)};setTimeout(function(){b.textContent=${JSON.stringify(t.copy)}},1600)})})});
 })();
 </script>`;
-  return { html, script };
+  return { html, script, h: t.h, lead: t.lead, title: t.title, desc: t.desc, files: t.files };
 }

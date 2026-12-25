@@ -42,7 +42,7 @@ html.dark .ins-tabs a[aria-current]{color:#070B34}
 .ins-panel+.ins-panel{border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
 .ins.js .ins-panel{border:0;margin:0;padding:0}
 .ins h3{font:700 1.12rem/1.35 var(--display);margin:28px 0 10px}
-.ins h3.ins-os{font-size:1.3rem;margin:0 0 4px}
+.ins .ins-os{font:700 1.35rem/1.35 var(--display);margin:0 0 4px}
 .ins-need{color:var(--muted);font-size:.93rem;margin:0 0 18px}
 .ins h4{font:700 1rem/1.4 var(--display);margin:0 0 8px}
 .ins p,.ins ol,.ins ul{margin:0 0 12px;max-width:72ch}
