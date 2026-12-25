@@ -29,3 +29,4 @@ dialog.apps-dlg{max-width:900px}
 .app-shots img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
 .app-note{color:var(--muted);font-size:.86rem;margin:14px 0 0}
 @media(max-width:560px){.app-sec{padding:18px}.app-file{grid-template-columns:minmax(0,1fr)}.app-file .btn,.app-soon{justify-self:start;margin-top:6px}.app-shots{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg:has(.app-sec){padding:20px 14px}}
+.app-sec .dl-chips{padding:0}.app-sec .dl-chips li{margin:0}
