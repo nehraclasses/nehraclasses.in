@@ -1,4 +1,4 @@
-// The page /install/ ("How to install Nehra Xterm", More > Install), English and Hindi.
+// The page /install/ ("How to install NehraXterm Pro and NehraXterm", More > Install), English and Hindi.
 // Versions, file names, links and SHA-256 values come from downloads*.json, so a new release needs no change here.
 
 // Set live to true when Partner Center shows "In the Store". The button and the "Coming soon" texts then change by themselves.
@@ -10,13 +10,16 @@ const KEY_URL = "https://www.nehraclasses.in/rpm/RPM-GPG-KEY-nehraclasses";
 const KEY_FPR = "C968 7937 A138 004E ABD3 7C62 08BE 91D2 7ECA 1DF5";
 
 const T = {
-  en: { h: "How to install Nehra Xterm", title: "Install Nehra Xterm on Windows, Ubuntu, AlmaLinux, macOS and Android | Nehra Classes", desc: "Step-by-step guide to install, update and remove Nehra Xterm on Windows, Linux, macOS and Android, with the mouse or with commands.", files: "All download files", lead: "Choose your system. Every system has two ways: with the mouse (GUI) or with commands. You need only one of them.", nav: "Choose your system",
+  en: { h: "How to install NehraXterm Pro and NehraXterm", title: "Install NehraXterm Pro and NehraXterm on Windows, Ubuntu, AlmaLinux, macOS and Android | Nehra Classes", desc: "Step-by-step guide to install, update and remove NehraXterm Pro and NehraXterm on Windows, Linux, macOS and Android, with the mouse or with commands.", files: "All download files", lead: "First NehraXterm Pro, below it the free NehraXterm. Choose your system. Every system has two ways: with the mouse (GUI) or with commands. You need only one of them.", nav: "Choose your system",
     gui: "With the mouse (GUI)", cli: "With commands", upd: "Update", rem: "Uninstall", help: "Problems and solutions", copy: "Copy", copied: "Copied", soon: "Coming soon", need: "Works on", ver: "Latest version", rel: "Released", other: "Other Linux" },
-  hi: { h: "Nehra Xterm कैसे इंस्टॉल करें", title: "Nehra Xterm इंस्टॉल करें: Windows, Ubuntu, AlmaLinux, macOS, Android | Nehra Classes", desc: "Windows, Linux, macOS और Android पर Nehra Xterm इंस्टॉल, अपडेट और हटाने का पूरा तरीका, माउस से या कमांड से।", files: "सभी डाउनलोड फ़ाइलें", lead: "अपना सिस्टम चुनें। हर सिस्टम के लिए दो तरीके हैं: माउस से (GUI) या कमांड से। दोनों में से कोई एक ही काफ़ी है।", nav: "अपना सिस्टम चुनें",
+  hi: { h: "NehraXterm Pro और NehraXterm कैसे इंस्टॉल करें", title: "NehraXterm Pro और NehraXterm इंस्टॉल करें: Windows, Ubuntu, AlmaLinux, macOS, Android | Nehra Classes", desc: "Windows, Linux, macOS और Android पर NehraXterm Pro और NehraXterm इंस्टॉल, अपडेट और हटाने का पूरा तरीका, माउस से या कमांड से।", files: "सभी डाउनलोड फ़ाइलें", lead: "पहले NehraXterm Pro, उसके नीचे मुफ़्त NehraXterm। अपना सिस्टम चुनें। हर सिस्टम के लिए दो तरीके हैं: माउस से (GUI) या कमांड से। दोनों में से कोई एक ही काफ़ी है।", nav: "अपना सिस्टम चुनें",
     gui: "माउस से (GUI)", cli: "कमांड से", upd: "अपडेट करना", rem: "हटाना (Uninstall)", help: "दिक्कतें और उनके हल", copy: "कॉपी करें", copied: "कॉपी हो गया", soon: "जल्द आ रहा है", need: "किस पर चलेगा", ver: "लेटेस्ट वर्ज़न", rel: "रिलीज़", other: "बाकी Linux" },
 };
 
-export function installPage(lang, { pc, android, dnfPkg, esc }) {
+// Set to true when the snap nehraxterm-pro is in the channel "stable"; until then the page does not mention it.
+export const PRO_SNAP = false;
+
+export function installPage(lang, { pro, proDnf, pc, android, dnfPkg, esc }) {
   const t = T[lang], hi = lang === "hi", s = (en, h) => (hi ? h : en);
   const file = (data, type, not = /$^/) => {
     const f = (data.files ?? []).find((x) => x.type === type && x.url && !not.test(x.label));
@@ -122,21 +125,63 @@ ${way(`${t.cli} (adb)`, `<p>${s("From a computer with <code>adb</code>, with USB
 <p>${s("Hold the app icon and choose <b>Uninstall</b>. This also deletes the sessions saved in the app.", "ऐप के आइकन को दबाकर रखें और <b>Uninstall</b> चुनें। इससे ऐप में सेव किए हुए सेशन भी हट जाते हैं।")}</p>`],
   ];
 
-  const html = `<section class="app-sec ins" id="install" style="padding-block:24px">
-<nav class="ins-tabs" aria-label="${t.nav}">${panels.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("")}</nav>
-${panels.map(([id, name, need, body]) => `<div class="ins-panel" id="${id}"><h2 class="ins-os">${name}</h2><p class="ins-need"><b>${t.need}:</b> ${need}</p>${version(id)}${body}</div>`).join("\n")}
+  // ---- NehraXterm Pro: files from the website only. Without a SHA-256 in downloads-pro.json, the commands leave out the check.
+  const N = "NehraXterm Pro", pf = (type, not) => file(pro, type, not);
+  const pExe = pf("exe"), pMsi = pf("msi"), pDeb = pf("deb"), pRpm = pf("rpm"), pDmg = pf("dmg", /Intel/i), pDmgI = pf("dmg", /^(?!.*Intel)/i);
+  const fetchPro = (f, sum = "sha256sum -c") => `cd ${dir}\ncurl -fLO ${f.url}${f.sha ? `\necho "${f.sha}  ${f.name}" | ${sum}` : ""}`;
+  const okPro = (f) => (f.sha ? `<p>${shaOk}</p>` : "");
+  const trial = `<h3>${s("Start the trial or enter the licence", "ट्रायल शुरू करें या लाइसेंस डालें")}</h3>${ol(s("In NehraXterm Pro, open <b>Help → Licence</b>.", "NehraXterm Pro में <b>Help → Licence</b> खोलें।"), s("Choose <b>Free trial</b> for 7 days, or <b>I have a licence key</b>.", "7 दिन के लिए <b>Free trial</b> चुनें, या key हो तो <b>I have a licence key</b>।"), s("Enter your email address, then the code that you receive.", "अपना ईमेल डालें, फिर ईमेल पर आया कोड डालें।"))}`;
+  const updPro = `<h3>${t.upd}</h3><p>${s("NehraXterm Pro tells you about a new version. You can also download the new file and install it over the old one.", "नया वर्ज़न आने पर NehraXterm Pro ख़ुद बताता है। नई फ़ाइल डाउनलोड करके पुराने के ऊपर भी इंस्टॉल कर सकते हैं।")}</p>`;
+  const proPanels = [
+    ["pro-windows", "Windows", s("Windows 10 and 11, 64-bit", "Windows 10 और 11, 64-bit"), `
+${way(t.gui, ol(s(`Download the ${link(pExe.url, "setup file (.exe)")}. The ${link(pMsi.url, ".msi file")} is for IT admins.`, `${link(pExe.url, "सेटअप फ़ाइल (.exe)")} डाउनलोड करें। ${link(pMsi.url, ".msi फ़ाइल")} IT एडमिन के लिए है।`), s("Open the <b>Downloads</b> folder and double-click the file.", "<b>Downloads</b> फ़ोल्डर खोलकर फ़ाइल पर डबल-क्लिक करें।"), s("If you see “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. Do this only for the file from this website.", "“Windows protected your PC” दिखे, तो <b>More info</b> और फिर <b>Run anyway</b> दबाएँ। ऐसा सिर्फ़ इसी वेबसाइट की फ़ाइल के लिए करें।"), s(`Follow the steps, then open <b>${N}</b> from the Start menu.`, `स्क्रीन के स्टेप पूरे करें, फिर Start मेन्यू से <b>${N}</b> खोलें।`)))}
+${way(t.cli, `<p>${s("In PowerShell:", "PowerShell में:")}</p>${code(`$f = "$env:USERPROFILE\\Downloads\\${pExe.name}"\nInvoke-WebRequest "${pExe.url}" -OutFile $f${pExe.sha ? `\n(Get-FileHash $f).Hash -eq "${pExe.sha}"` : ""}`)}${pExe.sha ? `<p>${s("The answer must be <b>True</b>. Then start the setup:", "जवाब <b>True</b> आना चाहिए। फिर सेटअप चलाएँ:")}</p>` : ""}${code("Start-Process $f")}`)}
+${trial}${updPro}
+<h3>${t.rem}</h3><p>${s(`Open <b>Settings → Apps → Installed apps</b>, find <b>${N}</b> and choose <b>Uninstall</b>. Or run:`, `<b>Settings → Apps → Installed apps</b> खोलें, <b>${N}</b> ढूँढें और <b>Uninstall</b> चुनें। या यह चलाएँ:`)}</p>${code(`winget uninstall --name "${N}" --exact`)}`],
+    ["pro-linux", "Linux", s("Ubuntu, Debian, AlmaLinux, Rocky Linux and Fedora, 64-bit (Intel or AMD)", "Ubuntu, Debian, AlmaLinux, Rocky Linux और Fedora, 64-bit (Intel या AMD)"), `
+${PRO_SNAP ? `<h3>Ubuntu App Center</h3>
+${btn("https://snapcraft.io/nehraxterm-pro", s("Open in Snap Store", "Snap Store में खोलें"))}
+${way(t.cli, code("sudo snap install nehraxterm-pro"))}
+` : ""}<h3>Ubuntu / Debian (.deb)</h3>
+${way(t.gui, ol(s(`Download the ${link(pDeb.url, ".deb file")}.`, `${link(pDeb.url, ".deb फ़ाइल")} डाउनलोड करें।`), s("Open it with your software app and click <b>Install</b>.", "उसे अपने सॉफ़्टवेयर ऐप में खोलें और <b>Install</b> दबाएँ।")))}
+${way(t.cli, `${code(fetchPro(pDeb))}${okPro(pDeb)}${code(`sudo apt update\nsudo apt install ./${pDeb.name}`)}`)}
+<h3>AlmaLinux / Rocky Linux / Fedora (.rpm)</h3>
+<p>${s("On AlmaLinux 10 and Rocky Linux 10, turn on EPEL first (once):", "AlmaLinux 10 और Rocky Linux 10 पर पहले EPEL चालू करें (एक बार):")}</p>${code("sudo dnf install -y epel-release\nsudo crb enable")}
+${proDnf ? way(`${t.cli} (${s("recommended", "यही तरीका अपनाएँ")})`, `<p>${s("Add the Nehra Classes repository. New versions then arrive with your system updates:", "Nehra Classes की repository जोड़ें। इसके बाद नए वर्ज़न सिस्टम अपडेट के साथ आएँगे:")}</p>${code("sudo curl -fsSL -o /etc/yum.repos.d/nehraxterm-pro.repo https://www.nehraclasses.in/rpm/nehraxterm-pro.repo\nsudo dnf install nehraxterm-pro")}<p>${s("DNF asks you to accept the signing key. Type <b>y</b> only if the fingerprint is:", "DNF signing key मानने के लिए पूछेगा। <b>y</b> तभी लिखें जब fingerprint यह हो:")}</p><p class="dl-sha">${KEY_FPR}</p>`) : ""}
+${way(t.gui, ol(s(`Download the ${link(pRpm.url, ".rpm file")}.`, `${link(pRpm.url, ".rpm फ़ाइल")} डाउनलोड करें।`), s("Double-click it and click <b>Install</b>.", "उस पर डबल-क्लिक करें और <b>Install</b> दबाएँ।")))}
+${way(proDnf ? s("Only the .rpm file, with commands", "सिर्फ़ .rpm फ़ाइल, कमांड से") : t.cli, `${code(fetchPro(pRpm))}${okPro(pRpm)}${code(`sudo dnf install ./${pRpm.name}`)}`)}
+<p>${start}</p>${code("nehraxterm-pro")}
+${trial}${updPro}
+<h3>${t.rem}</h3><p>Ubuntu / Debian:</p>${code("sudo apt remove nehraxterm-pro")}<p>AlmaLinux / Rocky Linux / Fedora:</p>${code(`sudo dnf remove nehraxterm-pro${proDnf ? "\nsudo rm -f /etc/yum.repos.d/nehraxterm-pro.repo" : ""}`)}`],
+    ["pro-macos", "macOS", s("Macs with Apple Silicon (M1 or newer) and Intel Macs", "Apple Silicon (M1 या नए) और Intel, दोनों तरह के Mac"), `
+${way(t.gui, ol(s(`Download the file for your Mac: ${link(pDmg.url, "Apple Silicon")} or ${link(pDmgI.url, "Intel")}. <b>Apple menu → About This Mac</b> shows which one you have.`, `अपने Mac की फ़ाइल डाउनलोड करें: ${link(pDmg.url, "Apple Silicon")} या ${link(pDmgI.url, "Intel")}। आपका Mac कौन सा है, यह <b>Apple मेन्यू → About This Mac</b> में दिखेगा।`), s(`Double-click the .dmg file and drag <b>${N}</b> into <b>Applications</b>.`, `.dmg फ़ाइल पर डबल-क्लिक करें और <b>${N}</b> को <b>Applications</b> में खींचें।`), s("If macOS blocks it, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.", "macOS रोके, तो <b>System Settings → Privacy &amp; Security</b> में जाकर <b>Open Anyway</b> दबाएँ।")))}
+${way(t.cli, [["Apple Silicon", pDmg], ["Intel", pDmgI]].map(([n, f]) => `<p><b>${n}:</b></p>${code(`${fetchPro(f, "shasum -a 256 -c")}\nhdiutil attach ${f.name} -mountpoint /Volumes/NehraXtermPro\ncp -R "/Volumes/NehraXtermPro/${N}.app" /Applications/\nhdiutil detach /Volumes/NehraXtermPro\nopen -a "${N}"`)}`).join(""))}
+${trial}${updPro}
+<h3>${t.rem}</h3><p>${s(`In <b>Finder → Applications</b>, drag ${N} to the Trash. Or run:`, `<b>Finder → Applications</b> में ${N} को Trash में डालें। या यह चलाएँ:`)}</p>${code(`rm -rf "/Applications/${N}.app"`)}
+${faq([s(`“${N} is damaged and can't be opened”`, `“${N} is damaged and can't be opened” आ रहा है`), `${s("macOS shows this for apps that are not signed with an Apple certificate. If you downloaded the file from this website, run this and open the app again:", "जिन ऐप पर Apple का certificate नहीं होता, उन पर macOS यह दिखाता है। फ़ाइल इसी वेबसाइट से ली है, तो यह चलाकर ऐप दोबारा खोलें:")}${code(`xattr -cr "/Applications/${N}.app"`)}`])}`],
+  ];
+  const proVer = `<p class="ins-ver"><b>${t.ver}: ${esc(pro.tool.version)}</b>${pro.tool.released ? ` · ${t.rel}: ${day(pro.tool.released)}` : ""}</p>`;
+  const block = (id, icon, name, list, ver) => `<section class="app-sec ins${id === "nehraxterm-pro" ? " pro" : ""}" id="${id}" style="padding-block:24px">
+<div class="ins-sec-h"><img src="/apps/${icon}.webp" alt="" width="56" height="56"><h2>${name}</h2></div>
+<nav class="ins-tabs" aria-label="${name}: ${t.nav}">${list.map(([i, n]) => `<a href="#${i}">${n}</a>`).join("")}</nav>
+${list.map(([i, n, need, body]) => `<div class="ins-panel" id="${i}"><h2 class="ins-os">${n}</h2><p class="ins-need"><b>${t.need}:</b> ${need}</p>${ver(i)}${body}</div>`).join("\n")}
 </section>`;
+  const html = `<p class="apps-jump"><a class="btn sm" href="#nehraxterm-pro">${N}</a><a class="btn sm" href="#nehraxterm">NehraXterm</a></p>
+${block("nehraxterm-pro", "nehraxterm-pro", N, proPanels, () => proVer)}
+${block("nehraxterm", "nehraxterm", "NehraXterm", panels, version)}`;
 
   // Without JavaScript all guides are shown one below the other. The script turns them into tabs; every tab has its own link.
   const script = `<script>
 (function(){
-var box=document.getElementById('install'),tabs=box.querySelectorAll('.ins-tabs a'),panels=box.querySelectorAll('.ins-panel');
-function show(id){if(!document.getElementById(id))return;panels.forEach(function(p){p.hidden=p.id!==id});tabs.forEach(function(a){if(a.hash==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
-function fromHash(){var id=location.hash.slice(1);if(!box.querySelector('.ins-panel[id="'+id.replace(/[^a-z-]/g,'')+'"]'))return false;show(id);box.scrollIntoView();return true}
 var u=navigator.userAgent,os=/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'macos':/Ubuntu/.test(u)?'ubuntu':/Fedora|Debian/.test(u)?'linux':/Linux/.test(u)?'ubuntu':'windows';
-box.classList.add('js');show(os);fromHash();window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('.ins').forEach(function(box){
+var pro=box.id==='nehraxterm-pro',tabs=box.querySelectorAll('.ins-tabs a'),panels=box.querySelectorAll('.ins-panel');
+function show(id){panels.forEach(function(p){p.hidden=p.id!==id});tabs.forEach(function(a){if(a.hash==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function fromHash(){var id=location.hash.slice(1).replace(/[^a-z-]/g,'');if(!id||!box.querySelector('.ins-panel[id="'+id+'"]'))return;show(id);box.scrollIntoView()}
+box.classList.add('js');show(!pro?os:os==='windows'||os==='macos'?'pro-'+os:os==='android'?'pro-windows':'pro-linux');fromHash();window.addEventListener('hashchange',fromHash);
 tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.hash.slice(1));history.replaceState(null,'',a.hash)})});
 box.querySelectorAll('.ins-copy').forEach(function(b){if(!navigator.clipboard)return;b.hidden=false;b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent=${JSON.stringify(t.copied)};setTimeout(function(){b.textContent=${JSON.stringify(t.copy)}},1600)})})});
+});
 })();
 </script>`;
   return { html, script, h: t.h, lead: t.lead, title: t.title, desc: t.desc, files: t.files };

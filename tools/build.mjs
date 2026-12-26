@@ -80,12 +80,12 @@ const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map
 
 // ---------- NehraXterm privacy policy (pop-up on the home page, and the page that the app opens) ----------
 const PRIV = {
-  en: { t: "NehraXterm: Privacy Policy", date: "Effective date: 23 December 2026", file: "partials/xterm-privacy.html",
-    intro: "This policy covers NehraXterm (in.nehraclasses.nehraxterm) for Android, Windows, Linux, macOS, iPhone and iPad, made by Nehra Classes. Contact:", end: ".",
-    desc: "Privacy policy of NehraXterm by Nehra Classes, for Android, Windows, Linux, macOS and iOS: no data collection, no ads, no analytics, no account." },
-  hi: { t: "NehraXterm: प्राइवेसी पॉलिसी", date: "लागू होने की तारीख़: 23 दिसंबर 2026", file: "partials/xterm-privacy.hi.html",
-    intro: "यह पॉलिसी Nehra Classes के बनाए NehraXterm (in.nehraclasses.nehraxterm) के Android, Windows, Linux, macOS, iPhone और iPad वर्ज़न पर लागू है। यह अंग्रेज़ी पॉलिसी का अनुवाद है; अंतर होने पर अंग्रेज़ी वाली मान्य होगी। संपर्क:", end: "",
-    desc: "Nehra Classes के NehraXterm की प्राइवेसी पॉलिसी, Android, Windows, Linux, macOS और iOS के लिए: कोई डेटा कलेक्शन, विज्ञापन, एनालिटिक्स या अकाउंट नहीं।" },
+  en: { t: "NehraXterm and NehraXterm Pro: Privacy Policy", date: "Effective date: 27 December 2026", file: "partials/xterm-privacy.html",
+    intro: "This policy covers NehraXterm (in.nehraclasses.nehraxterm) for Android, Windows, Linux, macOS, iPhone and iPad, and NehraXterm Pro (in.nehraclasses.nehraxterm.pro) for Windows, Linux and macOS, made by Nehra Classes. Contact:", end: ".",
+    desc: "Privacy policy of NehraXterm and NehraXterm Pro by Nehra Classes: no ads and no analytics, and what the licence of Pro stores." },
+  hi: { t: "NehraXterm और NehraXterm Pro: प्राइवेसी पॉलिसी", date: "लागू होने की तारीख़: 27 दिसंबर 2026", file: "partials/xterm-privacy.hi.html",
+    intro: "यह पॉलिसी Nehra Classes के बनाए NehraXterm (in.nehraclasses.nehraxterm) के Android, Windows, Linux, macOS, iPhone और iPad वर्ज़न पर, और NehraXterm Pro (in.nehraclasses.nehraxterm.pro) के Windows, Linux और macOS वर्ज़न पर लागू है। यह अंग्रेज़ी पॉलिसी का अनुवाद है; अंतर होने पर अंग्रेज़ी वाली मान्य होगी। संपर्क:", end: "",
+    desc: "Nehra Classes के NehraXterm और NehraXterm Pro की प्राइवेसी पॉलिसी: कोई विज्ञापन या एनालिटिक्स नहीं, और Pro का लाइसेंस क्या जानकारी रखता है।" },
 };
 // ---------- Nehra Cyber Safety Challenge privacy policy (Google Play and the app link to this page) ----------
 const CYBER = {
@@ -122,27 +122,51 @@ function platformBlock(os, data, lang, head) {
     must(soon || /^https:\/\//.test(f.url), `download address of ${f.label}`);
     const note = [L(f, "note", lang) !== f.note ? f.note_hi : a.notes[`${os}-${f.type}`] ?? f.note, f.size].filter(Boolean).join(" · ");
     return `<div class="app-file"><div><b>${esc(f.label)}</b><small>${esc(note)}</small></div>${soon ? `<span class="app-soon">${esc(d.dl_soon)}</span>`
-      : `<a class="btn green sm" href="${esc(f.url)}" aria-label="${esc(`${d.dl_btn}: ${t.name} ${f.label}`)}">&#11015; ${esc(d.dl_btn)}</a>`}${!soon && f.sha256 ? `<details><summary>SHA-256</summary><p class="dl-sha">${esc(f.sha256)}</p></details>` : ""}</div>`;
+      : `<a class="btn green sm" href="${esc(f.url)}" aria-label="${esc(`${d.dl_btn}: ${String(t.name).replace("Nehra Xterm", "NehraXterm")} ${f.label}`)}">&#11015; ${esc(d.dl_btn)}</a>`}${!soon && f.sha256 ? `<details><summary>SHA-256</summary><p class="dl-sha">${esc(f.sha256)}</p></details>` : ""}</div>`;
   });
   if (!rows.length) rows.push(`<div class="app-file"><div><b>${OS_NAME[os]}</b><small>${esc(os === "ios" ? d.dl_ios_soon : d.dl_none)}</small></div><span class="app-soon">${esc(d.dl_soon)}</span></div>`);
   const link = /^https:\/\//.test(t.changelog_url ?? "") ? `<a href="${esc(t.changelog_url)}" target="_blank" rel="noopener">${esc(d.dl_changelog)}</a>` : "";
-  return `<div class="app-plat"><div class="app-plat-h"><span class="dl-ico">${DL_ICON[os]}</span><${head} class="os-name">${OS_NAME[os]}</${head}>${files.length && t.version ? `<span>${esc(d.dl_version)} ${esc(t.version)}</span><span>${esc(d.dl_released)}: ${esc(t.released)}</span>${link}` : ""}</div>${rows.join("")}</div>`;
+  return `<div class="app-plat"><div class="app-plat-h"><span class="dl-ico">${DL_ICON[os]}</span><${head} class="os-name">${OS_NAME[os]}</${head}>${files.length && t.version ? `<span>${esc(d.dl_version)} ${esc(t.version)}</span>${t.released ? `<span>${esc(d.dl_released)}: ${esc(t.released)}</span>` : ""}${link}` : ""}</div>${rows.join("")}</div>`;
+}
+const PRO = dlData("downloads-pro.json");
+const buyBtn = (lang, cls = "btn green") => `<a class="${cls}" href="${base(lang)}/pro/#buy">${esc(APPS[lang].pro.buy)}</a>`;
+const proFeats = (lang, list = "feats") => `<ul class="xt-feats">${APPS[lang].pro[list].map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join("")}</ul>`;
+// The two cards on the home page. Name, logo and button open the pop-up with the versions of this app; without JavaScript, the page /downloads/.
+function appCards(lang) {
+  const a = APPS[lang], x = a.pro, d = I18N[lang], b = base(lang);
+  const open = (id) => `href="${b}/downloads/#${id}" data-open-downloads="${id}"`;
+  const head = (id, name, tag) => `<a class="xt-head" ${open(id)}><img src="/apps/${id}.webp" alt="" width="76" height="76" loading="lazy"><div><h3>${esc(name)}</h3><span class="xt-tag">${esc(tag)}</span></div></a>`;
+  const ver = (t, os) => `<p class="xt-ver">${esc(d.dl_version)} ${esc(t.version)} · ${esc(os)}</p>`;
+  return `<div class="xt-cards">
+<article class="xt-card pro">${head("nehraxterm-pro", x.name, x.trial)}
+<p class="xt-plus">${esc(x.desc)}</p>
+${proFeats(lang)}
+<div class="xt-foot"><p class="xt-price" style="margin:0"><b>${x.price}</b> ${esc(x.alt)}<small>${esc(x.per)}</small></p>${ver(PRO.tool, x.os)}
+<div class="xt-btns"><a class="btn green" ${open("nehraxterm-pro")}>${esc(x.get)}</a><a class="btn" href="${b}/pro/">${esc(x.see)}</a></div></div></article>
+<article class="xt-card">${head("nehraxterm", a.xterm.name, x.free)}
+<p>${esc(d.dl_about_p)}</p>
+${proFeats(lang, "freeFeats").replace("<ul ", '<ul style="margin-top:16px" ')}
+<ul class="dl-chips">${a.xterm.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+<div class="xt-foot">${ver(DL.tool, "Windows, Linux, macOS, Android")}
+<div class="xt-btns"><a class="btn green" ${open("nehraxterm")}>${esc(x.get)}</a><a class="btn" href="${b}/install/#nehraxterm">${esc(a.install)}</a></div></div></article>
+</div>`;
 }
 // popup: smaller headings, no screenshots
 function downloadsBody(lang, popup) {
   const a = APPS[lang], b = base(lang), h = popup ? 4 : 2, pre = popup ? "pop-" : "";
   const pc = DL, android = dlData("downloads-android.json"), ios = dlData("downloads-ios.json"), cyber = dlData("downloads-cyber.json");
-  const sec = (id, icon, x, blocks, links, extra = "") => `<section class="app-sec" id="${pre}${id}" style="padding-block:24px">
+  const sec = (id, icon, x, blocks, links, extra = "") => `<section class="app-sec${x === a.pro ? " pro" : ""}" id="${pre}${id}" style="padding-block:24px">
 <div class="app-top"><img src="/apps/${icon}.webp" alt="" width="64" height="64" loading="lazy"><div><h${h} class="app-name">${esc(x.name)}</h${h}><p>${esc(x.tag)}</p></div></div>
 <p class="app-desc">${esc(x.desc)}</p>
-<ul class="dl-chips">${x.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
-${extra}${blocks.map(([os, data]) => platformBlock(os, data, lang, `h${h + 1}`)).join("\n")}
+${x.chips ? `<ul class="dl-chips">${x.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>\n` : ""}${extra}${blocks.map(([os, data]) => platformBlock(os, data, lang, `h${h + 1}`)).join("\n")}
 ${x.note ? `<p class="app-note">${esc(x.note)}</p>` : ""}
 <p class="app-links">${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join("")}</p>
 </section>`;
   const shots = popup ? "" : `<div class="app-shots">${a.cyber.shots.map(([f, alt]) => `<img src="/apps/cyber-${f}-${lang}.webp" alt="${esc(alt)}" width="480" height="853" loading="lazy">`).join("")}</div>\n`;
-  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehraxterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a><a class="btn sm" href="${b}/install/">${esc(a.install)}</a></p>
-${sec("nehraxterm", "nehraxterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.install, `${b}/install/`], [a.guides, `${b}/nehraxterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
+  return `<p class="apps-jump"><a class="btn sm" href="#${pre}nehraxterm-pro">${esc(a.pro.name)}</a><a class="btn sm" href="#${pre}nehraxterm">${esc(a.xterm.name)}</a><a class="btn sm" href="#${pre}cyber-safety">${esc(a.cyber.name)}</a><a class="btn sm" href="${b}/install/">${esc(a.install)}</a></p>
+${sec("nehraxterm-pro", "nehraxterm-pro", a.pro, [["windows", PRO], ["linux", PRO], ["macos", PRO]], [[a.install, `${b}/install/`], [a.pro.see, `${b}/pro/`], [a.pro.refund, `${b}/#refund`], [a.privacy, `${b}${PRIVACY_PATH}.html`]],
+  `${proFeats(lang)}<p class="xt-price"><b>${a.pro.price}</b> ${esc(a.pro.alt)}<small>${esc(a.pro.per)} · ${esc(a.pro.trial)}</small></p>${buyBtn(lang, "btn sm")}\n`)}
+${sec("nehraxterm", "nehraxterm", a.xterm, [["windows", pc], ["linux", pc], ["macos", pc], ["android", android], ["ios", ios]], [[a.install, `${b}/install/#nehraxterm`], [a.guides, `${b}/nehraxterm/`], [a.privacy, `${b}${PRIVACY_PATH}.html`]])}
 ${sec("cyber-safety", "cyber-safety", a.cyber, [["android", cyber]], [[a.privacy, `${b}${CYBER_PATH}.html`]], shots)}`;
 }
 function downloads(lang) {
@@ -153,7 +177,7 @@ ${downloadsBody(lang, false)}`;
   page(p, lang, layout({ p, lang, title: a.title, desc: a.lead, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body, script: OLD_INSTALL_LINKS }));
 }
 // The guide was part of /downloads/ for a short time: old links such as /downloads/#install-ubuntu go to /install/#ubuntu.
-const OLD_INSTALL_LINKS = `<script>(function(){var m=/^#install(?:-([a-z-]+))?$/.exec(location.hash);if(m)location.replace(location.pathname.replace('/downloads/','/install/')+(m[1]?'#'+m[1]:''))})();</script>`;
+const OLD_INSTALL_LINKS = `<script>(function(){var m=/^#install(?:-([a-z-]+))?$/.exec(location.hash);if(m)location.replace(location.pathname.replace('/downloads/','/install/')+'#'+(m[1]||'nehraxterm'))})();</script>`;
 // Name of the package in our own DNF repository, read from its list (needs Node 22.15+; otherwise the name of the .rpm decides).
 function dnfPackage() {
   const dir = "rpm/el10/x86_64/repodata", f = fs.existsSync(dir) && fs.readdirSync(dir).find((x) => x.endsWith("-primary.xml.zst"));
@@ -161,10 +185,10 @@ function dnfPackage() {
   return DL.files.some((x) => x.type === "rpm" && /\/nehraxterm-[^/]*$/.test(x.url)) ? "nehraxterm" : "nehra-xterm";
 }
 function install(lang) {
-  const x = installPage(lang, { pc: DL, android: dlData("downloads-android.json"), dnfPkg: dnfPackage(), esc });
+  const x = installPage(lang, { pro: PRO, proDnf: fs.existsSync("rpm/pro/x86_64/repodata/repomd.xml"), pc: DL, android: dlData("downloads-android.json"), dnfPkg: dnfPackage(), esc });
   const u = UI[lang], b = base(lang), p = "/install/", t = I18N[lang].nav_install;
   const body = `${trail(lang, [[u.home, b + "/"], [t]])}
-<div class="tool-head"><img src="/apps/nehraxterm.webp" alt="Nehra Xterm logo" width="96" height="96"><div><h1>${esc(x.h)}</h1><p class="lead">${esc(x.lead)}</p></div></div>
+<h1>${esc(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
 ${x.html}
 <p class="links"><a class="btn sm" href="${b}/downloads/">${esc(x.files)}</a></p>`;
   page(p, lang, layout({ p, lang, title: x.title, desc: x.desc, graph: [crumbs([[u.home, b + "/"], [t, b + p]])], body, script: x.script }));
@@ -186,12 +210,14 @@ function home(lang) {
   h = h.replace("<!-- cyber-privacy-text -->", () => privacyText(lang, CYBER).replace(/(<\/?)h2>/g, "$1h4>"));
   must(h.includes("<!-- downloads-popup -->"), "downloads pop-up");
   h = h.replace("</style>", () => read("partials/downloads.css") + "</style>");
+  must(h.includes("<!-- app-cards -->"), "NehraXterm cards");
+  h = h.replace("<!-- app-cards -->", () => appCards(lang));
   h = h.replace("<!-- downloads-popup -->", () => downloadsBody(lang, true));
   h = h.replace('<div id="nc-faq-list"></div>', () => `<div id="nc-faq-list">${faq}</div>`);
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|nehraxterm|downloads|install)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
+    h = h.replace(/href="\/(courses|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -265,7 +291,7 @@ ${body}
     <div class="cols">
       <div>${brand}<p style="margin-top:14px;max-width:34ch">${esc(d.foot_desc)}</p></div>
       <div><h4>${esc(d.nav_courses)}</h4><ul>${COURSES.map((c) => `<li><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></li>`).join("")}</ul></div>
-      <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/nehraxterm/">Nehra Xterm</a></li></ul></div>
+      <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/pro/">NehraXterm Pro</a></li><li><a href="${b}/nehraxterm/">NehraXterm</a></li></ul></div>
       <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li><li><a href="${b}/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a></li></ul></div>
     </div>
     <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
@@ -359,22 +385,90 @@ function tool(t, lang) {
   page(p, lang, layout({ p, lang, title: x.title, desc: x.lead, graph, body, script }));
 }
 
-// ---------- Nehra Xterm ----------
+// ---------- NehraXterm ----------
 function xterm(lang) {
   const u = UI[lang], b = base(lang), p = "/nehraxterm/", d = I18N[lang];
-  const sec = between('<section id="nehraxterm">', "</section>");
-  const inner = sec.slice(sec.indexOf('    <div class="dl-about">')).replace(/\s*<\/div>\s*$/, "")
-    .replace(" data-compact", "").replace(/    <div class="cta"[^\n]*data-href="xterm"[^\n]*\n/, () => read("partials/xterm-guides.html").replace("<!-- install-link -->", `<p><a class="btn green sm" href="${b}/install/">${esc(APPS[lang].install)}</a></p>`));
+  const inner = `<p class="links" style="margin:0 0 22px"><a class="btn sm" href="${b}/pro/">${esc(APPS[lang].pro.name)}: ${esc(APPS[lang].pro.see)}</a></p>\n` + read("partials/xterm-page.html")
+    .replace("<!-- guides -->", () => read("partials/xterm-guides.html").replace("<!-- install-link -->", `<p><a class="btn green sm" href="${b}/install/#nehraxterm">${esc(APPS[lang].install)}</a></p>`));
   const dict = Object.fromEntries(Object.entries(d).filter(([k]) => k.startsWith("dl_")));
   const enDict = Object.fromEntries(Object.entries(I18N.en).filter(([k]) => k.startsWith("dl_")));
-  const body = `${trail(lang, [[u.home, b + "/"], ["Nehra Xterm"]])}
-<div class="tool-head"><img src="/apps/nehraxterm.webp" alt="Nehra Xterm logo" width="96" height="96"><div><h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p></div></div>
+  const body = `${trail(lang, [[u.home, b + "/"], ["NehraXterm"]])}
+<div class="tool-head"><img src="/apps/nehraxterm.webp" alt="NehraXterm logo" width="96" height="96"><div><h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p></div></div>
 ${translate(inner, d).replaceAll('href="/nehraxterm-privacy.html"', `href="${b}/nehraxterm-privacy.html"`)}`;
   const js = between("/* ---- Downloads section", "applyLanguage(curLang);");
   const script = `<script type="application/json" id="downloads-json-data">${JSON.stringify(DL).replace(/</g, "\\u003c")}</script>
 <script>\n(function(){\n${shim(lang, `var I18N={en:${JSON.stringify(enDict)},hi:${JSON.stringify(lang === "hi" ? dict : {})}};`)}\n${js}\nrenderDownloads();\n})();\n</script>`;
-  const graph = [{ "@type": "SoftwareApplication", name: "Nehra Xterm", description: d.dl_about_p, url: SITE + b + p, applicationCategory: "DeveloperApplication", operatingSystem: "Windows, Linux, macOS, Android", offers: { "@type": "Offer", price: 0, priceCurrency: "INR" }, author: { "@id": SITE + "/#org" } }, crumbs([[u.home, b + "/"], ["Nehra Xterm", b + p]])];
+  const graph = [{ "@type": "SoftwareApplication", name: "NehraXterm", alternateName: "Nehra Xterm", description: d.dl_about_p, url: SITE + b + p, applicationCategory: "DeveloperApplication", operatingSystem: "Windows, Linux, macOS, Android", offers: { "@type": "Offer", price: 0, priceCurrency: "INR" }, author: { "@id": SITE + "/#org" } }, crumbs([[u.home, b + "/"], ["NehraXterm", b + p]])];
   page(p, lang, layout({ p, lang, title: u.xtermTitle, desc: d.dl_about_p.slice(0, 155).replace(/\s+\S*$/, "") + "…", graph, body, script }));
+}
+
+// ---------- buying: the licence server starts the payment, the window of Razorpay takes the money, the key comes by email ----------
+const SHOP = "https://licence.nehraclasses.in/v1/order";
+const waBuy = (lang) => "https://api.whatsapp.com/send?phone=919410219232&text=" + encodeURIComponent(APPS[lang].pro.wa);
+function buyForm(lang) {
+  const x = APPS[lang].pro, f = x.form;
+  return `<form class="buy-box" id="buyForm">
+<label for="buyMail">${esc(f.mail)}</label><input id="buyMail" type="email" required maxlength="200" autocomplete="email" aria-describedby="buyHint"><p id="buyHint" class="buy-hint">${esc(f.hint)}</p>
+<fieldset><legend>${esc(f.pay)}</legend><label><input type="radio" name="cur" value="INR" checked> ₹2,699 <span>${esc(f.inr)}</span></label><label><input type="radio" name="cur" value="USD"> US$29 <span>${esc(f.usd)}</span></label></fieldset>
+<details><summary>${esc(f.renew)}</summary><label for="buyKey">${esc(f.key)}</label><input id="buyKey" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="NXPRO-XXXXX-XXXXX-XXXXX-XXXXX"></details>
+<button class="btn green" type="submit" id="buyBtn">${esc(f.go)}</button>
+<p class="buy-msg" id="buyMsg" role="status"></p>
+<p class="buy-hint">${esc(f.terms)} <a href="${base(lang)}/#refund">${esc(x.refund)}</a></p>
+<noscript><p>${esc(f.noscript)}</p></noscript>
+<p class="buy-hint">${esc(f.help)} <a href="${esc(waBuy(lang))}" target="_blank" rel="noopener">WhatsApp</a></p>
+</form>`;
+}
+const buyScript = (lang) => `<script>
+(function(){
+var T=${JSON.stringify(APPS[lang].pro.form.msg).replace(/</g, "\\u003c")},f=document.getElementById('buyForm'),btn=document.getElementById('buyBtn'),msg=document.getElementById('buyMsg');
+try{if(!/^Asia.(Calcutta|Kolkata)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))f.elements.cur.value='USD'}catch(e){}
+function say(t,k){msg.textContent=t;msg.className='buy-msg '+(k||'')}
+function lib(){return window.Razorpay?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=function(){s.remove();no(new Error('lib'))};document.head.appendChild(s)})}
+f.addEventListener('submit',function(e){
+  e.preventDefault();if(btn.disabled)return;
+  var mail=document.getElementById('buyMail').value.trim(),key=document.getElementById('buyKey').value.trim();
+  btn.disabled=true;say(T.wait);
+  lib().then(function(){return fetch('${SHOP}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,currency:f.elements.cur.value,renew:key})})})
+  .then(function(r){return r.json()}).then(function(o){
+    if(!o.order){btn.disabled=false;return say(T[o.error]||T.fail,'bad')}
+    var paid=false;say('');
+    var r=new Razorpay({key:o.key,order_id:o.order,amount:o.amount,currency:o.currency,name:'Nehra Classes',description:'NehraXterm Pro',image:'https://www.nehraclasses.in/apps/nehraxterm-pro.webp',prefill:{email:mail},theme:{color:'#1E9A10'},
+      handler:function(){paid=true;f.classList.add('done');say((key?T.renewed:T.done).replace('{mail}',mail),'good')},
+      modal:{ondismiss:function(){if(!paid){btn.disabled=false;say(T.closed)}}}});
+    r.open();
+  }).catch(function(){btn.disabled=false;say(T.fail,'bad')});
+});
+})();
+</script>`;
+
+// ---------- NehraXterm Pro (the app opens this address for "Buy") ----------
+function pro(lang) {
+  const x = APPS[lang].pro, u = UI[lang], b = base(lang), p = "/pro/";
+  const cell = (v) => (v === 1 ? x.yes : v === 0 ? x.no : esc(v));
+  const body = `${trail(lang, [[u.home, b + "/"], [x.name]])}
+<div class="cp">
+<div>
+<div class="tool-head"><img src="/apps/nehraxterm-pro.webp" alt="" width="96" height="96"><div><h1>${esc(x.name)}</h1><p class="lead">${esc(x.tag)}</p></div></div>
+<h2>${esc(x.featH)}</h2>
+${proFeats(lang)}
+<h2>${esc(x.cmpH)}</h2>
+<div class="prose cmp-wrap"><table><thead><tr><th>${esc(x.func)}</th><th>NehraXterm</th><th>NehraXterm Pro</th></tr></thead><tbody>${x.cmp.map(([n, f, q]) => `<tr><td>${esc(n)}</td><td>${cell(f)}</td><td>${cell(q)}</td></tr>`).join("")}</tbody></table></div>
+<h2 id="buy" style="scroll-margin-top:96px">${esc(x.buy)}</h2>
+${buyForm(lang)}
+<h2>${esc(x.buyH)}</h2>
+<div class="prose"><ol>${x.steps.map((s) => `<li>${s}</li>`).join("")}</ol></div>
+<h2>${esc(x.licH)}</h2>
+<div class="prose"><ul>${x.lic.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
+</div>
+<aside class="cp-box"><p class="xt-price" style="margin:0"><b>${x.price}</b> ${esc(x.alt)}<small>${esc(x.per)}</small></p>
+<p style="margin:0">${esc(x.trial)}<br>${esc(x.os)}<br>${esc(I18N[lang].dl_version)} ${esc(PRO.tool.version)}</p>
+<a class="btn green" href="${b}/downloads/#nehraxterm-pro">${esc(I18N[lang].dl_btn)}</a>
+${buyBtn(lang, "btn")}
+<a href="${b}/install/">${esc(APPS[lang].install)}</a><a href="${b}/#refund">${esc(x.refund)}</a><a href="${b}${PRIVACY_PATH}.html">${esc(APPS[lang].privacy)}</a></aside>
+</div>`;
+  const graph = [{ "@type": "SoftwareApplication", name: x.name, description: x.meta, url: SITE + b + p, applicationCategory: "DeveloperApplication", operatingSystem: "Windows, Linux, macOS", softwareVersion: PRO.tool.version,
+    offers: [{ "@type": "Offer", price: 2699, priceCurrency: "INR" }, { "@type": "Offer", price: 29, priceCurrency: "USD" }], author: { "@id": SITE + "/#org" } }, crumbs([[u.home, b + "/"], [x.name, b + p]])];
+  page(p, lang, layout({ p, lang, title: x.title, desc: x.meta, graph, body, script: buyScript(lang) }));
 }
 
 // ---------- run ----------
@@ -386,6 +480,7 @@ for (const lang of ["en", "hi"]) {
   COURSES.forEach((c) => course(c, lang));
   TOOLS.forEach((t) => tool(t, lang));
   xterm(lang);
+  pro(lang);
   downloads(lang);
   install(lang);
 }
@@ -393,13 +488,13 @@ privacy("en");
 privacy("hi");
 privacy("en", CYBER, CYBER_PATH);
 privacy("hi", CYBER, CYBER_PATH);
-write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehraxterm/">Nehra Xterm</a></p>' }));
+write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehraxterm/">NehraXterm</a></p>' }));
 write("assets/site.css", css + read("partials/inner.css") + read("partials/downloads.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
   + urls.map(({ p, lang }) => `  <url><loc>${SITE}${base(lang)}${p}</loc>${["en", "hi"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}"/>`).join("")}</url>\n`).join("")
   + pdfs.map((f) => `  <url><loc>${SITE}/syllabus/${f}</loc></url>\n`).join("") + "</urlset>\n");
 // Only public files are copied. PHP files, private/ and config files never reach dist/.
-for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads.json", "downloads-android.json", "downloads-ios.json", "downloads-cyber.json", "apps", "vendor", "v86", "syllabus", "reviews", "rpm"])
+for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads-pro.json", "downloads.json", "downloads-android.json", "downloads-ios.json", "downloads-cyber.json", "apps", "vendor", "v86", "syllabus", "reviews", "rpm"])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
 console.log(`Built ${urls.length} pages into ${OUT}/`);

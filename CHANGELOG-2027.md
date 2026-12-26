@@ -30,3 +30,11 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 - Reviews are named and quoted word for word from the learning portal. Removed the 99% figure and the visit count in the hero.
 - New pages in English and Hindi: courses, four lab tools, Nehra Xterm. The Hindi site is at /hi/.
 - `node tools/build.mjs` builds the site into `dist/`. `functions/` replaces ai.php and counter.php on Cloudflare Pages.
+
+## NehraXterm Pro (2026-12-27)
+
+- Home page: a card each for NehraXterm Pro and NehraXterm. The name or logo opens the versions and downloads of that app.
+- New page `/pro/` in English and Hindi with features, comparison, price and buying with Razorpay.
+- Downloads and Install show NehraXterm Pro first. Its versions come from `downloads-pro.json`, its DNF repository from `rpm/pro/`; both are written by the release of Pro.
+- Refund policy for courses, software and apps. Privacy policy and FAQ cover Pro.
+- The name is written NehraXterm everywhere.

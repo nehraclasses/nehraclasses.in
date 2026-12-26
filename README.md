@@ -25,7 +25,14 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | Price date shown under the courses | `price_note` in `index.html`, in both languages |
 | FAQ | `faq-data.js` |
 | NehraXterm privacy policy (all platforms) | `partials/xterm-privacy.html` and `partials/xterm-privacy.hi.html`; change both (date and first lines: `PRIV` in `tools/build.mjs`). Keep the address `/nehraxterm-privacy.html`: the app opens it |
-| Nehra Xterm downloads | `downloads.json`, `downloads-android.json`, and `downloads-ios.json` when the iOS app is out |
+| NehraXterm downloads | `downloads.json`, `downloads-android.json`, and `downloads-ios.json` when the iOS app is out |
+| NehraXterm Pro: version, files, SHA-256 | `downloads-pro.json` (`released`, `size` and `sha256` may stay empty) |
+| NehraXterm Pro: DNF repository and snap | `rpm/pro/` is written by the release workflow of `NehraXterm-Pro`, like `downloads-pro.json`. The Install page shows it by itself. When the snap is in `stable`, set `PRO_SNAP` to `true` in `tools/install.mjs` |
+| NehraXterm Pro: buying | `buyForm` and `buyScript` in `tools/build.mjs`. The payment is started by the licence server (repository `NehraXterm-Pro`, folder `licence-server`), where the price is set too |
+| NehraXterm Pro: features, price, texts of `/pro/` | `pro` in `APPS` in `tools/pages.mjs` (price also in `faq-data.js`, `index.html` and `tools/build.mjs`) |
+| Cards on the home page | `appCards` in `tools/build.mjs`, texts in `tools/pages.mjs` |
+| Text of the page `/nehraxterm/` | `partials/xterm-page.html` |
+| Refund policy | `pol…` in `index.html`, in both languages |
 | Cyber Safety Challenge download | `downloads-cyber.json`. The workflow "Publish to website" in `NehraCyberSafetyChallenge` replaces it with every version tag |
 | Downloads page and pop-up (More > Downloads) | Texts: `APPS` in `tools/pages.mjs`; styles: `partials/downloads.css`; pictures: `apps/`. Versions and links come from `downloads*.json` |
 | Install page `/install/` (More > Install) | `tools/install.mjs` (English and Hindi). When the app is live in the Microsoft Store, set `MS_STORE.live` to `true` there |

@@ -63,7 +63,45 @@ html.dark .ins-tabs a[aria-current]{color:#070B34}
 .ins-help dt{font-weight:700;margin:12px 0 4px}
 .ins-help dd{margin:0 0 12px}
 @media(max-width:560px){.ins-code{display:block}.ins-copy{margin:0 0 10px 14px}}
-/* Logo beside the Nehra Xterm heading (home page, tool page, install page) */
+/* Logo beside the heading (NehraXterm page, Pro page, install page) */
 .tool-head{display:flex;gap:22px;align-items:center}
 .tool-head img{width:96px;height:96px;flex-shrink:0}
 @media (max-width:600px){.tool-head{gap:14px;align-items:flex-start}.tool-head img{width:60px;height:60px}}
+
+/* NehraXterm Pro and NehraXterm on the home page (appCards in tools/build.mjs) */
+.xt-cards{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:stretch;margin:26px 0 0}
+.xt-card{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:24px}
+.xt-card.pro{border:2px solid #FFC21A}
+.xt-head{display:flex;gap:16px;align-items:center;color:inherit;text-decoration:none;border-radius:10px}
+.xt-head img{width:76px;height:76px;flex-shrink:0}
+.xt-head h3{margin:0;font:800 1.45rem/1.2 var(--display)}
+.xt-head:hover h3{color:var(--green-d);text-decoration:underline;text-underline-offset:4px}
+.xt-tag{display:inline-block;font:700 .8rem var(--body);border-radius:6px;padding:3px 9px;margin-top:6px;background:var(--tint);color:var(--green-d)}
+.pro>.xt-head .xt-tag{background:#FFC21A;color:#070B34}
+.xt-card>p{color:var(--muted);margin:14px 0 0}
+.xt-card .xt-plus{color:var(--navy);font-weight:700}
+.xt-feats{list-style:none;margin:10px 0 0;padding:0}
+.xt-feats li{position:relative;margin:0 0 10px;padding-left:28px;line-height:1.5}
+.xt-feats li::before{content:"";position:absolute;left:5px;top:.32em;width:7px;height:12px;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.xt-feats b{display:block}.xt-feats span{color:var(--muted);font-size:.93rem}
+.xt-card .dl-chips{margin:16px 0 0}
+.xt-foot{margin-top:auto;padding-top:18px}
+.xt-price b{font:800 1.6rem var(--display)}.xt-price small{display:block;color:var(--muted);font-size:.9rem}
+.xt-ver{color:var(--muted);font-size:.9rem;margin:8px 0 14px}
+.xt-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:1100px){.xt-cards{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.xt-card.pro .xt-feats{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}}
+@media(max-width:900px){.xt-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.xt-card{padding:18px}.xt-head img{width:60px;height:60px}.xt-btns .btn{flex:1 1 auto}}
+.app-sec.pro{border:2px solid #FFC21A}.app-sec .xt-feats{margin:0 0 14px;padding:0}
+.app-sec[hidden],.apps-jump[hidden]{display:none}
+.cmp-wrap{overflow-x:auto}.cmp-wrap td:not(:first-child),.cmp-wrap th:not(:first-child){width:27%}
+.ins-sec-h{display:flex;gap:14px;align-items:center;margin:0 0 18px}.ins-sec-h img{width:56px;height:56px}.ins-sec-h h2{margin:0;font:800 1.5rem/1.25 var(--display)}
+/* Buying on /pro/ */
+.buy-box{border:2px solid #FFC21A;border-radius:14px;background:var(--card);padding:22px;max-width:560px}
+.buy-box label{font-weight:600;display:block}.buy-box input[type=email],.buy-box input[type=text]{width:100%;box-sizing:border-box;margin:6px 0 4px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--navy);font:400 1rem var(--body)}
+.buy-box fieldset{border:0;margin:16px 0 0;padding:0}.buy-box legend{font-weight:600;padding:0 0 4px}.buy-box fieldset label{padding:6px 0;cursor:pointer}.buy-box fieldset span{color:var(--muted);font-weight:400;font-size:.92rem}
+.buy-box details{margin:12px 0 0}.buy-box details label{margin-top:10px}.buy-box .btn{margin:16px 0 0;width:100%}.buy-box .btn:disabled{opacity:.6;cursor:default}
+.buy-box input[type=radio]{display:inline-block;width:auto;margin:0 8px 0 0;vertical-align:-1px;accent-color:var(--green)}
+.buy-hint{color:var(--muted);font-size:.9rem;margin:6px 0 0}.buy-hint a{color:var(--green-d);font-weight:600}
+.buy-msg{margin:10px 0 0;font-weight:600}.buy-msg:empty{display:none}.buy-msg.bad{color:#B91C1C}html.dark .buy-msg.bad{color:#FCA5A5}.buy-msg.good{color:var(--green-d)}
+.buy-box.done>:not(.buy-msg){display:none}

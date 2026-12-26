@@ -89,9 +89,23 @@
     {
       cat: "NehraXterm",
       q_en: "What is NehraXterm?",
-      a_en: "NehraXterm is an SSH and server-management tool built by Nehra Classes. Installers for Windows, Linux and macOS are listed on the Nehra Xterm page, together with the current version number and checksums.",
+      a_en: "NehraXterm is an SSH and server-management tool built by Nehra Classes. Installers for Windows, Linux and macOS are listed on the NehraXterm page, together with the current version number and checksums.",
       q_hi: "NehraXterm क्या है?",
-      a_hi: "NehraXterm, Nehra Classes का बनाया SSH और सर्वर मैनेजमेंट टूल है। Windows, Linux और macOS के इंस्टॉलर, मौजूदा वर्ज़न और चेकसम Nehra Xterm पेज पर हैं।"
+      a_hi: "NehraXterm, Nehra Classes का बनाया SSH और सर्वर मैनेजमेंट टूल है। Windows, Linux और macOS के इंस्टॉलर, मौजूदा वर्ज़न और चेकसम NehraXterm पेज पर हैं।"
+    },
+    {
+      cat: "NehraXterm",
+      q_en: "What does NehraXterm Pro add to NehraXterm?",
+      a_en: "Pro has everything of NehraXterm and adds: commands, updates and logs of many servers at once, an inventory as an Excel file, users and SSH keys of all servers, websites, SSL certificates and database backups, alerts by email, Telegram, Slack and Discord, managers for processes, firewall, disk and cron jobs, uptime and a 30-day history, PDF reports with your logo, and an AI helper with your own Gemini key or Ollama. Both can be installed next to each other.",
+      q_hi: "NehraXterm Pro में NehraXterm से ज़्यादा क्या है?",
+      a_hi: "Pro में NehraXterm का सब कुछ है, और साथ में: कई सर्वर पर एक साथ कमांड, अपडेट और लॉग, सर्वर की सूची Excel में, सभी सर्वर के यूज़र और SSH key, वेबसाइट, SSL सर्टिफ़िकेट और डेटाबेस बैकअप, Email, Telegram, Slack और Discord अलर्ट, process, firewall, disk और cron मैनेजर, uptime और 30 दिन की हिस्ट्री, आपके लोगो वाली PDF रिपोर्ट, और अपनी Gemini key या Ollama से AI helper। दोनों ऐप एक ही कंप्यूटर पर साथ-साथ चल सकते हैं।"
+    },
+    {
+      cat: "NehraXterm",
+      q_en: "What does NehraXterm Pro cost, and is there a trial?",
+      a_en: "₹2,699 in India or US$29 elsewhere, per person, per computer, per year. You can try everything free for 7 days with your email address. You can move the licence to another computer; it then stops on the old one. NehraXterm itself stays free.",
+      q_hi: "NehraXterm Pro की कीमत क्या है और क्या ट्रायल मिलता है?",
+      a_hi: "भारत में ₹2,699 और बाकी देशों में US$29, प्रति व्यक्ति, प्रति कंप्यूटर, प्रति साल। अपने ईमेल से 7 दिन तक सब कुछ मुफ़्त आज़मा सकते हैं। लाइसेंस दूसरे कंप्यूटर पर ले जा सकते हैं; तब पुराने पर बंद हो जाता है। NehraXterm मुफ़्त ही रहेगा।"
     },
     {
       cat: "NehraXterm",
