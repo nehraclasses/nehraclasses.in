@@ -17,7 +17,7 @@ const T = {
 };
 
 // Set to true when the snap nehraxterm-pro is in the channel "stable"; until then the page does not mention it.
-export const PRO_SNAP = false;
+export const PRO_SNAP = true;
 
 export function installPage(lang, { pro, proDnf, pc, android, dnfPkg, esc }) {
   const t = T[lang], hi = lang === "hi", s = (en, h) => (hi ? h : en);
