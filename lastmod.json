@@ -1,0 +1,202 @@
+{
+ "/": {
+  "hash": "ca9fed25e9d5166f",
+  "date": "2026-12-27"
+ },
+ "/courses/": {
+  "hash": "b9bf543242195b83",
+  "date": "2026-12-23"
+ },
+ "/courses/computer-networking/": {
+  "hash": "143f069b7b264e5d",
+  "date": "2026-12-23"
+ },
+ "/courses/linux-administration/": {
+  "hash": "80f1b291d9187166",
+  "date": "2026-12-23"
+ },
+ "/courses/ansible/": {
+  "hash": "4887779b24954c91",
+  "date": "2026-12-23"
+ },
+ "/courses/linux-servers/": {
+  "hash": "f2b69bbc81489d0e",
+  "date": "2026-12-23"
+ },
+ "/courses/aws/": {
+  "hash": "2307beda643ed852",
+  "date": "2026-12-23"
+ },
+ "/courses/podman/": {
+  "hash": "4ae3d5dfabb2cf65",
+  "date": "2026-12-23"
+ },
+ "/courses/docker/": {
+  "hash": "267b3524f9bf8ead",
+  "date": "2026-12-23"
+ },
+ "/courses/kubernetes/": {
+  "hash": "3124784dc61df333",
+  "date": "2026-12-23"
+ },
+ "/courses/git-github/": {
+  "hash": "1dd5ab6686a4dec1",
+  "date": "2026-12-23"
+ },
+ "/tools/subnet-calculator/": {
+  "hash": "8710cc9a1e4e427c",
+  "date": "2026-12-23"
+ },
+ "/tools/chmod-calculator/": {
+  "hash": "fa5b2fe7519661b5",
+  "date": "2026-12-23"
+ },
+ "/tools/cron-generator/": {
+  "hash": "83ad218d2a1d10f3",
+  "date": "2026-12-23"
+ },
+ "/tools/yaml-validator/": {
+  "hash": "c01bd07eb35809f4",
+  "date": "2026-12-23"
+ },
+ "/nehraxterm/": {
+  "hash": "a8d9463e3d0b28e9",
+  "date": "2026-12-27"
+ },
+ "/pro/": {
+  "hash": "0845244b48ea54bb",
+  "date": "2026-12-27"
+ },
+ "/downloads/": {
+  "hash": "08f81d0cb400c98c",
+  "date": "2026-12-27"
+ },
+ "/install/": {
+  "hash": "fcd066f838df809c",
+  "date": "2026-12-27"
+ },
+ "/hi/": {
+  "hash": "daa22a6ed39ca800",
+  "date": "2026-12-27"
+ },
+ "/hi/courses/": {
+  "hash": "87f90f1c3361e8d1",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/computer-networking/": {
+  "hash": "abb25141b009e1cf",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/linux-administration/": {
+  "hash": "0c893d3a6ce0857e",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/ansible/": {
+  "hash": "afeb8018f2f3d82d",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/linux-servers/": {
+  "hash": "cf218548666828af",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/aws/": {
+  "hash": "cc5533c44e3115f4",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/podman/": {
+  "hash": "42fbfdd3848bdbdf",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/docker/": {
+  "hash": "f34ab8fe347439e8",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/kubernetes/": {
+  "hash": "c818ea7f338aba51",
+  "date": "2026-12-23"
+ },
+ "/hi/courses/git-github/": {
+  "hash": "8a476cb1b271f88c",
+  "date": "2026-12-23"
+ },
+ "/hi/tools/subnet-calculator/": {
+  "hash": "56a8727781571ec7",
+  "date": "2026-12-23"
+ },
+ "/hi/tools/chmod-calculator/": {
+  "hash": "e1027dfbcfa55b9a",
+  "date": "2026-12-23"
+ },
+ "/hi/tools/cron-generator/": {
+  "hash": "f743d4ab719069ae",
+  "date": "2026-12-23"
+ },
+ "/hi/tools/yaml-validator/": {
+  "hash": "04e442500591ea11",
+  "date": "2026-12-23"
+ },
+ "/hi/nehraxterm/": {
+  "hash": "543e67d8fa68a37d",
+  "date": "2026-12-27"
+ },
+ "/hi/pro/": {
+  "hash": "0e42ed070ec280de",
+  "date": "2026-12-27"
+ },
+ "/hi/downloads/": {
+  "hash": "ef349983af4f5e4e",
+  "date": "2026-12-27"
+ },
+ "/hi/install/": {
+  "hash": "98f4ac795252cf0c",
+  "date": "2026-12-27"
+ },
+ "/nehraxterm-privacy": {
+  "hash": "7d7252b79a941c48",
+  "date": "2026-12-27"
+ },
+ "/hi/nehraxterm-privacy": {
+  "hash": "dd2b9362c7855f07",
+  "date": "2026-12-27"
+ },
+ "/cybersafety-privacy": {
+  "hash": "fee97740086d83c6",
+  "date": "2026-12-25"
+ },
+ "/hi/cybersafety-privacy": {
+  "hash": "631107610adbb8e3",
+  "date": "2026-12-25"
+ },
+ "/syllabus/AWS.pdf": {
+  "hash": "a7c0a41fb440962e",
+  "date": "2026-12-20"
+ },
+ "/syllabus/Ansible.pdf": {
+  "hash": "764c18f2c6a83352",
+  "date": "2026-12-20"
+ },
+ "/syllabus/Computer-Networking.pdf": {
+  "hash": "88f2edbd791a7a6b",
+  "date": "2026-12-20"
+ },
+ "/syllabus/Docker.pdf": {
+  "hash": "8bc2118c2eb7888b",
+  "date": "2026-12-20"
+ },
+ "/syllabus/Git-GitHub.pdf": {
+  "hash": "ca331079caf7d718",
+  "date": "2026-12-20"
+ },
+ "/syllabus/K8s.pdf": {
+  "hash": "5a502636d2eb03a2",
+  "date": "2026-12-20"
+ },
+ "/syllabus/Linux-Admin.pdf": {
+  "hash": "97fbca2ff243dabb",
+  "date": "2026-12-20"
+ },
+ "/syllabus/Servers.pdf": {
+  "hash": "5cb887a5a5b4b453",
+  "date": "2026-12-20"
+ }
+}

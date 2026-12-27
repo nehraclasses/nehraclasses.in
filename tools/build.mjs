@@ -7,6 +7,7 @@ import zlib from "node:zlib";
 import { TOOLS, UI, APPS } from "./pages.mjs";
 import { installPage } from "./install.mjs";
 import { demoVideo } from "./video.mjs";
+import { lastmod } from "./lastmod.mjs";
 
 process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
 const SITE = "https://www.nehraclasses.in";
@@ -496,9 +497,15 @@ privacy("hi", CYBER, CYBER_PATH);
 write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehraxterm/">NehraXterm</a></p>' }));
 write("assets/site.css", css + read("partials/inner.css") + read("partials/downloads.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
+// Sitemap: made new in every build, with every page, the privacy policies and the syllabus files.
+const listed = [...urls.map(({ p, lang }) => ({ p, lang, file: `${OUT}${base(lang)}${p}index.html` })),
+  ...[PRIVACY_PATH, CYBER_PATH].flatMap((p) => ["en", "hi"].map((lang) => ({ p, lang, file: `${OUT}${base(lang)}${p}.html` })))];
+const dates = await lastmod(Object.fromEntries([...listed.map((u) => [base(u.lang) + u.p, u.file]), ...pdfs.map((f) => [`/syllabus/${f}`, `syllabus/${f}`])]), SITE + "/lastmod.json", "lastmod.json");
+const changed = (k) => (dates[k].date ? `<lastmod>${dates[k].date}</lastmod>` : "");
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-  + urls.map(({ p, lang }) => `  <url><loc>${SITE}${base(lang)}${p}</loc>${["en", "hi"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}"/>`).join("")}</url>\n`).join("")
-  + pdfs.map((f) => `  <url><loc>${SITE}/syllabus/${f}</loc></url>\n`).join("") + "</urlset>\n");
+  + listed.map(({ p, lang }) => `  <url><loc>${SITE}${base(lang)}${p}</loc>${changed(base(lang) + p)}${["en", "hi"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}"/>`).join("")}</url>\n`).join("")
+  + pdfs.map((f) => `  <url><loc>${SITE}/syllabus/${f}</loc>${changed(`/syllabus/${f}`)}</url>\n`).join("") + "</urlset>\n");
+write("lastmod.json", JSON.stringify(dates, null, 1) + "\n");
 // Only public files are copied. PHP files, private/ and config files never reach dist/.
 for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "demo-video.js", "downloads-pro.json", "downloads.json", "downloads-android.json", "downloads-ios.json", "downloads-cyber.json", "apps", "vendor", "v86", "syllabus", "reviews", "rpm"])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
