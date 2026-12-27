@@ -39,3 +39,4 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 - Refund policy for courses, software and apps. Privacy policy and FAQ cover Pro.
 - The name is written NehraXterm everywhere.
 - Install page: a demo video each for NehraXterm Pro and NehraXterm. The player loads after a click on the thumbnail.
+- The same videos as small thumbnails wherever the website describes the two apps: home page, download pop-up, Downloads, `/nehraxterm/` and `/pro/`. A click plays them in a pop-up.

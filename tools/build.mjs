@@ -6,6 +6,7 @@ import vm from "node:vm";
 import zlib from "node:zlib";
 import { TOOLS, UI, APPS } from "./pages.mjs";
 import { installPage } from "./install.mjs";
+import { demoVideo } from "./video.mjs";
 
 process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
 const SITE = "https://www.nehraclasses.in";
@@ -139,11 +140,13 @@ function appCards(lang) {
   const ver = (t, os) => `<p class="xt-ver">${esc(d.dl_version)} ${esc(t.version)} · ${esc(os)}</p>`;
   return `<div class="xt-cards">
 <article class="xt-card pro">${head("nehraxterm-pro", x.name, x.trial)}
+${demoVideo("nehraxterm-pro", lang, esc)}
 <p class="xt-plus">${esc(x.desc)}</p>
 ${proFeats(lang)}
 <div class="xt-foot"><p class="xt-price" style="margin:0"><b>${x.price}</b> ${esc(x.alt)}<small>${esc(x.per)}</small></p>${ver(PRO.tool, x.os)}
 <div class="xt-btns"><a class="btn green" ${open("nehraxterm-pro")}>${esc(x.get)}</a><a class="btn" href="${b}/pro/">${esc(x.see)}</a></div></div></article>
 <article class="xt-card">${head("nehraxterm", a.xterm.name, x.free)}
+${demoVideo("nehraxterm", lang, esc)}
 <p>${esc(d.dl_about_p)}</p>
 ${proFeats(lang, "freeFeats").replace("<ul ", '<ul style="margin-top:16px" ')}
 <ul class="dl-chips">${a.xterm.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
@@ -157,7 +160,7 @@ function downloadsBody(lang, popup) {
   const pc = DL, android = dlData("downloads-android.json"), ios = dlData("downloads-ios.json"), cyber = dlData("downloads-cyber.json");
   const sec = (id, icon, x, blocks, links, extra = "") => `<section class="app-sec${x === a.pro ? " pro" : ""}" id="${pre}${id}" style="padding-block:24px">
 <div class="app-top"><img src="/apps/${icon}.webp" alt="" width="64" height="64" loading="lazy"><div><h${h} class="app-name">${esc(x.name)}</h${h}><p>${esc(x.tag)}</p></div></div>
-<p class="app-desc">${esc(x.desc)}</p>
+${x === a.cyber ? "" : demoVideo(id, lang, esc) + "\n"}<p class="app-desc">${esc(x.desc)}</p>
 ${x.chips ? `<ul class="dl-chips">${x.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>\n` : ""}${extra}${blocks.map(([os, data]) => platformBlock(os, data, lang, `h${h + 1}`)).join("\n")}
 ${x.note ? `<p class="app-note">${esc(x.note)}</p>` : ""}
 <p class="app-links">${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join("")}</p>
@@ -297,7 +300,7 @@ ${body}
     <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
   </div>
 </footer>
-<script>
+${body.includes("data-demo=") ? '<script src="/demo-video.js" defer></script>\n' : ""}<script>
 (function(){var r=document.documentElement,t=document.getElementById('themeBtn'),n=document.getElementById('nav'),m=document.getElementById('menu');
 function ico(){t.textContent=r.classList.contains('dark')?'☀️':'🌙'}ico();
 t.onclick=function(){var d=r.classList.toggle('dark');ico();try{localStorage.setItem('nc_theme',d?'dark':'light')}catch(e){}};
@@ -394,6 +397,7 @@ function xterm(lang) {
   const enDict = Object.fromEntries(Object.entries(I18N.en).filter(([k]) => k.startsWith("dl_")));
   const body = `${trail(lang, [[u.home, b + "/"], ["NehraXterm"]])}
 <div class="tool-head"><img src="/apps/nehraxterm.webp" alt="NehraXterm logo" width="96" height="96"><div><h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p></div></div>
+${demoVideo("nehraxterm", lang, esc)}
 ${translate(inner, d).replaceAll('href="/nehraxterm-privacy.html"', `href="${b}/nehraxterm-privacy.html"`)}`;
   const js = between("/* ---- Downloads section", "applyLanguage(curLang);");
   const script = `<script type="application/json" id="downloads-json-data">${JSON.stringify(DL).replace(/</g, "\\u003c")}</script>
@@ -449,6 +453,7 @@ function pro(lang) {
 <div class="cp">
 <div>
 <div class="tool-head"><img src="/apps/nehraxterm-pro.webp" alt="" width="96" height="96"><div><h1>${esc(x.name)}</h1><p class="lead">${esc(x.tag)}</p></div></div>
+${demoVideo("nehraxterm-pro", lang, esc)}
 <h2>${esc(x.featH)}</h2>
 ${proFeats(lang)}
 <h2>${esc(x.cmpH)}</h2>
@@ -495,6 +500,6 @@ write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
   + urls.map(({ p, lang }) => `  <url><loc>${SITE}${base(lang)}${p}</loc>${["en", "hi"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${base(l)}${p}"/>`).join("")}</url>\n`).join("")
   + pdfs.map((f) => `  <url><loc>${SITE}/syllabus/${f}</loc></url>\n`).join("") + "</urlset>\n");
 // Only public files are copied. PHP files, private/ and config files never reach dist/.
-for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "downloads-pro.json", "downloads.json", "downloads-android.json", "downloads-ios.json", "downloads-cyber.json", "apps", "vendor", "v86", "syllabus", "reviews", "rpm"])
+for (const f of ["robots.txt", "_headers", "og-banner.jpg", "logo.png", "logo.webp", "vikas-nehra.png", "vikas-nehra.webp", "signature.png", "quiz-bank.js", "quiz-engine.js", "faq-data.js", "games.js", "back-to-top.js", "demo-video.js", "downloads-pro.json", "downloads.json", "downloads-android.json", "downloads-ios.json", "downloads-cyber.json", "apps", "vendor", "v86", "syllabus", "reviews", "rpm"])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
 console.log(`Built ${urls.length} pages into ${OUT}/`);

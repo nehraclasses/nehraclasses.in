@@ -96,6 +96,18 @@ html.dark .ins-tabs a[aria-current]{color:#070B34}
 .app-sec[hidden],.apps-jump[hidden]{display:none}
 .cmp-wrap{overflow-x:auto}.cmp-wrap td:not(:first-child),.cmp-wrap th:not(:first-child){width:27%}
 .ins-sec-h{display:flex;gap:14px;align-items:center;margin:0 0 18px}.ins-sec-h img{width:56px;height:56px}.ins-sec-h h2{margin:0;font:800 1.5rem/1.25 var(--display)}
+/* Small demo video beside a description, and its pop-up (tools/video.mjs, demo-video.js) */
+.demo-v{display:flex;gap:16px;align-items:center;max-width:520px;margin:18px 0;padding:8px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;background:var(--card)}
+.demo-v:hover{border-color:var(--green-d)}.demo-v:focus-visible{outline:3px solid var(--green-d);outline-offset:2px}
+.demo-v img{flex:0 1 230px;width:230px;min-width:0;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#070B34}
+.demo-v span{flex:1 1 130px;min-width:0;line-height:1.4}.demo-v b{display:block;font:700 1rem/1.35 var(--display)}.demo-v small{display:block;color:var(--muted);font-size:.88rem;margin:2px 0 8px}
+.demo-v i{display:inline-block;font:700 .84rem var(--body);background:var(--green-d);color:#fff;border-radius:7px;padding:6px 12px}html.dark .demo-v i{color:#070B34}
+@media(max-width:560px){.demo-v{gap:12px}.demo-v img{flex-basis:52%;width:52%}.demo-v small{margin-bottom:6px;font-size:.82rem}}
+.xt-card .demo-v{margin:18px 0 0}
+dialog.demo-dlg{width:min(1100px,calc(100% - 24px),calc((100vh - 110px)*16/9));max-width:none;overflow:hidden;background:#070B34}
+.demo-dlg iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px}.demo-bar a{color:#8CF07C;font-weight:600}
+.demo-bar .btn{background:#fff;color:#070B34;border-color:#fff}
 /* Demo videos on the Install page */
 .ins-video{max-width:860px;margin:0 0 28px}.ins-video h3{margin:0 0 10px}.ins-video p{margin:12px 0 0}.ins-video p a{color:var(--green-d);font-weight:600}
 .ins-play{display:block;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#070B34;border:1px solid var(--line)}

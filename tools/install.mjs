@@ -1,6 +1,8 @@
 // The page /install/ ("How to install NehraXterm Pro and NehraXterm", More > Install), English and Hindi.
 // Versions, file names, links and SHA-256 values come from downloads*.json, so a new release needs no change here.
 
+import { VIDEO } from "./video.mjs";
+
 // Set live to true when Partner Center shows "In the Store". The button and the "Coming soon" texts then change by themselves.
 export const MS_STORE = { id: "9PMV2C4MVP07", live: false };
 const STORE_URL = `https://apps.microsoft.com/detail/${MS_STORE.id}`;
@@ -18,12 +20,6 @@ const T = {
 
 // Set to true when the snap nehraxterm-pro is in the channel "stable"; until then the page does not mention it.
 export const PRO_SNAP = true;
-
-// Demo videos on YouTube. The picture is the thumbnail of the video, so a new thumbnail shows here by itself.
-const VIDEO = {
-  "nehraxterm-pro": { id: "reymkCBu_QE", title: "NehraXterm Pro: Complete Guide" },
-  nehraxterm: { id: "RM-unL3pU4c", title: "NehraXterm Full Guide: SSH, SFTP, RDP & Server Management in One App" },
-};
 
 export function installPage(lang, { pro, proDnf, pc, android, dnfPkg, esc }) {
   const t = T[lang], hi = lang === "hi", s = (en, h) => (hi ? h : en);
