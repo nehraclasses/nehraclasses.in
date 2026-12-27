@@ -19,6 +19,12 @@ const T = {
 // Set to true when the snap nehraxterm-pro is in the channel "stable"; until then the page does not mention it.
 export const PRO_SNAP = true;
 
+// Demo videos on YouTube. The picture is the thumbnail of the video, so a new thumbnail shows here by itself.
+const VIDEO = {
+  "nehraxterm-pro": { id: "reymkCBu_QE", title: "NehraXterm Pro: Complete Guide" },
+  nehraxterm: { id: "RM-unL3pU4c", title: "NehraXterm Full Guide: SSH, SFTP, RDP & Server Management in One App" },
+};
+
 export function installPage(lang, { pro, proDnf, pc, android, dnfPkg, esc }) {
   const t = T[lang], hi = lang === "hi", s = (en, h) => (hi ? h : en);
   const file = (data, type, not = /$^/) => {
@@ -161,8 +167,13 @@ ${trial}${updPro}
 ${faq([s(`“${N} is damaged and can't be opened”`, `“${N} is damaged and can't be opened” आ रहा है`), `${s("macOS shows this for apps that are not signed with an Apple certificate. If you downloaded the file from this website, run this and open the app again:", "जिन ऐप पर Apple का certificate नहीं होता, उन पर macOS यह दिखाता है। फ़ाइल इसी वेबसाइट से ली है, तो यह चलाकर ऐप दोबारा खोलें:")}${code(`xattr -cr "/Applications/${N}.app"`)}`])}`],
   ];
   const proVer = `<p class="ins-ver"><b>${t.ver}: ${esc(pro.tool.version)}</b>${pro.tool.released ? ` · ${t.rel}: ${day(pro.tool.released)}` : ""}</p>`;
+  // The player loads only after a click. Without JavaScript the picture is a link to YouTube.
+  const video = (id, name) => { const v = VIDEO[id], u = `https://youtu.be/${v.id}`; return `<div class="ins-video" id="${id}-video"><h3>${s(`Demo video: see what ${name} can do`, `डेमो वीडियो: देखें कि ${name} में क्या-क्या है`)}</h3>
+<a class="ins-play" href="${u}" target="_blank" rel="noopener" data-video="${v.id}" data-title="${esc(v.title)}" aria-label="${esc(s(`Play the video: ${v.title}`, `वीडियो चलाएँ: ${v.title}`))}"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" width="1280" height="720"${id === "nehraxterm-pro" ? "" : ' loading="lazy"'} decoding="async"></a>
+<p><button type="button" class="btn green sm ins-go" hidden>▶ ${s("Play the video", "वीडियो चलाएँ")}</button> <a href="${u}" target="_blank" rel="noopener">${s("Watch on YouTube", "YouTube पर देखें")}</a></p></div>`; };
   const block = (id, icon, name, list, ver) => `<section class="app-sec ins${id === "nehraxterm-pro" ? " pro" : ""}" id="${id}" style="padding-block:24px">
 <div class="ins-sec-h"><img src="/apps/${icon}.webp" alt="" width="56" height="56"><h2>${name}</h2></div>
+${video(id, name)}
 <nav class="ins-tabs" aria-label="${name}: ${t.nav}">${list.map(([i, n]) => `<a href="#${i}">${n}</a>`).join("")}</nav>
 ${list.map(([i, n, need, body]) => `<div class="ins-panel" id="${i}"><h2 class="ins-os">${n}</h2><p class="ins-need"><b>${t.need}:</b> ${need}</p>${ver(i)}${body}</div>`).join("\n")}
 </section>`;
@@ -173,6 +184,11 @@ ${block("nehraxterm", "nehraxterm", "NehraXterm", panels, version)}`;
   // Without JavaScript all guides are shown one below the other. The script turns them into tabs; every tab has its own link.
   const script = `<script>
 (function(){
+document.querySelectorAll('.ins-video').forEach(function(v){
+var a=v.querySelector('.ins-play'),go=v.querySelector('.ins-go');go.hidden=false;
+function play(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1&rel=0';f.title=a.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+var d=document.createElement('div');d.className='ins-play';d.appendChild(f);a.replaceWith(d);go.remove();f.focus()}
+a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();play()});go.addEventListener('click',play)});
 var u=navigator.userAgent,os=/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'macos':/Ubuntu/.test(u)?'ubuntu':/Fedora|Debian/.test(u)?'linux':/Linux/.test(u)?'ubuntu':'windows';
 document.querySelectorAll('.ins').forEach(function(box){
 var pro=box.id==='nehraxterm-pro',tabs=box.querySelectorAll('.ins-tabs a'),panels=box.querySelectorAll('.ins-panel');

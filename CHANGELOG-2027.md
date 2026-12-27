@@ -38,3 +38,4 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 - Downloads and Install show NehraXterm Pro first. Its versions come from `downloads-pro.json`, its DNF repository from `rpm/pro/`; both are written by the release of Pro.
 - Refund policy for courses, software and apps. Privacy policy and FAQ cover Pro.
 - The name is written NehraXterm everywhere.
+- Install page: a demo video each for NehraXterm Pro and NehraXterm. The player loads after a click on the thumbnail.
