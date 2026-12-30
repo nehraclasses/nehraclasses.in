@@ -48,6 +48,14 @@ export function meetupLine(lang, esc) {
   return m.date ? `<p class="mt-line" data-meetup-date="${m.date}"><b>${esc(T[lang].nextH)}: ${esc(day(m, lang))}, ${esc(pick(m, "city", lang))}</b></p>` : "";
 }
 
+// The list of cities, by state. The saved name is always the English one, so that both languages count together.
+function cities(m, lang, opt) {
+  const all = m.cities.flatMap((s) => s.list.map((c) => c[0]));
+  if (new Set(all).size !== all.length) throw new Error("meetup.json: a city is there twice");
+  const hi = lang === "hi" ? 1 : 0;
+  return m.cities.map(({ state, list }) => `<optgroup label="${state[hi]}">${opt(list.map((c) => [c[0], (!hi && c[2]) || c[hi]]))}</optgroup>`).join("");
+}
+
 export function meetupBody(lang, esc) {
   const t = T[lang], m = meetupData();
   const opt = (l) => l.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join("");
@@ -64,7 +72,7 @@ ${next}<section class="mt-box" id="mtSoon"${m.date ? " hidden" : ""}><h2>${esc(t
 <h2>${esc(t.form)}</h2>
 <label>${esc(t.name)}<input name="name" required maxlength="80" autocomplete="name"></label>
 <label>${esc(t.contact)}<input name="contact" required maxlength="120"></label>
-<label>${esc(t.city)}<select name="city" required><option value="">${esc(t.pick)}</option>${opt(m.cities.map(([e, h]) => [e, lang === "hi" ? h : e]))}<option value="other">${esc(t.other)}</option></select></label>
+<label>${esc(t.city)}<select name="city" required><option value="">${esc(t.pick)}</option>${cities(m, lang, opt)}<option value="other">${esc(t.other)}</option></select></label>
 <label id="mtOther" hidden>${esc(t.otherName)}<input name="other" maxlength="60" autocomplete="address-level2"></label>
 <div class="mt-two"><label>${esc(t.role)}<select name="role"><option value="">${esc(t.choose)}</option>${opt(t.roles)}</select></label><label>${esc(t.interest)}<select name="interest"><option value="">${esc(t.choose)}</option>${opt(t.interests)}</select></label></div>
 <label>${esc(t.msg)}<textarea name="msg" rows="3" maxlength="500"></textarea></label>
