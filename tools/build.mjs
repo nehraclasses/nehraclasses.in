@@ -47,6 +47,8 @@ const between = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i + a.l
 // ---------- HTML helpers ----------
 // Replaces the content of every element that has data-i18n="key" with the text for this language.
 function translate(html, dict) {
+  // data-i18n-ph: placeholder, data-i18n-al: aria-label
+  html = html.replace(/<[a-z][^>]*\bdata-i18n-(ph|al)="([^"]+)"[^>]*>/g, (tag, k, key) => dict[key] == null ? tag : tag.replace(k === "ph" ? /\splaceholder="[^"]*"/ : /\saria-label="[^"]*"/, () => ` ${k === "ph" ? "placeholder" : "aria-label"}="${esc(dict[key])}"`));
   const re = /<([a-z][a-z0-9]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>/g;
   let out = "", pos = 0, m;
   while ((m = re.exec(html))) {
@@ -221,7 +223,7 @@ function home(lang) {
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
+    h = h.replace(/href="\/(courses|tools|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -244,8 +246,14 @@ function home(lang) {
 const fonts = src.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
 function layout({ p, lang, title, desc, graph, body, script = "" }) {
   const u = UI[lang], b = base(lang), d = I18N[lang], other = lang === "hi" ? "" : "/hi";
-  const nav = [["/courses/", d.nav_courses], ["/#tools-hub", d.nav_tools], ["/nehraxterm/", d.nav_downloads], ["/#roadmap", d.nav_roadmap], ["/#about", d.nav_about], ["/#contact", d.nav_contact]];
-  const more = [["free-videos", d.sec_free], ["testimonials", d.nav_reviews], ["nc-dynamic-quiz", d.nav_quiz], ["nc-it-games", d.nav_games], ["community", d.nav_podcast], ["mission", d.nav_mission], ["founder", d.nav_founder], ["faq", d.nav_faq], ["refund", d.nav_refund], ["app-privacy", d.nav_privacy]];
+  const nav = [["/courses/", d.nav_courses], ["/#free-videos", d.nav_free], ["/#roadmap", d.nav_roadmap], ["/tools/", d.nav_tools], ["/nehraxterm/", d.nav_downloads], ["/#contact", d.nav_contact]];
+  // the same groups as in the menu of index.html
+  const more = [
+    [d.nav_g_comm, [["/#meetup", d.nav_meetup], ["/#community", d.nav_podcast], ["/#testimonials", d.nav_reviews]]],
+    [d.nav_g_prac, [["/#nc-dynamic-quiz", d.nav_quiz], ["/#nc-it-games", d.nav_games]]],
+    [d.nav_g_apps, [["/downloads/", d.nav_apps], ["/install/", d.nav_install]]],
+    [d.nav_g_about, [["/#about", d.nav_about], ["/#founder", d.nav_founder], ["/#mission", d.nav_mission], ["/#faq", d.nav_faq]]]];
+  const login = "https://web.nehraclasses.com/login?orgCode=ljeizx";
   const brand = `<a class="brand" href="${b}/"><picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Nehra Classes® logo" width="46" height="46"></picture><div class="brand-txt"><span>Nehra <b>Classes</b><sup>&reg;</sup></span><small>Igniting The Minds</small></div></a>`;
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -276,7 +284,7 @@ ${graph ? ld(graph) : ""}
 <header>
   <div class="wrap bar">
     ${brand}
-    <nav class="main" id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop"><a href="${b}/downloads/">${esc(d.nav_apps)}</a><a href="${b}/install/">${esc(d.nav_install)}</a>${more.map(([h, t]) => `<a href="${b}/#${h}">${esc(t)}</a>`).join("")}<a href="${b}${CYBER_PATH}.html">${esc(d.nav_cyber_privacy)}</a></div></details></nav>
+    <nav class="main" id="nav" aria-label="Main"><a class="btn green nav-login" href="${login}" target="_blank" rel="noopener">${esc(d.student_login)}</a>${nav.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}<details class="nav-more"><summary>${esc(d.nav_more)}</summary><div class="nav-drop">${more.map(([g, l]) => `<div><b>${esc(g)}</b>${l.map(([h, t]) => `<a href="${b}${h}">${esc(t)}</a>`).join("")}</div>`).join("")}</div></details></nav>
     <div class="hdr-tools">
       <a class="tool-btn" href="${other}${p || "/"}" hreflang="${lang === "hi" ? "en" : "hi"}" style="text-decoration:none">${lang === "hi" ? "EN" : "हिन्दी"}</a>
       <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
@@ -293,11 +301,13 @@ ${body}
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div>${brand}<p style="margin-top:14px;max-width:34ch">${esc(d.foot_desc)}</p></div>
-      <div><h4>${esc(d.nav_courses)}</h4><ul>${COURSES.map((c) => `<li><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></li>`).join("")}</ul></div>
-      <div><h4>${esc(d.nav_tools)}</h4><ul>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/pro/">NehraXterm Pro</a></li><li><a href="${b}/nehraxterm/">NehraXterm</a></li></ul></div>
-      <div><h4>${esc(d.nav_contact)}</h4><ul><li><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a></li><li><a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a></li><li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener">Telegram</a></li><li><a href="${b}/#refund">${esc(d.nav_refund)}</a></li><li><a href="${b}/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a></li></ul></div>
+      <div>${brand}<p class="foot-desc">${esc(d.foot_desc)}</p>
+        ${between("<!-- social-start -->", "<!-- social-end -->")}</div>
+      <details open><summary>${esc(d.nav_courses)}</summary><ul>${COURSES.map((c) => `<li><a href="${b}/courses/${c.slug}/">${esc(L(c, "t", lang))}</a></li>`).join("")}</ul></details>
+      <details open><summary>${esc(u.toolsApps)}</summary><ul><li><a href="${b}/tools/">${esc(u.allTools)}</a></li>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/pro/">NehraXterm Pro</a></li><li><a href="${b}/nehraxterm/">NehraXterm</a></li><li><a href="${b}/downloads/">${esc(d.nav_apps)}</a></li></ul></details>
     </div>
+    ${between("<!-- foot-js-start -->", "<!-- foot-js-end -->")}
+    <div class="foot-pol"><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a><a href="${b}/#refund">${esc(d.nav_refund)}</a><a href="${b}/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a><a href="${b}${CYBER_PATH}.html">${esc(d.nav_cyber_privacy)}</a></div>
     <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
   </div>
 </footer>
@@ -377,7 +387,7 @@ const shim = (lang, extra = "") => `var $=function(i){return document.getElement
 function tool(t, lang) {
   const u = UI[lang], b = base(lang), p = `/tools/${t.slug}/`, x = t[lang];
   const html = translate(panel(t.key), I18N[lang]).replace(/<h3[^>]*>[\s\S]*?<\/h3>\s*<p[^>]*>[\s\S]*?<\/p>/, "");
-  const body = `${trail(lang, [[u.home, b + "/"], [u.tools, b + "/#tools-hub"], [x.name]])}
+  const body = `${trail(lang, [[u.home, b + "/"], [u.tools, b + "/tools/"], [x.name]])}
 <h1>${esc(x.h1)}</h1><p class="lead">${esc(x.lead)}</p>
 <div class="tools-grid one">${html}</div>
 <div class="prose">${x.body}</div>
@@ -387,6 +397,20 @@ function tool(t, lang) {
   const script = `<script>\n(function(){\n${shim(lang)}\n${copyJs}\n${between(...t.js)}\n${t.init}\n})();\n</script>`;
   const graph = [{ "@type": "WebApplication", name: x.name, description: x.lead, url: SITE + b + p, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: 0, priceCurrency: "INR" } }, crumbs([[u.home, b + "/"], [x.name, b + p]])];
   page(p, lang, layout({ p, lang, title: x.title, desc: x.lead, graph, body, script }));
+}
+
+// ---------- all lab tools on one page (/tools/); on the home page the same tools are a pop-up ----------
+function toolsPage(lang) {
+  const u = UI[lang], d = I18N[lang], b = base(lang), p = "/tools/";
+  const html = translate(between("<!-- tools-start -->", "<!-- tools-end -->"), d);
+  const body = `${trail(lang, [[u.home, b + "/"], [u.tools]])}
+<h1>${esc(d.sec_tools)}</h1><p class="lead">${esc(d.tools_lead)}</p>
+<div id="tools-hub">${html}</div>
+<h2>${esc(u.ownPages)}</h2>
+<p class="links">${TOOLS.map((o) => `<a class="btn sm" href="${b}/tools/${o.slug}/">${esc(o[lang].name)}</a>`).join(" ")}</p>`;
+  const script = `<script>\n(function(){\n${shim(lang)}\n${between("/* ---------- IPv4 Subnetting", "/* ---------- Course Recommendation Wizard")}\n${between("/* ---------- Searchable Command", "/* ---------- Career Roadmap Data")}\n${between("/* ---------- Tools Hub Filter Tabs", "/* ---------- 6. Browser-Based")}\ncalcSubnet();renderCheats();calcPermissions();evalCron();\n})();\n</script>`;
+  const graph = [{ "@type": "CollectionPage", name: d.sec_tools, description: d.tools_lead, url: SITE + b + p, hasPart: TOOLS.map((t) => ({ "@type": "WebApplication", name: t[lang].name, url: `${SITE}${b}/tools/${t.slug}/`, applicationCategory: "EducationalApplication", operatingSystem: "Any" })) }, crumbs([[u.home, b + "/"], [u.tools, b + p]])];
+  page(p, lang, layout({ p, lang, title: u.toolsTitle, desc: d.tools_lead, graph, body, script }));
 }
 
 // ---------- NehraXterm ----------
@@ -484,6 +508,7 @@ for (const lang of ["en", "hi"]) {
   home(lang);
   courseIndex(lang);
   COURSES.forEach((c) => course(c, lang));
+  toolsPage(lang);
   TOOLS.forEach((t) => tool(t, lang));
   xterm(lang);
   pro(lang);

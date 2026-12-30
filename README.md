@@ -38,7 +38,9 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | Demo videos of NehraXterm and NehraXterm Pro | YouTube ids in `tools/video.mjs`. They show on the home page, Downloads, Install, `/nehraxterm/` and `/pro/`; `demo-video.js` plays them |
 | Install page `/install/` (More > Install) | `tools/install.mjs` (English and Hindi). When the app is live in the Microsoft Store, set `MS_STORE.live` to `true` there |
 | Install guides | `partials/xterm-guides.html` |
+| Lab tools (pop-up on the home page and page `/tools/`) | `index.html`: between `tools-start` and `tools-end`. The build makes `/tools/` from the same part |
 | Tool pages and page titles | `tools/pages.mjs` |
+| Menu and footer | `index.html` for the home page and `layout` in `tools/build.mjs` for all other pages. Change both |
 | Styles of the inner pages | `partials/inner.css` |
 
 Course pages, the Hindi site, the sitemap and structured data are created from these files.

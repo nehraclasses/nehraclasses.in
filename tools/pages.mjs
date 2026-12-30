@@ -2,14 +2,14 @@
 export const UI = {
   en: {
     home: "Home", courses: "Courses", tools: "Lab Tools", learn: "What you will learn", format: "Format", level: "Level", trainer: "Trainer",
-    pdf: "Download syllabus (PDF)", ask: "Ask on WhatsApp", related: "Related courses", details: "Syllabus and details", moreTools: "More free tools",
+    pdf: "Download syllabus (PDF)", ask: "Ask on WhatsApp", related: "Related courses", details: "Syllabus and details", moreTools: "More free tools", toolsApps: "Tools and apps", allTools: "All lab tools", ownPages: "Tools with a page of their own", toolsTitle: "Free Linux, Networking and DevOps Tools | Nehra Classes",
     coursesH: "Linux, Cloud and DevOps courses", coursesTitle: "Linux, AWS, Docker, Kubernetes and DevOps Courses | Nehra Classes",
     coursesLead: "Nine practical courses by Vikas Nehra in Hindi and English: networking, Linux, Ansible, AWS, containers, Kubernetes and Git. Open a course for its full syllabus.",
     xtermH: "NehraXterm: free SSH, SFTP and RDP tool", xtermTitle: "NehraXterm Download: Free SSH, SFTP and RDP Client | Nehra Classes",
   },
   hi: {
     home: "होम", courses: "कोर्सेज", tools: "लैब टूल्स", learn: "आप क्या सीखेंगे", format: "प्रारूप", level: "स्तर", trainer: "ट्रेनर",
-    pdf: "सिलेबस डाउनलोड करें (PDF)", ask: "WhatsApp पर पूछें", related: "मिलते-जुलते कोर्स", details: "सिलेबस और विवरण", moreTools: "और फ्री टूल्स",
+    pdf: "सिलेबस डाउनलोड करें (PDF)", ask: "WhatsApp पर पूछें", related: "मिलते-जुलते कोर्स", details: "सिलेबस और विवरण", moreTools: "और फ्री टूल्स", toolsApps: "टूल्स और ऐप्स", allTools: "सभी लैब टूल्स", ownPages: "अलग पेज वाले टूल्स", toolsTitle: "फ्री Linux, नेटवर्किंग और DevOps टूल्स | Nehra Classes",
     coursesH: "Linux, क्लाउड और DevOps कोर्स", coursesTitle: "Linux, AWS, Docker, Kubernetes और DevOps कोर्स हिन्दी में | Nehra Classes",
     coursesLead: "विकास नेहरा के नौ प्रैक्टिकल कोर्स, हिन्दी और अंग्रेज़ी में: नेटवर्किंग, Linux, Ansible, AWS, कंटेनर, Kubernetes और Git। पूरा सिलेबस देखने के लिए कोर्स खोलें।",
     xtermH: "NehraXterm: फ्री SSH, SFTP और RDP टूल", xtermTitle: "NehraXterm डाउनलोड: फ्री SSH, SFTP और RDP टूल | Nehra Classes",

@@ -136,9 +136,11 @@ nav.main .nav-more summary{display:block;padding:0;margin:0;font:inherit;list-st
 nav.main .nav-more summary::after{content:"";float:none;display:inline-block;box-sizing:border-box;font-size:1em;width:.42em;height:.42em;margin:0 0 .18em .45em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
 nav.main .nav-more[open] summary::after{content:"";transform:translateY(.22em) rotate(-135deg)}
 .nav-more summary:hover,.nav-more[open] summary{color:var(--green-d)}
-.nav-drop{position:absolute;right:0;top:calc(100% + 14px);min-width:220px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 18px 40px -16px rgba(7,11,52,.45)}
+.nav-drop{position:absolute;right:0;top:calc(100% + 14px);width:430px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 18px 40px -16px rgba(7,11,52,.45)}
 nav.main .nav-drop a{display:block;padding:9px 12px;border-radius:8px}
 .nav-drop a:hover{background:var(--tint)}
+.nav-drop b{display:block;padding:8px 12px 4px;font:700 .74rem var(--mono);letter-spacing:.04em;color:var(--green-d)}
+nav.main .nav-login{display:none}
 .hdr-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .tool-btn{background:var(--tint);border:1.5px solid var(--line);color:var(--navy);border-radius:8px;padding:6px 9px;font:700 .75rem var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
 .tool-btn:hover{border-color:var(--green);color:var(--green-d)}
@@ -318,6 +320,11 @@ html.dark .ai-fab{background:#0F165C;color:#F8FAFC}
 .calc-res{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:14px;font:500 .85rem var(--mono);display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
 .calc-res div span{display:block;font-size:.74rem;color:var(--muted)}
 .calc-res div b{color:var(--navy);font-size:.92rem}
+.wiz-box p{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.wiz-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.wiz-box .wiz-out p{color:inherit}
+.wiz-out .btn{white-space:normal}
+@media (max-width:760px){.wiz-cols{grid-template-columns:minmax(0,1fr)}}
 .wiz-step{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:14px}
 .wiz-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .wiz-opts button{padding:7px 13px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);color:var(--navy);font:600 .85rem var(--body);cursor:pointer}
@@ -403,6 +410,22 @@ dialog::backdrop{background:rgba(11,17,80,.72)}
 .x{float:right;background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--navy)}
 
 dialog.policy-dlg{max-width:780px}
+/* Lab tools: title and buttons stay in place, the tools scroll between them */
+html:has(#toolsDlg[open]){overflow:hidden}
+dialog.tools-dlg{max-width:1160px;height:88vh;height:88dvh;overflow:hidden}
+.tools-dlg .dlg{display:flex;flex-direction:column;height:100%;max-height:none;padding:0;overflow:hidden}
+.tools-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.tools-head h2{font-size:1.35rem;margin:0}
+.tools-head .x{float:none;flex-shrink:0;width:42px;height:42px;margin:-6px -10px -6px 0}
+.tools-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 24px 26px;background:var(--tint)}
+.tools-body .lead{margin:0;font-size:.97rem}
+.tools-foot{display:flex;flex-wrap:wrap;gap:10px;padding:12px 24px;border-top:1px solid var(--line)}
+@media (max-width:760px){
+ dialog.tools-dlg,dialog.tools-dlg[open]{width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0}
+ .tools-head{padding:12px 16px}.tools-head h2{font-size:1.12rem}
+ .tools-body{padding:14px 12px 22px}.tools-body .tool-panel,.tools-body .cheat-box{padding:16px}
+ .tools-foot{padding:10px 12px}.tools-foot .btn{flex:1;padding:10px 8px;font-size:.88rem;white-space:normal}
+}
 .pol-list{display:grid;gap:14px;margin:18px 0}
 .pol-item{background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:14px 18px}
 .pol-item h4,.inner .pol-item h2{margin:0 0 6px;font:700 1rem var(--display);color:var(--navy)}
@@ -495,15 +518,24 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(30,154,16,.35);bo
 .soc a{font-size:.92rem;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--green)}
 
 /* Footer */
-footer{background:#0B1150;color:#C9CEF5;padding:54px 0 26px;font-size:.93rem}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
-footer h4{color:#fff;font:700 1rem var(--display);margin:0 0 14px;letter-spacing:.01em}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-footer ul a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;transition:color .15s,transform .15s}
-footer ul a svg{width:16px;height:16px;color:#8CF07C;flex-shrink:0;transition:transform .15s,color .15s}
-footer ul a:hover{color:#8CF07C;text-decoration:underline;transform:translateX(2px)}
-footer ul a:hover svg{color:#fff;transform:scale(1.1)}
-footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{background:#0B1150;color:#C9CEF5;padding:40px 0 22px;font-size:.93rem}
+footer .cols{display:grid;grid-template-columns:1.15fr 1.15fr 1fr;gap:34px 48px;align-items:start}
+footer summary{list-style:none;color:#fff;font:700 1rem var(--display);margin:0 0 12px;letter-spacing:.01em;cursor:default}
+footer summary::-webkit-details-marker{display:none}
+footer details{border:0;padding:0;margin:0}
+footer details summary::after,footer details[open] summary::after{content:none}
+footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+footer ul a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;transition:color .15s}
+footer ul a svg{width:16px;height:16px;color:#8CF07C;flex-shrink:0}
+footer ul a:hover{color:#8CF07C;text-decoration:underline}
+.foot-desc{margin:12px 0 0;max-width:44ch}
+.foot-soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;max-width:232px}
+.foot-soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#141C74;color:#8CF07C;transition:background .15s,color .15s}
+.foot-soc a:hover{background:var(--green);color:#fff}
+.foot-soc svg{width:19px;height:19px}
+.foot-pol{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:26px;font-size:.88rem}
+.foot-pol a{text-underline-offset:3px}
+footer .copy{margin-top:16px;padding-top:16px;border-top:1px solid #2A3290;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .vc-badge{display:inline-flex;align-items:center;gap:7px;background:#121A6E;border:1px solid #3B46B8;color:#E2E8F0;padding:4px 12px;border-radius:999px;font:500 .82rem var(--mono)}
 .vc-badge i{width:8px;height:8px;border-radius:50%;background:#6BEA58;display:inline-block;box-shadow:0 0 8px #6BEA58}
 .vc-badge[hidden]{display:none}
@@ -514,8 +546,10 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
  nav.main{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:6px max(20px,calc((100% - 1160px)/2)) 14px;max-height:calc(100vh - 74px);overflow-y:auto}
  nav.main.open{display:flex}
  nav.main a,nav.main .nav-more summary{padding:11px 0;border-bottom:1px solid var(--line)}
- .nav-drop{position:static;min-width:0;background:none;border:0;border-radius:0;box-shadow:none;padding:0 0 0 18px}
- nav.main .nav-drop a{padding:11px 0;border-radius:0}
+ .nav-drop{position:static;width:auto;gap:14px 18px;background:none;border:0;border-radius:0;box-shadow:none;padding:12px 0 6px}
+ .nav-drop b{padding:0 0 2px}
+ nav.main .nav-drop a{padding:10px 0;border-radius:0;white-space:normal}
+ body:has(nav.main.open) :is(.wa,.ai-fab,#nc-back-to-top){visibility:hidden}
 }
 @media (max-width:1040px){
  section{padding:56px 0}
@@ -524,12 +558,14 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
  .road-steps,.four,.about-stats{grid-template-columns:1fr 1fr;gap:18px}
  .four>div{padding:0;border:0}
  footer .cols{grid-template-columns:1fr 1fr}
+ footer .cols>div{grid-column:1/-1}
  .founder img{max-width:320px}
  .bar>.btn{display:none}
+ nav.main a.nav-login{display:flex;margin:10px 0 6px;padding:11px 20px;color:#fff;border:2px solid var(--green)}
+ nav.main a.nav-login:hover{color:#fff}
 }
 @media (max-width:540px){
  .road-steps,.four,.facts,.about-stats,.calc-res{grid-template-columns:1fr}
- footer .cols{grid-template-columns:1fr}
  .hero-founder{flex-direction:column;align-items:flex-start;text-align:left}
  .term-top .t-hint{display:none}
 }
@@ -541,8 +577,18 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
 @media (max-width:540px){.tools-grid .btn{white-space:normal;text-align:center}}
 @media (max-width:400px){.bar{gap:6px}.brand img{width:36px;height:36px}.brand-txt span{font-size:.98rem}.brand-txt small{font-size:.66rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:760px){
+ footer .cols{grid-template-columns:minmax(0,1fr);gap:0}
+ footer .cols>div{padding-bottom:20px}
+ footer details{border-top:1px solid #2A3290}
+ footer summary{display:flex;justify-content:space-between;align-items:center;margin:0;padding:13px 0;cursor:pointer}
+ footer details summary::after{content:"";width:8px;height:8px;margin-right:4px;border:solid #8CF07C;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+ footer details[open] summary::after{content:"";transform:translateY(2px) rotate(-135deg)}
+ footer details ul{padding:2px 0 16px;gap:12px 14px}
+ .foot-pol{margin-top:0;padding-top:16px;border-top:1px solid #2A3290;flex-direction:column}
+}
 @media print{
-  header,.wa,.term,.chips,.pills,#tools-hub,#contact,footer{display:none !important}
+  header,.wa,.term,.chips,.pills,#contact,footer{display:none !important}
   dialog[open]{position:static;box-shadow:none;max-width:100%}
 }
 </style>
@@ -558,28 +604,31 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
       </div>
     </a>
     <nav class="main" id="nav" aria-label="Main">
+      <a class="btn green nav-login" href="https://web.nehraclasses.com/login?orgCode=ljeizx" target="_blank" rel="noopener" data-i18n="student_login">Student login</a>
       <a href="#courses" data-i18n="nav_courses">Courses</a>
-      <a href="#tools-hub" data-i18n="nav_tools">Lab Tools</a>
-      <a href="#nehraxterm" data-i18n="nav_downloads">NehraXterm</a>
+      <a href="#free-videos" data-i18n="nav_free">Free Classes</a>
       <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
-      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="/tools/" data-open-tools data-i18n="nav_tools">Lab Tools</a>
+      <a href="#nehraxterm" data-i18n="nav_downloads">NehraXterm</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
       <details class="nav-more">
         <summary data-i18n="nav_more">More</summary>
         <div class="nav-drop">
-          <a href="/downloads/" data-open-downloads data-i18n="nav_apps">Downloads</a>
-          <a href="/install/" data-i18n="nav_install">Install</a>
-          <a href="#free-videos" data-i18n="sec_free">Free video classes</a>
-          <a href="#testimonials" data-i18n="nav_reviews">Testimonials</a>
-          <a href="#nc-dynamic-quiz" data-i18n="nav_quiz">IT Quiz</a>
-          <a href="#nc-it-games" data-i18n="nav_games">Games</a>
-          <a href="#community" data-i18n="nav_podcast">Podcast &amp; Interviews</a>
-          <a href="#mission" data-i18n="nav_mission">Mission &amp; Vision</a>
-          <a href="#founder" data-i18n="nav_founder">Founder</a>
-          <a href="#faq" data-i18n="nav_faq">FAQs</a>
-          <a href="#refund" data-open-policy data-i18n="nav_refund">Refund policy</a>
-          <a href="/nehraxterm-privacy.html" data-open-privacy data-i18n="nav_privacy">NehraXterm and Pro privacy policy</a>
-          <a href="/cybersafety-privacy.html" data-open-cyber-privacy data-i18n="nav_cyber_privacy">Cyber Safety Challenge privacy policy</a>
+          <div><b data-i18n="nav_g_comm">Community</b>
+            <a href="#meetup" data-i18n="nav_meetup">Meetup</a>
+            <a href="#community" data-i18n="nav_podcast">Podcast &amp; Interviews</a>
+            <a href="#testimonials" data-i18n="nav_reviews">Testimonials</a></div>
+          <div><b data-i18n="nav_g_prac">Practice</b>
+            <a href="#nc-dynamic-quiz" data-i18n="nav_quiz">IT Quiz</a>
+            <a href="#nc-it-games" data-i18n="nav_games">Games</a></div>
+          <div><b data-i18n="nav_g_apps">Apps</b>
+            <a href="/downloads/" data-open-downloads data-i18n="nav_apps">Downloads</a>
+            <a href="/install/" data-i18n="nav_install">Install</a></div>
+          <div><b data-i18n="nav_g_about">About us</b>
+            <a href="#about" data-i18n="nav_about">About</a>
+            <a href="#founder" data-i18n="nav_founder">Founder</a>
+            <a href="#mission" data-i18n="nav_mission">Mission &amp; Vision</a>
+            <a href="#faq" data-i18n="nav_faq">FAQs</a></div>
         </div>
       </details>
     </nav>
@@ -703,6 +752,47 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
   </div>
 </section>
 
+<!-- Career roadmap, and the wizard that recommends a course -->
+<section id="roadmap" class="alt">
+  <div class="wrap">
+    <h2 data-i18n="sec_roadmap">Choose your career roadmap</h2>
+    <p class="lead" data-i18n="roadmap_lead">Not sure where to start? Select your target IT role below to see the recommended sequence of Nehra Classes® courses.</p>
+    <div class="pills" id="roadPills" role="group" aria-label="Select career path">
+      <button type="button" data-road="sysadmin" aria-pressed="true" data-i18n="r_sysadmin">System Architect &amp; Linux Admin</button>
+      <button type="button" data-road="devops" aria-pressed="false" data-i18n="r_devops">DevOps Engineer</button>
+      <button type="button" data-road="sre" aria-pressed="false" data-i18n="r_sre">Site Reliability Engineer (SRE)</button>
+    </div>
+    <div class="road-box">
+      <h3 id="roadTitle">Path 1: System Architect &amp; Linux Administrator</h3>
+      <p id="roadDesc" style="color:var(--muted);margin:6px 0 0;font-size:.95rem">Build deep enterprise server, networking, and security mastery from the ground up.</p>
+      <div class="road-steps" id="roadSteps"></div>
+    </div>
+    <div class="road-box wiz-box">
+      <h3 data-i18n="wiz_h">Course Recommendation Wizard</h3>
+      <p data-i18n="wiz_p">Select your current experience level and target career goal to get a personalized learning recommendation.</p>
+      <div class="wiz-cols">
+        <div class="wiz-step">
+          <strong style="font-size:.86rem" data-i18n="wiz_q1">1. Your Current Experience:</strong>
+          <div class="wiz-opts" id="wizExp">
+            <button type="button" data-val="beginner" class="active" data-i18n="wiz_b1">Beginner / Student</button>
+            <button type="button" data-val="sysadmin" data-i18n="wiz_b2">Know Basic Linux</button>
+            <button type="button" data-val="cloud" data-i18n="wiz_b3">IT / Cloud Engineer</button>
+          </div>
+        </div>
+        <div class="wiz-step">
+          <strong style="font-size:.86rem" data-i18n="wiz_q2">2. Target Career Goal:</strong>
+          <div class="wiz-opts" id="wizGoal">
+            <button type="button" data-val="linux" class="active" data-i18n="wiz_g1">Linux &amp; Server Admin</button>
+            <button type="button" data-val="devops" data-i18n="wiz_g2">DevOps &amp; Containers</button>
+            <button type="button" data-val="cloud" data-i18n="wiz_g3">Cloud Architect (AWS)</button>
+          </div>
+        </div>
+      </div>
+      <div class="wiz-out" id="wizResult" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <!-- Free playlists on YouTube. The list is "var FREE" below. -->
 <section id="free-videos">
   <div class="wrap">
@@ -722,211 +812,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid #2A3290;displ
   </div>
 </section>
 
-<section id="roadmap">
-  <div class="wrap">
-    <h2 data-i18n="sec_roadmap">Choose your career roadmap</h2>
-    <p class="lead" data-i18n="roadmap_lead">Not sure where to start? Select your target IT role below to see the recommended sequence of Nehra Classes® courses.</p>
-    <div class="pills" id="roadPills" role="group" aria-label="Select career path">
-      <button type="button" data-road="sysadmin" aria-pressed="true" data-i18n="r_sysadmin">System Architect &amp; Linux Admin</button>
-      <button type="button" data-road="devops" aria-pressed="false" data-i18n="r_devops">DevOps Engineer</button>
-      <button type="button" data-road="sre" aria-pressed="false" data-i18n="r_sre">Site Reliability Engineer (SRE)</button>
-    </div>
-    <div class="road-box">
-      <h3 id="roadTitle">Path 1: System Architect &amp; Linux Administrator</h3>
-      <p id="roadDesc" style="color:var(--muted);margin:6px 0 0;font-size:.95rem">Build deep enterprise server, networking, and security mastery from the ground up.</p>
-      <div class="road-steps" id="roadSteps"></div>
-    </div>
-  </div>
-</section>
-
-<!-- Interactive Student Lab Tools Hub (All 9 DevOps, Linux, Networking & YouTube Tools) -->
-<section id="tools-hub" class="alt">
-  <div class="wrap">
-    <h2 data-i18n="sec_tools">Interactive Lab Tools, Validators &amp; Video Index</h2>
-    <p class="lead" data-i18n="tools_lead">Practice subnetting, Linux permissions &amp; umask, Cron schedules, YAML/Dockerfile/K8s linting, Git branching, and search YouTube videos + command notes.</p>
-
-    <div class="tool-tabs" id="toolTabs" role="group" aria-label="Filter lab tools">
-      <button type="button" data-ttab="all" aria-pressed="false" data-i18n="tt_all">All Tools (9)</button>
-      <button type="button" data-ttab="linux" aria-pressed="true" data-i18n="tt_linux">Linux &amp; Permissions</button>
-      <button type="button" data-ttab="devops" aria-pressed="false" data-i18n="tt_devops">DevOps &amp; Validators</button>
-      <button type="button" data-ttab="git" aria-pressed="false" data-i18n="tt_git">Git Visualizer</button>
-      <button type="button" data-ttab="yt" aria-pressed="false" data-i18n="tt_yt">YouTube &amp; Notes Index</button>
-    </div>
-
-    <div class="tools-grid" id="toolsGrid">
-      <!-- 1. Linux chmod, chown & umask Permission Calculator -->
-      <div class="tool-panel" data-tcat="linux">
-        <h3 data-i18n="perm_h">Linux chmod, chown &amp; umask Calculator</h3>
-        <p data-i18n="perm_p">Toggle Read, Write, Execute and Special bits to generate octal/symbolic permissions and simulate default file/directory creation with umask.</p>
-        <table class="perm-table" aria-label="Linux permissions matrix">
-          <thead>
-            <tr><th data-i18n="perm_role">Role</th><th>Read (4)</th><th>Write (2)</th><th>Exec (1)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td data-i18n="perm_u">Owner (u)</td><td><input type="checkbox" id="pu_r" checked></td><td><input type="checkbox" id="pu_w" checked></td><td><input type="checkbox" id="pu_x" checked></td></tr>
-            <tr><td data-i18n="perm_g">Group (g)</td><td><input type="checkbox" id="pg_r" checked></td><td><input type="checkbox" id="pg_w"></td><td><input type="checkbox" id="pg_x" checked></td></tr>
-            <tr><td data-i18n="perm_o">Others (o)</td><td><input type="checkbox" id="po_r" checked></td><td><input type="checkbox" id="po_w"></td><td><input type="checkbox" id="po_x" checked></td></tr>
-          </tbody>
-        </table>
-        <div class="spec-row">
-          <label><input type="checkbox" id="ps_suid"> SUID (4)</label>
-          <label><input type="checkbox" id="ps_sgid"> SGID (2)</label>
-          <label><input type="checkbox" id="ps_sticky"> Sticky Bit (1)</label>
-        </div>
-        <div class="calc-res" id="permSummary"></div>
-        <div class="umask-box">
-          <label style="font-weight:700">umask: <input type="text" id="umaskInput" value="0022" maxlength="4" style="padding:5px 8px;margin-top:3px;font-family:var(--mono)" aria-label="umask value"></label>
-          <div id="umaskOut" style="line-height:1.45"></div>
-        </div>
-        <div class="calc-row">
-          <input type="text" id="chownUser" value="student" placeholder="user" style="min-width:90px" aria-label="Owner username">
-          <input type="text" id="chownGroup" value="devops" placeholder="group" style="min-width:90px" aria-label="Group name">
-          <input type="text" id="permTarget" value="/var/www/html" placeholder="/path" style="min-width:120px" aria-label="Target path">
-        </div>
-        <div class="cmd-out-line"><code id="chmodCmdOut">chmod 0755 /var/www/html</code><button type="button" class="copy-btn" data-copy-el="chmodCmdOut">Copy</button></div>
-        <div class="cmd-out-line"><code id="chownCmdOut">chown -R student:devops /var/www/html</code><button type="button" class="copy-btn" data-copy-el="chownCmdOut">Copy</button></div>
-      </div>
-
-      <!-- 2. IPv4 Subnetting & CIDR Calculator -->
-      <div class="tool-panel" data-tcat="linux">
-        <h3 data-i18n="sub_h">IPv4 Subnetting &amp; CIDR Calculator</h3>
-        <p data-i18n="sub_p">Enter an IPv4 address with CIDR prefix (e.g. 192.168.10.25/26) to calculate Network ID, Broadcast, Subnet Mask, and Usable Hosts.</p>
-        <div class="calc-row">
-          <input type="text" id="cidrInput" value="192.168.10.25/26" placeholder="192.168.1.10/24" aria-label="IPv4 CIDR input">
-          <button type="button" class="btn green sm" id="calcSubnetBtn" data-i18n="btn_calc">Calculate</button>
-        </div>
-        <div class="calc-res" id="subnetOut"></div>
-      </div>
-
-      <!-- 3. Crontab Guru Style Schedule Generator -->
-      <div class="tool-panel" data-tcat="linux devops">
-        <h3 data-i18n="cron_h">Crontab Schedule Generator &amp; Explainer</h3>
-        <p data-i18n="cron_p">Enter a 5-field cron expression (Minute Hour Day Month Weekday) or pick a preset to see the human-readable schedule and upcoming run times.</p>
-        <div class="calc-row">
-          <input type="text" id="cronInput" value="*/15 9-18 * * 1-5" placeholder="* * * * *" aria-label="Cron expression">
-          <button type="button" class="btn green sm" id="cronEvalBtn" data-i18n="btn_explain">Explain</button>
-        </div>
-        <div class="cron-presets" id="cronPresets">
-          <button type="button" data-cron="*/5 * * * *">Every 5m</button>
-          <button type="button" data-cron="0 * * * *">Hourly</button>
-          <button type="button" data-cron="30 21 * * 1,3,5">Live Class (9:30 PM)</button>
-          <button type="button" data-cron="0 2 * * 0">Weekly Backup</button>
-          <button type="button" data-cron="0 0 1 * *">Monthly 1st</button>
-        </div>
-        <div class="cron-human" id="cronHuman"></div>
-        <div class="cron-next" id="cronNext"></div>
-        <div class="cmd-out-line"><code id="cronCmdOut">*/15 9-18 * * 1-5 /usr/local/bin/backup.sh</code><button type="button" class="copy-btn" data-copy-el="cronCmdOut">Copy</button></div>
-      </div>
-
-      <!-- 4. YAML / Dockerfile / Kubernetes Manifest Linter -->
-      <div class="tool-panel" data-tcat="devops">
-        <h3 data-i18n="lint_h">YAML, Dockerfile &amp; Kubernetes Manifest Linter</h3>
-        <p data-i18n="lint_p">Paste your YAML playbook, Dockerfile, or Kubernetes manifest to catch tab indentation errors, missing keys, or syntax issues instantly in your browser.</p>
-        <div class="calc-row">
-          <select id="lintType" aria-label="Select file type" style="max-width:210px">
-            <option value="k8s">Kubernetes Manifest (YAML)</option>
-            <option value="yaml">General / Ansible YAML</option>
-            <option value="docker">Dockerfile</option>
-          </select>
-          <button type="button" class="btn green sm" id="lintRunBtn" data-i18n="btn_validate">Validate Syntax</button>
-          <button type="button" class="btn xs" id="lintSampleBtn" data-i18n="btn_sample">Load Sample</button>
-        </div>
-        <textarea id="lintInput" class="linter-area" spellcheck="false" aria-label="Code to validate">apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nehra-web
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: web
-  template:
-    metadata:
-      labels:
-        app: web
-    spec:
-      containers:
-        - name: web
-          image: nginx:1.27</textarea>
-        <div id="lintOut" class="lint-res ok">Ready to validate. Click "Validate Syntax".</div>
-      </div>
-
-      <!-- 5. Interactive Git Branching Visualizer -->
-      <div class="tool-panel full-span" data-tcat="git devops">
-        <h3 data-i18n="gitv_h">Interactive Git Branching Visualizer (merge, rebase, cherry-pick, reset)</h3>
-        <p data-i18n="gitv_p">Experiment with Git commits across main and feature branches to visually understand how merge, rebase, cherry-pick, and reset --hard reshape commit history.</p>
-        <div class="git-controls" id="gitControls">
-          <button type="button" class="btn green xs" data-gact="commit-main">git commit (main)</button>
-          <button type="button" class="btn green xs" data-gact="commit-feat">git commit (feature)</button>
-          <button type="button" class="btn xs" data-gact="merge">git merge feature</button>
-          <button type="button" class="btn xs" data-gact="rebase">git rebase main</button>
-          <button type="button" class="btn xs" data-gact="cherry">git cherry-pick</button>
-          <button type="button" class="btn xs" data-gact="reset">git reset --hard HEAD~1</button>
-          <button type="button" class="btn xs" data-gact="init">Reset Graph</button>
-        </div>
-        <div class="git-svg-wrap">
-          <svg id="gitSvg" width="100%" height="165" viewBox="0 0 820 165" role="img" aria-label="Git commit graph visualization"></svg>
-        </div>
-        <div class="git-log-bar" id="gitStatusBar">HEAD -> feature | Run any Git action above to see live commit graph updates.</div>
-      </div>
-
-      <!-- 6. Course Recommendation Wizard -->
-      <div class="tool-panel" data-tcat="linux devops">
-        <h3 data-i18n="wiz_h">Course Recommendation Wizard</h3>
-        <p data-i18n="wiz_p">Select your current experience level and target career goal to get a personalized learning recommendation.</p>
-        <div class="wiz-step">
-          <strong style="font-size:.86rem" data-i18n="wiz_q1">1. Your Current Experience:</strong>
-          <div class="wiz-opts" id="wizExp">
-            <button type="button" data-val="beginner" class="active" data-i18n="wiz_b1">Beginner / Student</button>
-            <button type="button" data-val="sysadmin" data-i18n="wiz_b2">Know Basic Linux</button>
-            <button type="button" data-val="cloud" data-i18n="wiz_b3">IT / Cloud Engineer</button>
-          </div>
-        </div>
-        <div class="wiz-step">
-          <strong style="font-size:.86rem" data-i18n="wiz_q2">2. Target Career Goal:</strong>
-          <div class="wiz-opts" id="wizGoal">
-            <button type="button" data-val="linux" class="active" data-i18n="wiz_g1">Linux &amp; Server Admin</button>
-            <button type="button" data-val="devops" data-i18n="wiz_g2">DevOps &amp; Containers</button>
-            <button type="button" data-val="cloud" data-i18n="wiz_g3">Cloud Architect (AWS)</button>
-          </div>
-        </div>
-        <div class="wiz-out" id="wizResult"></div>
-      </div>
-
-      <!-- 7. YouTube Video & Notes Search Index -->
-      <div class="tool-panel" data-tcat="yt">
-        <h3 data-i18n="ytidx_h">YouTube Video &amp; Command Notes Index</h3>
-        <p data-i18n="ytidx_p">Search any Linux, Networking, Cloud, or DevOps topic (e.g. SELinux, LVM, Subnetting, Ansible, Docker, K8s) to jump straight to the YouTube playlist and lab commands.</p>
-        <div class="calc-row">
-          <input type="search" id="ytIdxSearch" placeholder="Search topic: SELinux, LVM, OSPF, Vault, Podman, Ingress..." aria-label="Search YouTube topics and notes">
-          <select id="ytIdxCat" style="max-width:170px" aria-label="Filter video topic category">
-            <option value="all">All Topics</option>
-            <option value="Linux">Enterprise Linux</option>
-            <option value="Networking">Networking</option>
-            <option value="DevOps">Ansible &amp; Git</option>
-            <option value="Containers">Docker, Podman &amp; K8s</option>
-            <option value="Cloud">AWS Cloud</option>
-          </select>
-        </div>
-        <div class="yt-idx-grid" id="ytIdxGrid" style="grid-template-columns:1fr"></div>
-      </div>
-    </div>
-
-    <!-- 8. Searchable Command Cheat-Sheet -->
-    <div class="cheat-box" data-tcat="linux devops">
-      <div class="cheat-head">
-        <div>
-          <h3 style="font-size:1.25rem" data-i18n="cheat_h">Quick Command Cheat-Sheet (Linux, Git, Docker, Ansible &amp; K8s)</h3>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:.9rem" data-i18n="cheat_p">Search any command or topic and click Copy to use it in your lab.</p>
-        </div>
-        <input type="search" id="cheatSearch" class="cheat-search" placeholder="Search: lvm, selinux, docker, git, kubectl..." aria-label="Search commands">
-      </div>
-      <div class="cheat-list" id="cheatList"></div>
-    </div>
-  </div>
-</section>
-
-<!-- Interactive IT Quiz & Learning Games (Below Lab Tools) -->
+<!-- Interactive IT Quiz & Learning Games -->
 <section id="nc-dynamic-quiz" class="nc-enh-section" aria-label="Dynamic IT Quiz">
   <div class="nc-enh-head">
     <h3>Interactive IT Quiz (10 Questions in 60 Seconds)</h3>
@@ -1049,7 +935,7 @@ Topic I would like to discuss:" data-i18n="c1_b">Apply for Podcast</button>
 Target Role (Linux / DevOps / SRE / Cloud):
 Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
       </div>
-      <div>
+      <div id="meetup">
         <h3 data-i18n="c3_h">Nehra Classes® Meetup</h3>
         <p data-i18n="c3_p">Meet Vikas Nehra and fellow Linux and DevOps engineers in person. Talk about career moves, open-source trends and live troubleshooting.</p>
         <button type="button" class="btn sm" data-topic="Monthly meetup alert" data-i18n="c3_b">Get meetup alerts</button>
@@ -1230,41 +1116,48 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
             <small>Igniting The Minds</small>
           </div>
         </a>
-        <p style="margin-top:14px;max-width:34ch" data-i18n="foot_desc">Practical Computer Networking, Linux, Cloud Computing, DevOps &amp; SRE training in Hindi, English and regional languages.</p>
+        <p class="foot-desc" data-i18n="foot_desc">Practical Computer Networking, Linux, Cloud Computing, DevOps &amp; SRE training in Hindi, English and regional languages.</p>
+        <!-- social-start -->
+        <div class="foot-soc" role="group" aria-label="Social media">
+          <a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://whatsapp.com/channel/0029Va53a1SAYlUHpZltnY2z" target="_blank" rel="noopener" title="WhatsApp Channel" aria-label="WhatsApp Channel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></a>
+          <a href="https://t.me/NehraClasses" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a href="https://github.com/nehraclasses" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a href="https://www.linkedin.com/company/nehraclasses/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://twitter.com/nehraclasses/" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://facebook.com/nehraclasses/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://www.instagram.com/nehraclasses/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+          <a href="mailto:nehraclasses@gmail.com" title="nehraclasses@gmail.com" aria-label="nehraclasses@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
+        <!-- social-end -->
       </div>
-      <div><h4 data-i18n="foot_explore">Explore</h4><ul>
+      <details open><summary data-i18n="foot_explore">Explore</summary><ul>
         <li><a href="#courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span data-i18n="nav_courses">Courses</span></a></li>
-        <li><a href="#tools-hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="nav_tools">Lab Tools</span></a></li>
+        <li><a href="/tools/" data-open-tools><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="nav_tools">Lab Tools</span></a></li>
         <li><a href="#nehraxterm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="nav_downloads">Download</span></a></li>
         <li><a href="#roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span data-i18n="nav_roadmap">Career Roadmap</span></a></li>
         <li><a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span data-i18n="nav_about">About Us</span></a></li>
         <li><a href="#testimonials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="nav_reviews">Testimonials</span></a></li>
         <li><a href="#community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span data-i18n="nav_podcast">Podcast &amp; Interviews</span></a></li>
-        <li><a href="/courses/" data-href="courses" data-i18n="foot_all_syl">All course pages</a></li>
-        <li><a href="#nc-dynamic-quiz" data-i18n="btn_quiz">IT Quiz</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul></div>
-      <div><h4 data-i18n="foot_portal">Learning portal</h4><ul>
+        <li><a href="/courses/" data-href="courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="foot_all_syl">All course pages</span></a></li>
+        <li><a href="#nc-dynamic-quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span data-i18n="nav_quiz">IT Quiz</span></a></li>
+        <li><a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.500-3 4M12 17h.01"/></svg><span data-i18n="nav_faq">FAQs</span></a></li>
+      </ul></details>
+      <details open><summary data-i18n="foot_portal">Learning portal</summary><ul>
         <li><a href="https://web.nehraclasses.com/login?orgCode=ljeizx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span data-i18n="student_login">Student login</span></a></li>
         <li><a href="https://www.nehraclasses.com/courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span data-i18n="foot_all_courses">All courses</span></a></li>
         <li><a href="https://play.google.com/store/apps/details?id=co.ted.thevn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.468-1.278V3.092c0-.502.182-.96.468-1.278zm11.242 11.246l2.847 2.847-11.27 6.44 8.423-9.287zm3.896-2.226l2.587 1.478c.738.422.738 1.11 0 1.532l-2.587 1.478-3.098-3.098 3.098-1.39zM6.429 1.653l11.27 6.44-2.847 2.847-8.423-9.287z"/></svg><span data-i18n="btn_android">Android app</span></a></li>
         <li><a href="https://apps.apple.com/us/app/classplus/id1324522260" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.97 1.07.08 2.16-.53 2.83-1.34z"/></svg><span data-i18n="btn_ios">iPhone app</span></a></li>
         <li><a href="https://www.youtube.com/show/VLPLOPLipPYaZZE?sbp=QAE%3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>ANA Show</a></li>
         <li><a href="https://www.nehraclasses.com/free-content" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="foot_free">Free content</span></a></li>
-        <li><a href="#refund" data-open-policy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_refund">Refund policy</span></a></li>
-        <li><a href="/nehraxterm-privacy.html" data-open-privacy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_privacy">NehraXterm and Pro privacy policy</span></a></li>
-      </ul></div>
-      <div><h4 data-i18n="foot_connect">Connect</h4><ul>
-        <li><a href="https://www.youtube.com/@NehraClasses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
-        <li><a href="https://whatsapp.com/channel/0029Va53a1SAYlUHpZltnY2z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>WhatsApp Channel</a></li>
-        <li><a href="https://t.me/NehraClasses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a></li>
-        <li><a href="https://github.com/nehraclasses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
-        <li><a href="https://www.linkedin.com/company/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
-        <li><a href="https://twitter.com/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X (Twitter)</a></li>
-        <li><a href="https://facebook.com/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></li>
-        <li><a href="https://www.instagram.com/nehraclasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>Instagram</a></li>
-        <li><a href="mailto:nehraclasses@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>nehraclasses@gmail.com</a></li>
-      </ul></div>
+      </ul></details>
+    </div>
+    <!-- On phones the lists start closed. Without JavaScript they stay open. -->
+    <!-- foot-js-start --><script>(function(q){var d=document.querySelectorAll('footer details');function f(){d.forEach(function(x){x.open=!q.matches;x.firstElementChild.tabIndex=q.matches?0:-1})}f();q.addEventListener('change',f);d.forEach(function(x){x.firstElementChild.addEventListener('click',function(e){if(!q.matches)e.preventDefault()})})})(matchMedia('(max-width:760px)'))</script><!-- foot-js-end -->
+    <div class="foot-pol">
+      <a href="#refund" data-open-policy data-i18n="nav_refund">Refund policy</a>
+      <a href="/nehraxterm-privacy.html" data-open-privacy data-i18n="nav_privacy">NehraXterm and Pro privacy policy</a>
+      <a href="/cybersafety-privacy.html" data-open-cyber-privacy data-i18n="nav_cyber_privacy">Cyber Safety Challenge privacy policy</a>
     </div>
     <div class="copy">
       <span>&copy; <span id="yr">2027</span> Nehra Classes®. All rights reserved.</span>
@@ -1315,6 +1208,172 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
   <h3 id="appsTitle" style="font-size:1.55rem;margin:0 0 14px" data-i18n="nav_apps">Downloads</h3>
   <!-- downloads-popup -->
   <div class="cta" style="margin-top:20px"><button class="btn green" id="appsClose" type="button" data-i18n="btn_close">Close</button><a class="btn" href="/downloads/" data-i18n="prv_page">Open as a page</a></div>
+</div></dialog>
+
+<!-- Lab tools (menu > Lab Tools). The build makes the page /tools/ from the part between the two markers. -->
+<dialog id="toolsDlg" class="tools-dlg" aria-labelledby="toolsTitle"><div class="dlg">
+  <div class="tools-head"><div><h2 id="toolsTitle" data-i18n="sec_tools">Interactive Lab Tools &amp; Cheat-Sheet</h2></div><button type="button" class="x" id="toolsX" aria-label="Close" data-i18n-al="btn_close">&times;</button></div>
+  <div class="tools-body" id="tools-hub">
+    <p class="lead" data-i18n="tools_lead">Work out subnets, Linux permissions and cron schedules, check YAML and Dockerfiles, see what Git commands do, and copy ready commands.</p>
+    <!-- tools-start -->
+    <div class="tool-tabs" id="toolTabs" role="group" aria-label="Filter lab tools">
+      <button type="button" data-ttab="all" aria-pressed="true" data-i18n="tt_all">All Tools (7)</button>
+      <button type="button" data-ttab="linux" aria-pressed="false" data-i18n="tt_linux">Linux &amp; Permissions</button>
+      <button type="button" data-ttab="devops" aria-pressed="false" data-i18n="tt_devops">DevOps &amp; Validators</button>
+      <button type="button" data-ttab="git" aria-pressed="false" data-i18n="tt_git">Git Visualizer</button>
+      <button type="button" data-ttab="yt" aria-pressed="false" data-i18n="tt_yt">YouTube &amp; Notes Index</button>
+    </div>
+
+    <div class="tools-grid" id="toolsGrid">
+      <!-- 1. Linux chmod, chown & umask Permission Calculator -->
+      <div class="tool-panel" data-tcat="linux">
+        <h3 data-i18n="perm_h">Linux chmod, chown &amp; umask Calculator</h3>
+        <p data-i18n="perm_p">Toggle Read, Write, Execute and Special bits to generate octal/symbolic permissions and simulate default file/directory creation with umask.</p>
+        <table class="perm-table" aria-label="Linux permissions matrix">
+          <thead>
+            <tr><th data-i18n="perm_role">Role</th><th>Read (4)</th><th>Write (2)</th><th>Exec (1)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="perm_u">Owner (u)</td><td><input type="checkbox" id="pu_r" checked></td><td><input type="checkbox" id="pu_w" checked></td><td><input type="checkbox" id="pu_x" checked></td></tr>
+            <tr><td data-i18n="perm_g">Group (g)</td><td><input type="checkbox" id="pg_r" checked></td><td><input type="checkbox" id="pg_w"></td><td><input type="checkbox" id="pg_x" checked></td></tr>
+            <tr><td data-i18n="perm_o">Others (o)</td><td><input type="checkbox" id="po_r" checked></td><td><input type="checkbox" id="po_w"></td><td><input type="checkbox" id="po_x" checked></td></tr>
+          </tbody>
+        </table>
+        <div class="spec-row">
+          <label><input type="checkbox" id="ps_suid"> SUID (4)</label>
+          <label><input type="checkbox" id="ps_sgid"> SGID (2)</label>
+          <label><input type="checkbox" id="ps_sticky"> Sticky Bit (1)</label>
+        </div>
+        <div class="calc-res" id="permSummary"></div>
+        <div class="umask-box">
+          <label style="font-weight:700">umask: <input type="text" id="umaskInput" value="0022" maxlength="4" style="padding:5px 8px;margin-top:3px;font-family:var(--mono)" aria-label="umask value"></label>
+          <div id="umaskOut" style="line-height:1.45"></div>
+        </div>
+        <div class="calc-row">
+          <input type="text" id="chownUser" value="student" placeholder="user" style="min-width:90px" aria-label="Owner username">
+          <input type="text" id="chownGroup" value="devops" placeholder="group" style="min-width:90px" aria-label="Group name">
+          <input type="text" id="permTarget" value="/var/www/html" placeholder="/path" style="min-width:120px" aria-label="Target path">
+        </div>
+        <div class="cmd-out-line"><code id="chmodCmdOut">chmod 0755 /var/www/html</code><button type="button" class="copy-btn" data-copy-el="chmodCmdOut" data-i18n="btn_copy">Copy</button></div>
+        <div class="cmd-out-line"><code id="chownCmdOut">chown -R student:devops /var/www/html</code><button type="button" class="copy-btn" data-copy-el="chownCmdOut" data-i18n="btn_copy">Copy</button></div>
+      </div>
+
+      <!-- 2. IPv4 Subnetting & CIDR Calculator -->
+      <div class="tool-panel" data-tcat="linux">
+        <h3 data-i18n="sub_h">IPv4 Subnetting &amp; CIDR Calculator</h3>
+        <p data-i18n="sub_p">Enter an IPv4 address with CIDR prefix (e.g. 192.168.10.25/26) to calculate Network ID, Broadcast, Subnet Mask, and Usable Hosts.</p>
+        <div class="calc-row">
+          <input type="text" id="cidrInput" value="192.168.10.25/26" placeholder="192.168.1.10/24" aria-label="IPv4 CIDR input">
+          <button type="button" class="btn green sm" id="calcSubnetBtn" data-i18n="btn_calc">Calculate</button>
+        </div>
+        <div class="calc-res" id="subnetOut"></div>
+      </div>
+
+      <!-- 3. Crontab Guru Style Schedule Generator -->
+      <div class="tool-panel" data-tcat="linux devops">
+        <h3 data-i18n="cron_h">Crontab Schedule Generator &amp; Explainer</h3>
+        <p data-i18n="cron_p">Enter a 5-field cron expression (Minute Hour Day Month Weekday) or pick a preset to see the human-readable schedule and upcoming run times.</p>
+        <div class="calc-row">
+          <input type="text" id="cronInput" value="*/15 9-18 * * 1-5" placeholder="* * * * *" aria-label="Cron expression">
+          <button type="button" class="btn green sm" id="cronEvalBtn" data-i18n="btn_explain">Explain</button>
+        </div>
+        <div class="cron-presets" id="cronPresets">
+          <button type="button" data-cron="*/5 * * * *" data-i18n="cp1">Every 5m</button>
+          <button type="button" data-cron="0 * * * *" data-i18n="cp2">Hourly</button>
+          <button type="button" data-cron="30 21 * * 1,3,5" data-i18n="cp3">Live Class (9:30 PM)</button>
+          <button type="button" data-cron="0 2 * * 0" data-i18n="cp4">Weekly Backup</button>
+          <button type="button" data-cron="0 0 1 * *" data-i18n="cp5">Monthly 1st</button>
+        </div>
+        <div class="cron-human" id="cronHuman"></div>
+        <div class="cron-next" id="cronNext"></div>
+        <div class="cmd-out-line"><code id="cronCmdOut">*/15 9-18 * * 1-5 /usr/local/bin/backup.sh</code><button type="button" class="copy-btn" data-copy-el="cronCmdOut" data-i18n="btn_copy">Copy</button></div>
+      </div>
+
+      <!-- 4. YAML / Dockerfile / Kubernetes Manifest Linter -->
+      <div class="tool-panel" data-tcat="devops">
+        <h3 data-i18n="lint_h">YAML, Dockerfile &amp; Kubernetes Manifest Linter</h3>
+        <p data-i18n="lint_p">Paste your YAML playbook, Dockerfile, or Kubernetes manifest to catch tab indentation errors, missing keys, or syntax issues instantly in your browser.</p>
+        <div class="calc-row">
+          <select id="lintType" aria-label="Select file type" style="max-width:210px">
+            <option value="k8s" data-i18n="lint_o_k8s">Kubernetes Manifest (YAML)</option>
+            <option value="yaml" data-i18n="lint_o_yaml">General / Ansible YAML</option>
+            <option value="docker">Dockerfile</option>
+          </select>
+          <button type="button" class="btn green sm" id="lintRunBtn" data-i18n="btn_validate">Validate Syntax</button>
+          <button type="button" class="btn xs" id="lintSampleBtn" data-i18n="btn_sample">Load Sample</button>
+        </div>
+        <textarea id="lintInput" class="linter-area" spellcheck="false" aria-label="Code to validate">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nehra-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27</textarea>
+        <div id="lintOut" class="lint-res ok" data-i18n="lint_ready">Ready to validate. Click "Validate Syntax".</div>
+      </div>
+
+      <!-- 5. Interactive Git Branching Visualizer -->
+      <div class="tool-panel full-span" data-tcat="git devops">
+        <h3 data-i18n="gitv_h">Interactive Git Branching Visualizer (merge, rebase, cherry-pick, reset)</h3>
+        <p data-i18n="gitv_p">Experiment with Git commits across main and feature branches to visually understand how merge, rebase, cherry-pick, and reset --hard reshape commit history.</p>
+        <div class="git-controls" id="gitControls">
+          <button type="button" class="btn green xs" data-gact="commit-main">git commit (main)</button>
+          <button type="button" class="btn green xs" data-gact="commit-feat">git commit (feature)</button>
+          <button type="button" class="btn xs" data-gact="merge">git merge feature</button>
+          <button type="button" class="btn xs" data-gact="rebase">git rebase main</button>
+          <button type="button" class="btn xs" data-gact="cherry">git cherry-pick</button>
+          <button type="button" class="btn xs" data-gact="reset">git reset --hard HEAD~1</button>
+          <button type="button" class="btn xs" data-gact="init" data-i18n="gitv_reset">Reset Graph</button>
+        </div>
+        <div class="git-svg-wrap">
+          <svg id="gitSvg" width="100%" height="165" viewBox="0 0 820 165" role="img" aria-label="Git commit graph visualization"></svg>
+        </div>
+        <div class="git-log-bar" id="gitStatusBar" data-i18n="gitv_ready">HEAD -> feature | Run any Git action above to see live commit graph updates.</div>
+      </div>
+
+      <!-- 6. YouTube Video & Notes Search Index -->
+      <div class="tool-panel" data-tcat="yt">
+        <h3 data-i18n="ytidx_h">YouTube Video &amp; Command Notes Index</h3>
+        <p data-i18n="ytidx_p">Search any Linux, Networking, Cloud, or DevOps topic (e.g. SELinux, LVM, Subnetting, Ansible, Docker, K8s) to jump straight to the YouTube playlist and lab commands.</p>
+        <div class="calc-row">
+          <input type="search" id="ytIdxSearch" data-i18n-ph="ytidx_ph" placeholder="Search topic: SELinux, LVM, OSPF, Vault, Podman, Ingress..." aria-label="Search YouTube topics and notes">
+          <select id="ytIdxCat" style="max-width:170px" aria-label="Filter video topic category">
+            <option value="all" data-i18n="yi_all">All Topics</option>
+            <option value="Linux" data-i18n="yi_linux">Enterprise Linux</option>
+            <option value="Networking" data-i18n="yi_net">Networking</option>
+            <option value="DevOps" data-i18n="yi_devops">Ansible &amp; Git</option>
+            <option value="Containers" data-i18n="yi_cont">Docker, Podman &amp; K8s</option>
+            <option value="Cloud" data-i18n="yi_cloud">AWS Cloud</option>
+          </select>
+        </div>
+        <div class="yt-idx-grid" id="ytIdxGrid" style="grid-template-columns:1fr"></div>
+      </div>
+    </div>
+
+    <!-- 7. Searchable Command Cheat-Sheet -->
+    <div class="cheat-box" data-tcat="linux devops">
+      <div class="cheat-head">
+        <div>
+          <h3 style="font-size:1.25rem" data-i18n="cheat_h">Quick Command Cheat-Sheet (Linux, Git, Docker, Ansible &amp; K8s)</h3>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:.9rem" data-i18n="cheat_p">Search any command or topic and click Copy to use it in your lab.</p>
+        </div>
+        <input type="search" id="cheatSearch" class="cheat-search" data-i18n-ph="cheat_ph" placeholder="Search: lvm, selinux, docker, git, kubectl..." aria-label="Search commands">
+      </div>
+      <div class="cheat-list" id="cheatList"></div>
+    </div>
+    <!-- tools-end -->
+  </div>
+  <div class="tools-foot"><button class="btn green" id="toolsClose" type="button" data-i18n="btn_close">Close</button><a class="btn" href="/tools/" data-i18n="tools_page">Open as a full page</a></div>
 </div></dialog>
 
 <!-- Refund policy: courses, software and apps -->
@@ -1410,7 +1469,7 @@ if(themeBtn){
 var curLang=document.documentElement.lang==='hi'?'hi':'en'; // '/' is English, '/hi/' is Hindi
 var I18N={
   en:{
-    nav_more:'More',nav_apps:'Downloads',nav_install:'Install',nav_cyber_privacy:'Cyber Safety Challenge privacy policy',cyb_title:'Nehra Cyber Safety Challenge: Privacy Policy',nav_quiz:'IT Quiz',nav_games:'Games',nav_faq:'FAQs',
+    nav_more:'More',nav_free:'Free Classes',nav_meetup:'Meetup',nav_g_comm:'Community',nav_g_prac:'Practice',nav_g_apps:'Apps',nav_g_about:'About us',tools_page:'Open as a full page',btn_copy:'Copy',cp1:'Every 5m',cp2:'Hourly',cp3:'Live Class (9:30 PM)',cp4:'Weekly Backup',cp5:'Monthly 1st',gitv_reset:'Reset Graph',gitv_ready:'HEAD -> feature | Run any Git action above to see live commit graph updates.',lint_ready:'Ready to validate. Click "Validate Syntax".',lint_o_k8s:'Kubernetes Manifest (YAML)',lint_o_yaml:'General / Ansible YAML',yi_all:'All Topics',yi_linux:'Enterprise Linux',yi_net:'Networking',yi_devops:'Ansible & Git',yi_cont:'Docker, Podman & K8s',yi_cloud:'AWS Cloud',ytidx_ph:'Search topic: SELinux, LVM, OSPF, Vault, Podman, Ingress...',cheat_ph:'Search: lvm, selinux, docker, git, kubectl...',nav_apps:'Downloads',nav_install:'Install',nav_cyber_privacy:'Cyber Safety Challenge privacy policy',cyb_title:'Nehra Cyber Safety Challenge: Privacy Policy',nav_quiz:'IT Quiz',nav_games:'Games',nav_faq:'FAQs',
     foot_all_syl:'All course pages',
     dl_all:'All installers and install guides',
     price_note:'Prices checked on the portal on 23 December 2026. Portal charges are extra, and the portal shows the final amount.',
@@ -1434,7 +1493,7 @@ var I18N={
     f_all:'All Courses (9)',f_linux:'Linux & Networking',f_cloud:'Cloud & Containers',f_devops:'DevOps/SRE',
     btn_enrol:'Enrol on portal',btn_syllabus:'Syllabus',btn_browse_all:'Browse all courses on portal',
     upcoming_h:'Upcoming Tools & Future Roadmap',coming_soon:'COMING SOON',upcoming_note:'Want early access or batch updates for upcoming DevOps & SRE tools?',contact_here:'Contact us here',
-    sec_tools:'Interactive Lab Tools & Cheat-Sheet',tools_lead:'Practice subnetting, discover your ideal starting course, and copy essential Linux, Git, Docker, Ansible & Kubernetes commands.',
+    sec_tools:'Interactive Lab Tools & Cheat-Sheet',tools_lead:'Work out subnets, Linux permissions and cron schedules, check YAML and Dockerfiles, see what Git commands do, and copy ready commands.',
     sub_h:'IPv4 Subnetting & CIDR Calculator',sub_p:'Enter an IPv4 address with CIDR prefix (e.g. 192.168.10.25/26) to calculate Network ID, Broadcast, Subnet Mask, and Usable Hosts.',btn_calc:'Calculate',
     wiz_h:'Course Recommendation Wizard',wiz_p:'Select your current experience level and target career goal to get a personalized learning recommendation.',
     wiz_q1:'1. Your Current Experience:',wiz_b1:'Beginner / Student',wiz_b2:'Know Basic Linux',wiz_b3:'IT / Cloud Engineer',
@@ -1499,7 +1558,7 @@ var I18N={
     pol8_h:'9. Contact Information',pol8_p:'For refund inquiries or assistance, please contact our support team at nehraclasses@gmail.com or on WhatsApp at +91-9410219232.',
     pol_note:'By enrolling in our courses, or by buying or using our software, apps or services, you agree to abide by the terms and conditions outlined in this refund policy. We reserve the right to refuse or limit refunds in cases of suspected abuse or fraudulent activity. Thank you for choosing Nehra Classes®.',
     btn_req_ref:'Request a refund',nav_privacy:'NehraXterm and Pro privacy policy',prv_title:'NehraXterm and NehraXterm Pro: Privacy Policy',prv_page:'Open as a page',btn_close:'Close',
-    tt_all:'All Tools (9)',tt_linux:'Linux & Permissions',tt_devops:'DevOps & Validators',tt_git:'Git Visualizer',tt_yt:'YouTube & Notes Index',
+    tt_all:'All Tools (7)',tt_linux:'Linux & Permissions',tt_devops:'DevOps & Validators',tt_git:'Git Visualizer',tt_yt:'YouTube & Notes Index',
     perm_h:'Linux chmod, chown & umask Calculator',perm_p:'Toggle Read, Write, Execute and Special bits to generate octal/symbolic permissions and simulate default file/directory creation with umask.',
     perm_role:'Role',perm_u:'Owner (u)',perm_g:'Group (g)',perm_o:'Others (o)',
     cron_h:'Crontab Schedule Generator & Explainer',cron_p:'Enter a 5-field cron expression (Minute Hour Day Month Weekday) or pick a preset to see the human-readable schedule and upcoming run times.',btn_explain:'Explain',
@@ -1509,7 +1568,7 @@ var I18N={
     ai_fab_lbl:'Ask Nehra AI'
   },
   hi:{
-    nav_more:'और देखें',nav_apps:'डाउनलोड्स',nav_install:'इंस्टॉल',nav_cyber_privacy:'साइबर सुरक्षा चैलेंज प्राइवेसी पॉलिसी',cyb_title:'नेहरा साइबर सुरक्षा चैलेंज: प्राइवेसी पॉलिसी',nav_quiz:'IT क्विज़',nav_games:'गेम्स',nav_faq:'सवाल-जवाब',
+    nav_more:'और देखें',nav_free:'फ्री क्लासेस',nav_meetup:'मीटअप',nav_g_comm:'कम्युनिटी',nav_g_prac:'प्रैक्टिस',nav_g_apps:'ऐप्स',nav_g_about:'परिचय',tools_page:'पूरे पेज में खोलें',btn_copy:'कॉपी',cp1:'हर 5 मिनट',cp2:'हर घंटे',cp3:'लाइव क्लास (रात 9:30)',cp4:'हर हफ़्ते बैकअप',cp5:'हर महीने की 1 तारीख',gitv_reset:'ग्राफ़ रीसेट करें',gitv_ready:'HEAD -> feature | कमिट ग्राफ़ में बदलाव देखने के लिए ऊपर कोई भी Git बटन दबाएँ।',lint_ready:'जाँच के लिए तैयार। "सिंटैक्स जांचें" दबाएँ।',lint_o_k8s:'Kubernetes मैनिफेस्ट (YAML)',lint_o_yaml:'सामान्य / Ansible YAML',yi_all:'सभी टॉपिक',yi_linux:'Enterprise Linux',yi_net:'नेटवर्किंग',yi_devops:'Ansible और Git',yi_cont:'Docker, Podman और K8s',yi_cloud:'AWS क्लाउड',ytidx_ph:'टॉपिक खोजें: SELinux, LVM, OSPF, Vault, Podman, Ingress...',cheat_ph:'खोजें: lvm, selinux, docker, git, kubectl...',nav_apps:'डाउनलोड्स',nav_install:'इंस्टॉल',nav_cyber_privacy:'साइबर सुरक्षा चैलेंज प्राइवेसी पॉलिसी',cyb_title:'नेहरा साइबर सुरक्षा चैलेंज: प्राइवेसी पॉलिसी',nav_quiz:'IT क्विज़',nav_games:'गेम्स',nav_faq:'सवाल-जवाब',
     foot_all_syl:'सभी कोर्स पेज',
     dl_all:'सभी इंस्टॉलर और इंस्टॉल गाइड',
     price_note:'कीमतें 23 दिसंबर 2026 को पोर्टल पर देखी गईं। पोर्टल शुल्क अलग है, अंतिम राशि पोर्टल पर दिखेगी।',
@@ -1533,7 +1592,7 @@ var I18N={
     f_all:'सभी कोर्सेज (9)',f_linux:'Linux और नेटवर्किंग',f_cloud:'क्लाउड और कंटेनर्स',f_devops:'DevOps / SRE',
     btn_enrol:'पोर्टल पर नामांकन',btn_syllabus:'सिलेबस देखें',btn_browse_all:'पोर्टल पर सभी कोर्सेज देखें',
     upcoming_h:'आगामी टूल्स और भविष्य का रोडमैप',coming_soon:'जल्द आ रहा है',upcoming_note:'आगामी DevOps और SRE टूल्स के नए बैच की जानकारी चाहते हैं?',contact_here:'यहाँ संपर्क करें',
-    sec_tools:'इंटरैक्टिव लैब टूल्स और कमांड चीट-शीट',tools_lead:'सबनेटिंग का अभ्यास करें, अपने लिए सही कोर्स चुनें, और Linux, Git, Docker, Ansible व Kubernetes के ज़रूरी कमांड्स कॉपी करें।',
+    sec_tools:'इंटरैक्टिव लैब टूल्स और कमांड चीट-शीट',tools_lead:'सबनेट, Linux परमिशन और cron शेड्यूल निकालें, YAML और Dockerfile जाँचें, Git कमांड्स का असर देखें और तैयार कमांड कॉपी करें।',
     sub_h:'IPv4 सबनेटिंग और CIDR कैलकुलेटर',sub_p:'Network ID, Broadcast, Subnet Mask और Usable Hosts जानने के लिए CIDR प्रीफ़िक्स के साथ IPv4 पता दर्ज करें (जैसे 192.168.10.25/26)।',btn_calc:'गणना करें',
     wiz_h:'कोर्स सुझाव विज़ार्ड (Course Finder)',wiz_p:'अपने अनुभव और करियर लक्ष्य के अनुसार सबसे उपयुक्त लर्निंग पाथ जानने के लिए नीचे विकल्प चुनें।',
     wiz_q1:'1. आपका वर्तमान अनुभव:',wiz_b1:'शुरुआती / छात्र',wiz_b2:'बेसिक Linux आता है',wiz_b3:'IT / क्लाउड इंजीनियर',
@@ -1598,7 +1657,7 @@ var I18N={
     pol8_h:'9. संपर्क जानकारी',pol8_p:'रिफंड संबंधी सहायता के लिए nehraclasses@gmail.com पर ईमेल करें या WhatsApp (+91-9410219232) पर संपर्क करें।',
     pol_note:'हमारे कोर्स में नामांकन करके, या हमारे सॉफ़्टवेयर, ऐप्स या सेवाएं खरीदकर या इस्तेमाल करके आप इस रिफंड पॉलिसी की शर्तों से सहमत होते हैं। दुरुपयोग या धोखाधड़ी की स्थिति में रिफंड अस्वीकार करने का अधिकार सुरक्षित है। Nehra Classes® चुनने के लिए धन्यवाद।',
     btn_req_ref:'रिफंड का अनुरोध करें',nav_privacy:'NehraXterm और Pro प्राइवेसी पॉलिसी',prv_title:'NehraXterm और NehraXterm Pro: प्राइवेसी पॉलिसी',prv_page:'अलग पेज पर खोलें',btn_close:'बंद करें',
-    tt_all:'सभी टूल्स (9)',tt_linux:'Linux और परमिशन',tt_devops:'DevOps और वैलिडेटर',tt_git:'Git विज़ुअलाइज़र',tt_yt:'YouTube और नोट्स इंडेक्स',
+    tt_all:'सभी टूल्स (7)',tt_linux:'Linux और परमिशन',tt_devops:'DevOps और वैलिडेटर',tt_git:'Git विज़ुअलाइज़र',tt_yt:'YouTube और नोट्स इंडेक्स',
     perm_h:'Linux chmod, chown और umask कैलकुलेटर',perm_p:'ऑक्टल/सिंबॉलिक परमिशन जनरेट करने और umask के साथ नई फ़ाइल/डायरेक्टरी की डिफ़ॉल्ट परमिशन देखने के लिए चेकबॉक्स चुनें।',
     perm_role:'भूमिका',perm_u:'मालिक (Owner)',perm_g:'समूह (Group)',perm_o:'अन्य (Others)',
     cron_h:'Crontab शेड्यूल जनरेटर और एक्सप्लेनर',cron_p:'5-फील्ड क्रॉन एक्सप्रेशन (Minute Hour Day Month Weekday) दर्ज करें या प्रीसेट चुनें और मानव-पठनीय शेड्यूल व अगले रन-टाइम देखें।',btn_explain:'समझाएं',
@@ -1698,6 +1757,25 @@ if(navMore){
   document.addEventListener('click',function(e){if(!navMore.contains(e.target)||e.target.closest('.nav-drop a'))navMore.open=false});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navMore.open){navMore.open=false;navMore.querySelector('summary').focus()}});
 }
+
+/* ---------- Lab tools (pop-up) ---------- */
+/* The address becomes #tools-hub while the pop-up is open, so Back closes it, and old links to #tools-hub open it. */
+var toolsDlg=$('toolsDlg'),toolsPushed=false;
+function openTools(e){
+  if(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault()}
+  if(toolsDlg.open)return;
+  if(location.hash!=='#tools-hub'){history.pushState({tools:1},'','#tools-hub');toolsPushed=true}
+  openModalSafe(toolsDlg);$('tools-hub').scrollTop=0;
+}
+document.querySelectorAll('[data-open-tools]').forEach(function(el){el.addEventListener('click',openTools)});
+$('toolsX').onclick=$('toolsClose').onclick=function(){closeModalSafe(toolsDlg)};
+toolsDlg.addEventListener('click',function(e){if(e.target===toolsDlg)closeModalSafe(toolsDlg)});
+toolsDlg.addEventListener('close',function(){
+  if(location.hash!=='#tools-hub')return;
+  if(toolsPushed){toolsPushed=false;history.back()}else history.replaceState(null,'',location.pathname+location.search);
+});
+function toolsHash(){if(location.hash==='#tools-hub')openTools();else if(toolsDlg.open){toolsPushed=false;closeModalSafe(toolsDlg)}}
+window.addEventListener('popstate',toolsHash);window.addEventListener('hashchange',toolsHash);toolsHash();
 
 /* ---------- Refund Policy Modal ---------- */
 var polDlg=$('polDlg');
@@ -2253,7 +2331,7 @@ function renderRoad(key){
   $('roadTitle').textContent=isHi?r.title_hi:r.title;
   $('roadDesc').textContent=isHi?r.desc_hi:r.desc;
   $('roadSteps').innerHTML=r.steps.map(function(s){
-    return '<div class="r-step"><span class="r-num">'+s.n+'</span><h4>'+esc(isHi?s.t_hi:s.t)+'</h4><p>'+esc(isHi?s.p_hi:s.p)+'</p></div>';
+    return '<div class="r-step"><span class="r-num">'+(curLang==='hi'?s.n.replace('STEP','चरण'):s.n)+'</span><h4>'+esc(isHi?s.t_hi:s.t)+'</h4><p>'+esc(isHi?s.p_hi:s.p)+'</p></div>';
   }).join('');
 }
 document.querySelectorAll('#roadPills button').forEach(function(b){b.onclick=function(){
@@ -2314,6 +2392,8 @@ function applyLanguage(lang){
     var k=el.getAttribute('data-i18n');
     if(dict[k])el.textContent=dict[k];
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var t=dict[el.getAttribute('data-i18n-ph')];if(t)el.placeholder=t});
+  document.querySelectorAll('[data-i18n-al]').forEach(function(el){var t=dict[el.getAttribute('data-i18n-al')];if(t)el.setAttribute('aria-label',t)});
   if($('langBtn'))$('langBtn').textContent=lang==='en'?'हिन्दी':'EN';
   var af=document.querySelector('.pills button[data-f][aria-pressed="true"]');
   render(af?af.dataset.f:'all');
@@ -2347,7 +2427,7 @@ var FILES={
 };
 function link(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
 function say(t,cls){if(!out)return;var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=link(t);out.appendChild(d);out.scrollTop=out.scrollHeight}
-function go(id){var el=$(id);if(el)el.scrollIntoView()}
+function go(id){if(id==='tools-hub')return openTools();var el=$(id);if(el)el.scrollIntoView()}
 var STATIC={
  whoami:'student',pwd:'/home/student',hostname:'nehra-lab',id:'uid=1000(student) gid=1000(student) groups=1000(student),10(wheel)',
  date:null,uptime:' up 14 days, 6:42,  1 user,  load average: 0.06, 0.04, 0.01',
@@ -2758,6 +2838,7 @@ if($('lintSampleBtn'))$('lintSampleBtn').onclick=function(){
 
 /* ---------- 4. Interactive Git Branching Visualizer ---------- */
 var gitState={};
+function gt(en,hi){return curLang==='hi'?hi:en}
 function initGitGraph(){
   gitState={
     commits:[
@@ -2770,7 +2851,7 @@ function initGitGraph(){
     activeBranch:'feature',
     counter:3
   };
-  renderGitGraph('Initialized main (c1 -> c2) and feature (c3) branches.');
+  renderGitGraph(gt('Initialized main (c1 -> c2) and feature (c3) branches.','main (c1 -> c2) और feature (c3) ब्रांच तैयार हैं।'));
 }
 function renderGitGraph(note){
   var svg=$('gitSvg'),bar=$('gitStatusBar');
@@ -2814,39 +2895,39 @@ if($('gitControls'))$('gitControls').addEventListener('click',function(e){
   var b=e.target.closest('[data-gact]');if(!b)return;
   var act=b.getAttribute('data-gact');
   if(act==='init'){initGitGraph();return}
-  if(gitState.commits.length>=8){renderGitGraph('Graph max width reached — click "Reset Graph" to practice again.');return}
+  if(gitState.commits.length>=8){renderGitGraph(gt('Graph max width reached — click "Reset Graph" to practice again.','ग्राफ़ में और जगह नहीं है। दोबारा अभ्यास के लिए "ग्राफ़ रीसेट करें" दबाएँ।'));return}
   var nextX=70+(gitState.commits.length*90);
   if(act==='commit-main'){
     gitState.counter++;var id='c'+gitState.counter;
     gitState.commits.push({id:id,branch:'main',x:nextX,y:45,parent:gitState.mainHead});
     gitState.mainHead=id;gitState.activeBranch='main';
-    renderGitGraph('Committed '+id+' on main.');
+    renderGitGraph(gt('Committed '+id+' on main.','main पर '+id+' कमिट हुआ।'));
   }else if(act==='commit-feat'){
     gitState.counter++;var fid='c'+gitState.counter;
     gitState.commits.push({id:fid,branch:'feature',x:nextX,y:115,parent:gitState.featHead});
     gitState.featHead=fid;gitState.activeBranch='feature';
-    renderGitGraph('Committed '+fid+' on feature.');
+    renderGitGraph(gt('Committed '+fid+' on feature.','feature पर '+fid+' कमिट हुआ।'));
   }else if(act==='merge'){
     gitState.counter++;var mid='c'+gitState.counter;
     gitState.commits.push({id:mid,branch:'main',x:nextX,y:45,parent:gitState.mainHead,mergeParent:gitState.featHead});
     gitState.mainHead=mid;gitState.activeBranch='main';
-    renderGitGraph('Merged feature ('+gitState.featHead+') into main creating merge commit '+mid+'.');
+    renderGitGraph(gt('Merged feature ('+gitState.featHead+') into main creating merge commit '+mid+'.','feature ('+gitState.featHead+') को main में merge किया। नया merge कमिट '+mid+' बना।'));
   }else if(act==='rebase'){
     gitState.counter++;var rid='c'+gitState.counter+"'";
     gitState.commits.push({id:rid,branch:'feature',x:nextX,y:115,parent:gitState.mainHead});
     gitState.featHead=rid;gitState.activeBranch='feature';
-    renderGitGraph('Rebased feature onto main ('+gitState.mainHead+') with clean linear commit '+rid+'.');
+    renderGitGraph(gt('Rebased feature onto main ('+gitState.mainHead+') with clean linear commit '+rid+'.','feature को main ('+gitState.mainHead+') पर rebase किया। नया सीधा कमिट '+rid+' बना।'));
   }else if(act==='cherry'){
     gitState.counter++;var cid='c'+gitState.counter;
     gitState.commits.push({id:cid,branch:'main',x:nextX,y:45,parent:gitState.mainHead,cherry:true});
     gitState.mainHead=cid;gitState.activeBranch='main';
-    renderGitGraph('Cherry-picked commit from feature onto main as '+cid+'.');
+    renderGitGraph(gt('Cherry-picked commit from feature onto main as '+cid+'.','feature का कमिट main पर '+cid+' के रूप में cherry-pick किया।'));
   }else if(act==='reset'){
     if(gitState.commits.length>2){
       var removed=gitState.commits.pop();
       if(removed.branch==='main')gitState.mainHead=removed.parent||'c1';
       else gitState.featHead=removed.parent||gitState.mainHead;
-      renderGitGraph('Reset HEAD~1: removed '+removed.id+' from history.');
+      renderGitGraph(gt('Reset HEAD~1: removed '+removed.id+' from history.','Reset HEAD~1: '+removed.id+' हिस्ट्री से हटाया।'));
     }
   }
 });
@@ -2867,6 +2948,7 @@ var YT_INDEX=[
   {cat:'Containers',t:'Kubernetes Deployments, Ingress & RBAC',t_hi:'Kubernetes डिप्लॉयमेंट, Ingress और RBAC',desc:'Manage rolling updates, Ingress routing, ConfigMaps, Secrets, and CKA troubleshooting.',desc_hi:'रोलिंग अपडेट्स, Ingress रूटिंग, ConfigMaps, Secrets और CKA ट्रबलशूटिंग सीखें।',cmd:'kubectl rollout status deployment/nehra-web',url:'https://www.nehraclasses.com/courses/864070'},
   {cat:'Cloud',t:'AWS Custom VPC, Subnets, NAT & Security Groups',t_hi:'AWS कस्टम VPC, सबनेट्स, NAT और सिक्योरिटी ग्रुप्स',desc:'Architect isolated public/private subnets, Internet Gateways, and Bastion hosts on AWS.',desc_hi:'AWS पर पब्लिक/प्राइवेट सबनेट, IGW और सुरक्षित नेटवर्क आर्किटेक्चर बनाएं।',cmd:'aws ec2 describe-vpcs --output table',url:'https://www.nehraclasses.com/courses/442557'}
 ];
+var YT_CAT_HI={Networking:'नेटवर्किंग',Containers:'कंटेनर',Cloud:'क्लाउड'};
 function renderYtIndex(){
   var grid=$('ytIdxGrid'),srch=$('ytIdxSearch'),catSel=$('ytIdxCat');
   if(!grid||typeof YT_INDEX==='undefined')return;
@@ -2884,7 +2966,7 @@ function renderYtIndex(){
   }
   grid.innerHTML=list.map(function(item){
     return '<div class="yt-idx-card">'+
-      '<div class="yt-idx-top"><span class="yt-idx-cat">'+esc(item.cat)+'</span><a class="btn green xs" href="'+item.url+'" target="_blank" rel="noopener">'+(isHi?'वीडियो / कोर्स खोलें':'Watch / Course')+'</a></div>'+
+      '<div class="yt-idx-top"><span class="yt-idx-cat">'+esc(isHi?YT_CAT_HI[item.cat]||item.cat:item.cat)+'</span><a class="btn green xs" href="'+item.url+'" target="_blank" rel="noopener">'+(isHi?'वीडियो / कोर्स खोलें':'Watch / Course')+'</a></div>'+
       '<h4>'+esc(isHi?item.t_hi:item.t)+'</h4>'+
       '<p>'+esc(isHi?item.desc_hi:item.desc)+'</p>'+
       '<div class="yt-idx-cmd"><code>'+esc(item.cmd)+'</code><button type="button" class="copy-btn" data-copy="'+esc(item.cmd)+'">'+(isHi?'कॉपी':'Copy')+'</button></div>'+
