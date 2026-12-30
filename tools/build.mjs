@@ -7,6 +7,7 @@ import zlib from "node:zlib";
 import { TOOLS, UI, APPS } from "./pages.mjs";
 import { installPage } from "./install.mjs";
 import { demoVideo } from "./video.mjs";
+import { T as MEET, meetupBody, meetupLine, meetupScript } from "./meetup.mjs";
 import { lastmod } from "./lastmod.mjs";
 
 process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
@@ -209,7 +210,7 @@ function home(lang) {
   const T = I18N[lang];
   const free = FREE.map((c) => `<article class="card"><h3>${esc(L(c, "t", lang))}</h3><p>${esc(L(c, "s", lang))}</p><p class="free-n">${esc((c.free === c.n ? T.free_all : T.free_some).replace("{f}", c.free).replace("{n}", c.n))}</p><div class="row"><a class="btn green sm" href="https://www.youtube.com/playlist?list=${c.pl}" target="_blank" rel="noopener">${esc(T.btn_watch_yt)}</a></div></article>`).join("");
   h = h.replace('id="fgrid"></div>', () => `id="fgrid">${free}</div>`);
-  const faq = FAQS.map((f) => `<details class="nc-faq-item"><summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
+  const faq = FAQS.map((f) => `<details class="nc-faq-item${f.top ? " top" : ""}"><summary><span class="nc-faq-badge">${esc(I18N[lang]["fq_" + f.cat] ?? f.cat)}</span> ${esc(L({ q: f.q_en, q_hi: f.q_hi }, "q", lang))}</summary><p>${esc(L({ a: f.a_en, a_hi: f.a_hi }, "a", lang))}</p></details>`).join("");
   must(h.includes("<!-- privacy-text -->"), "privacy pop-up");
   h = h.replace("<!-- privacy-text -->", () => privacyText(lang).replace(/(<\/?)h2>/g, "$1h4>"));
   must(h.includes("<!-- cyber-privacy-text -->"), "cyber privacy pop-up");
@@ -219,11 +220,14 @@ function home(lang) {
   must(h.includes("<!-- app-cards -->"), "NehraXterm cards");
   h = h.replace("<!-- app-cards -->", () => appCards(lang));
   h = h.replace("<!-- downloads-popup -->", () => downloadsBody(lang, true));
+  must(h.includes("<!-- meetup-next -->"), "next meetup in the card");
+  h = h.replace("<!-- meetup-next -->", () => meetupLine(lang, esc));
+  must(FAQS.filter((f) => f.top).length, "FAQs with top: true");
   h = h.replace('<div id="nc-faq-list"></div>', () => `<div id="nc-faq-list">${faq}</div>`);
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|tools|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
+    h = h.replace(/href="\/(courses|tools|meetup|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -239,7 +243,7 @@ function home(lang) {
     { "@type": "ItemList", itemListElement: COURSES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${base(lang)}/courses/${c.slug}/` })) },
     { "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: hi ? f.q_hi : f.q_en, acceptedAnswer: { "@type": "Answer", text: hi ? f.a_hi : f.a_en } })) }];
   h = h.replace(/(<link rel="canonical"[^>]*>)/, (m) => m + "\n" + alternates("/")).replace("</head>", () => ld(graph) + "\n</head>");
-  page("/", lang, translate(h, I18N[lang]));
+  page("/", lang, translate(h, I18N[lang]).replaceAll("{faqs}", FAQS.length));
 }
 
 // ---------- shared layout for inner pages ----------
@@ -249,7 +253,7 @@ function layout({ p, lang, title, desc, graph, body, script = "" }) {
   const nav = [["/courses/", d.nav_courses], ["/#free-videos", d.nav_free], ["/#roadmap", d.nav_roadmap], ["/tools/", d.nav_tools], ["/nehraxterm/", d.nav_downloads], ["/#contact", d.nav_contact]];
   // the same groups as in the menu of index.html
   const more = [
-    [d.nav_g_comm, [["/#meetup", d.nav_meetup], ["/#community", d.nav_podcast], ["/#testimonials", d.nav_reviews]]],
+    [d.nav_g_comm, [["/meetup/", d.nav_meetup], ["/#community", d.nav_podcast], ["/#testimonials", d.nav_reviews]]],
     [d.nav_g_prac, [["/#nc-dynamic-quiz", d.nav_quiz], ["/#nc-it-games", d.nav_games]]],
     [d.nav_g_apps, [["/downloads/", d.nav_apps], ["/install/", d.nav_install]]],
     [d.nav_g_about, [["/#about", d.nav_about], ["/#founder", d.nav_founder], ["/#mission", d.nav_mission], ["/#faq", d.nav_faq]]]];
@@ -501,6 +505,12 @@ ${buyBtn(lang, "btn")}
   page(p, lang, layout({ p, lang, title: x.title, desc: x.meta, graph, body, script: buyScript(lang) }));
 }
 
+// ---------- meetup (tools/meetup.mjs, meetup.json) ----------
+function meetupPage(lang) {
+  const t = MEET[lang], b = base(lang), p = "/meetup/", home = UI[lang].home, name = I18N[lang].nav_meetup;
+  page(p, lang, layout({ p, lang, title: t.title, desc: t.lead, graph: [crumbs([[home, b + "/"], [name, b + p]])], body: `${trail(lang, [[home, b + "/"], [name]])}\n${meetupBody(lang, esc)}`, script: meetupScript(lang) }));
+}
+
 // ---------- run ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const lang of ["en", "hi"]) {
@@ -510,6 +520,7 @@ for (const lang of ["en", "hi"]) {
   COURSES.forEach((c) => course(c, lang));
   toolsPage(lang);
   TOOLS.forEach((t) => tool(t, lang));
+  meetupPage(lang);
   xterm(lang);
   pro(lang);
   downloads(lang);

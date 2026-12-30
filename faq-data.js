@@ -1,5 +1,6 @@
 /* Nehra Classes Extended FAQ Hub
  * Each entry: { cat, q_en, a_en }  (q_hi / a_hi are shown on the Hindi page, /hi/)
+ * top: true = one of the few questions that show before "See all questions" is pressed.
  * To add a FAQ, append an object to FAQS and (if it is a new category) add a data-faq-cat button in index.html.
  */
 (() => {
@@ -14,6 +15,7 @@
     },
     {
       cat: "Courses",
+      top: true,
       q_en: "Are the classes in Hindi or English?",
       a_en: "Vikas Nehra teaches in Hindi, English and other regional languages, so you can learn in the language you are most comfortable with.",
       q_hi: "क्लास हिन्दी में होती है या अंग्रेज़ी में?",
@@ -21,6 +23,7 @@
     },
     {
       cat: "Courses",
+      top: true,
       q_en: "How do I access the full courses?",
       a_en: "Many foundation tutorials are free on the YouTube channel. For complete playlists, lab walkthroughs and Q&A sessions, join the affordable channel membership, or enrol directly using the course links on the learning portal.",
       q_hi: "पूरे कोर्स कैसे देखें?",
@@ -56,6 +59,7 @@
     },
     {
       cat: "Courses",
+      top: true,
       q_en: "I am a complete beginner. Where should I start?",
       a_en: "Start with the free foundation tutorials on YouTube and open the Career Roadmap section on this page to see a step-by-step order. Practise every command in the browser Linux Lab, then check yourself with the IT Quiz. If you are unsure, tell us your background in the Contact form and we will suggest a path.",
       q_hi: "मैं बिल्कुल नया हूँ। कहाँ से शुरू करूँ?",
@@ -65,6 +69,7 @@
     /* ---------- Admission & policies ---------- */
     {
       cat: "Admission",
+      top: true,
       q_en: "How do I enrol or ask about a batch?",
       a_en: "Use the Contact form on this page, tap the WhatsApp button, call +91 94102 19232, or email nehraclasses@gmail.com with the course you are interested in and your preferred timing.",
       q_hi: "नामांकन कैसे करें या बैच के बारे में कैसे पूछें?",
@@ -72,6 +77,7 @@
     },
     {
       cat: "Admission",
+      top: true,
       q_en: "What is the refund policy for app courses?",
       a_en: "A refund can be requested in writing at nehraclasses@gmail.com within 2 days of purchase or enrolment, for the unused portion of a course. Registration or enrolment fees and any portion of the course already accessed or used are non-refundable. Please read the full Refund Policy on this page.",
       q_hi: "ऐप कोर्स की रिफंड पॉलिसी क्या है?",
@@ -277,23 +283,37 @@
     const list = wrap.querySelector("#nc-faq-list");
     const langBtn = wrap.querySelector("#nc-faq-lang"); // optional: the page may not include a language toggle
     if (!list) return;
+    const more = wrap.querySelector("#nc-faq-more");
+    let all = false;
     let cat = "All";
     let lang = document.documentElement.lang === "hi" ? "hi" : "en";
+
+    const CAT_HI = { Courses: "कोर्स", Admission: "एडमिशन", Lab: "लैब", Quiz: "क्विज़", Career: "करियर", Support: "सहायता" };
+    const catName = c => (lang === "hi" && CAT_HI[c]) || c;
+
+    // Closed: only the questions with top: true. Open: all of them, with search and categories.
+    function show(open) {
+      all = open;
+      wrap.classList.toggle("short", !open);
+      if (more) { more.setAttribute("aria-expanded", open); more.textContent = (lang === "hi" ? (open ? "कम सवाल दिखाएँ" : `सभी ${FAQS.length} सवाल देखें`) : (open ? "Show fewer questions" : `See all ${FAQS.length} questions`)); }
+      render();
+    }
 
     function render() {
       const q = ((search && search.value) || "").trim().toLowerCase();
       const filtered = FAQS.filter(f => {
+        if (!all) return f.top;
         const matchCat = cat === "All" || f.cat === cat;
         const text = `${f.q_en} ${f.q_hi || ""} ${f.a_en} ${f.a_hi || ""} ${f.cat}`.toLowerCase();
         return matchCat && (!q || text.includes(q));
       });
       list.innerHTML = filtered.length
         ? filtered.map(f => `
-          <details class="nc-faq-item">
-            <summary><span class="nc-faq-badge">${esc(f.cat)}</span> ${esc(lang === "hi" && f.q_hi ? f.q_hi : f.q_en)}</summary>
+          <details class="nc-faq-item${f.top ? " top" : ""}">
+            <summary><span class="nc-faq-badge">${esc(catName(f.cat))}</span> ${esc(lang === "hi" && f.q_hi ? f.q_hi : f.q_en)}</summary>
             <p>${esc(lang === "hi" && f.a_hi ? f.a_hi : f.a_en)}</p>
           </details>`).join("")
-        : `<p class="nc-muted">No matching FAQs found.</p>`;
+        : `<p class="nc-muted">${lang === "hi" ? "कोई सवाल नहीं मिला। दूसरा शब्द आज़माएँ।" : "No matching FAQs found."}</p>`;
     }
 
     wrap.querySelectorAll("[data-faq-cat]").forEach(btn => {
@@ -311,7 +331,17 @@
         render();
       });
     }
-    render();
+    if (more) more.addEventListener("click", () => {
+      const open = !all;
+      show(open);
+      if (!open) document.getElementById("faq").scrollIntoView();
+    });
+    // Links to #faq (menu, footer, terminal) show the whole list.
+    const byHash = () => { if (location.hash === "#faq") show(true); };
+    document.querySelectorAll('a[href="#faq"]').forEach(a => a.addEventListener("click", () => show(true)));
+    document.addEventListener("nc-open-faq", () => show(true));
+    window.addEventListener("hashchange", byHash);
+    show(location.hash === "#faq");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

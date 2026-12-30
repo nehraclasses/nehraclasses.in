@@ -615,7 +615,7 @@ footer .copy{margin-top:16px;padding-top:16px;border-top:1px solid #2A3290;displ
         <summary data-i18n="nav_more">More</summary>
         <div class="nav-drop">
           <div><b data-i18n="nav_g_comm">Community</b>
-            <a href="#meetup" data-i18n="nav_meetup">Meetup</a>
+            <a href="/meetup/" data-i18n="nav_meetup">Meetup</a>
             <a href="#community" data-i18n="nav_podcast">Podcast &amp; Interviews</a>
             <a href="#testimonials" data-i18n="nav_reviews">Testimonials</a></div>
           <div><b data-i18n="nav_g_prac">Practice</b>
@@ -938,7 +938,8 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
       <div id="meetup">
         <h3 data-i18n="c3_h">Nehra Classes® Meetup</h3>
         <p data-i18n="c3_p">Meet Vikas Nehra and fellow Linux and DevOps engineers in person. Talk about career moves, open-source trends and live troubleshooting.</p>
-        <button type="button" class="btn sm" data-topic="Monthly meetup alert" data-i18n="c3_b">Get meetup alerts</button>
+        <!-- meetup-next -->
+        <a class="btn green sm" href="/meetup/" data-i18n="c3_b">Tell us your city</a>
       </div>
       <div>
         <h3 data-i18n="c4_h">College campus training</h3>
@@ -1037,24 +1038,24 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
 <section id="faq">
   <div class="wrap">
     <h2 data-i18n="sec_faq">Frequently asked questions</h2>
-    <div id="nc-faq-hub">
-  <div class="nc-enh-head">
+    <div id="nc-faq-hub" class="short">
+  <noscript><style>#nc-faq-hub.short .nc-faq-item{display:block!important}#nc-faq-more{display:none}</style></noscript>
+  <div class="nc-faq-tools">
+    <input type="search" id="nc-faq-search" data-i18n-ph="fq_ph" placeholder="Search questions..." data-i18n-al="fq_ph" aria-label="Search questions">
     <div class="nc-enh-controls">
-      <input type="search" id="nc-faq-search" placeholder="Search FAQs..." aria-label="Search FAQs">
+      <button type="button" class="nc-btn active" data-faq-cat="All" data-i18n="fq_All">All</button>
+      <button type="button" class="nc-btn" data-faq-cat="Courses" data-i18n="fq_Courses">Courses</button>
+      <button type="button" class="nc-btn" data-faq-cat="Admission" data-i18n="fq_Admission">Admission</button>
+      <button type="button" class="nc-btn" data-faq-cat="NehraXterm" data-i18n="fq_NehraXterm">NehraXterm</button>
+      <button type="button" class="nc-btn" data-faq-cat="Lab" data-i18n="fq_Lab">Lab</button>
+      <button type="button" class="nc-btn" data-faq-cat="Quiz" data-i18n="fq_Quiz">Quiz</button>
+      <button type="button" class="nc-btn" data-faq-cat="AI" data-i18n="fq_AI">AI</button>
+      <button type="button" class="nc-btn" data-faq-cat="Career" data-i18n="fq_Career">Career</button>
+      <button type="button" class="nc-btn" data-faq-cat="Support" data-i18n="fq_Support">Support</button>
     </div>
   </div>
-  <div class="nc-enh-controls" style="margin-bottom:12px;">
-    <button type="button" class="nc-btn active" data-faq-cat="All">All</button>
-    <button type="button" class="nc-btn" data-faq-cat="Courses">Courses</button>
-    <button type="button" class="nc-btn" data-faq-cat="Admission">Admission</button>
-    <button type="button" class="nc-btn" data-faq-cat="NehraXterm">NehraXterm</button>
-    <button type="button" class="nc-btn" data-faq-cat="Lab">Lab</button>
-    <button type="button" class="nc-btn" data-faq-cat="Quiz">Quiz</button>
-    <button type="button" class="nc-btn" data-faq-cat="AI">AI</button>
-    <button type="button" class="nc-btn" data-faq-cat="Career">Career</button>
-    <button type="button" class="nc-btn" data-faq-cat="Support">Support</button>
-  </div>
   <div id="nc-faq-list"></div>
+  <button type="button" class="btn" id="nc-faq-more" aria-expanded="false" aria-controls="nc-faq-list" data-i18n="fq_more">See all {faqs} questions</button>
 </div>
   </div>
 </section>
@@ -1090,7 +1091,6 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
           <option>Apply for Mock Interview</option>
           <option>Question for Ask Nehra Anything Show</option>
           <option>Student doubt or support</option>
-          <option>Monthly meetup alert</option>
           <option>Campus workshop invitation</option>
           <option>Corporate training proposal</option>
           <option>Refund request</option>
@@ -1139,6 +1139,8 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
         <li><a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span data-i18n="nav_about">About Us</span></a></li>
         <li><a href="#testimonials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="nav_reviews">Testimonials</span></a></li>
         <li><a href="#community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span data-i18n="nav_podcast">Podcast &amp; Interviews</span></a></li>
+        <li><a href="/meetup/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/></svg><span data-i18n="nav_meetup">Meetup</span></a></li>
+        <li><a href="#free-videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span data-i18n="nav_free">Free Classes</span></a></li>
         <li><a href="/courses/" data-href="courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="foot_all_syl">All course pages</span></a></li>
         <li><a href="#nc-dynamic-quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span data-i18n="nav_quiz">IT Quiz</span></a></li>
         <li><a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.500-3 4M12 17h.01"/></svg><span data-i18n="nav_faq">FAQs</span></a></li>
@@ -1469,7 +1471,7 @@ if(themeBtn){
 var curLang=document.documentElement.lang==='hi'?'hi':'en'; // '/' is English, '/hi/' is Hindi
 var I18N={
   en:{
-    nav_more:'More',nav_free:'Free Classes',nav_meetup:'Meetup',nav_g_comm:'Community',nav_g_prac:'Practice',nav_g_apps:'Apps',nav_g_about:'About us',tools_page:'Open as a full page',btn_copy:'Copy',cp1:'Every 5m',cp2:'Hourly',cp3:'Live Class (9:30 PM)',cp4:'Weekly Backup',cp5:'Monthly 1st',gitv_reset:'Reset Graph',gitv_ready:'HEAD -> feature | Run any Git action above to see live commit graph updates.',lint_ready:'Ready to validate. Click "Validate Syntax".',lint_o_k8s:'Kubernetes Manifest (YAML)',lint_o_yaml:'General / Ansible YAML',yi_all:'All Topics',yi_linux:'Enterprise Linux',yi_net:'Networking',yi_devops:'Ansible & Git',yi_cont:'Docker, Podman & K8s',yi_cloud:'AWS Cloud',ytidx_ph:'Search topic: SELinux, LVM, OSPF, Vault, Podman, Ingress...',cheat_ph:'Search: lvm, selinux, docker, git, kubectl...',nav_apps:'Downloads',nav_install:'Install',nav_cyber_privacy:'Cyber Safety Challenge privacy policy',cyb_title:'Nehra Cyber Safety Challenge: Privacy Policy',nav_quiz:'IT Quiz',nav_games:'Games',nav_faq:'FAQs',
+    nav_more:'More',fq_All:'All',fq_Courses:'Courses',fq_Admission:'Admission',fq_NehraXterm:'NehraXterm',fq_Lab:'Lab',fq_Quiz:'Quiz',fq_AI:'AI',fq_Career:'Career',fq_Support:'Support',fq_ph:'Search questions...',fq_more:'See all {faqs} questions',nav_free:'Free Classes',nav_meetup:'Meetup',nav_g_comm:'Community',nav_g_prac:'Practice',nav_g_apps:'Apps',nav_g_about:'About us',tools_page:'Open as a full page',btn_copy:'Copy',cp1:'Every 5m',cp2:'Hourly',cp3:'Live Class (9:30 PM)',cp4:'Weekly Backup',cp5:'Monthly 1st',gitv_reset:'Reset Graph',gitv_ready:'HEAD -> feature | Run any Git action above to see live commit graph updates.',lint_ready:'Ready to validate. Click "Validate Syntax".',lint_o_k8s:'Kubernetes Manifest (YAML)',lint_o_yaml:'General / Ansible YAML',yi_all:'All Topics',yi_linux:'Enterprise Linux',yi_net:'Networking',yi_devops:'Ansible & Git',yi_cont:'Docker, Podman & K8s',yi_cloud:'AWS Cloud',ytidx_ph:'Search topic: SELinux, LVM, OSPF, Vault, Podman, Ingress...',cheat_ph:'Search: lvm, selinux, docker, git, kubectl...',nav_apps:'Downloads',nav_install:'Install',nav_cyber_privacy:'Cyber Safety Challenge privacy policy',cyb_title:'Nehra Cyber Safety Challenge: Privacy Policy',nav_quiz:'IT Quiz',nav_games:'Games',nav_faq:'FAQs',
     foot_all_syl:'All course pages',
     dl_all:'All installers and install guides',
     price_note:'Prices checked on the portal on 23 December 2026. Portal charges are extra, and the portal shows the final amount.',
@@ -1529,7 +1531,7 @@ var I18N={
     sec_community:'Podcast, Mock Interviews & Community',comm_lead:'Appear on our YouTube podcast, test yourself in a real-style mock interview, or invite us for meetups and training.',
     c1_h:'Nehra Classes® Podcast',c1_p:'Have an inspiring career transition, open-source story, or DevOps/SRE journey to share? Apply to appear as a guest on the Nehra Classes® Podcast.',c1_b:'Apply for Podcast',
     c2_h:'1-on-1 Mock Interviews',c2_p:'Prepare for Linux Admin, DevOps, SRE, and System Architect interviews with realistic scenario-based mock interviews and actionable feedback.',c2_b:'Book Mock Interview',
-    c3_h:'Nehra Classes® Meetup',c3_p:'Meet Vikas Nehra and fellow Linux and DevOps engineers in person. Talk about career moves, open-source trends and live troubleshooting.',c3_b:'Get meetup alerts',
+    c3_h:'Nehra Classes® Meetup',c3_p:'Meet Vikas Nehra and fellow Linux and DevOps engineers in person. Talk about career moves, open-source trends and live troubleshooting.',c3_b:'Tell us your city',
     c4_h:'College campus training',c4_p:'Bootcamps and seminars for B.Tech, BCA and MCA students on Linux administration, Git and GitHub workflows, and cloud basics.',c4_b:'Invite us to your campus',
     c5_h:'Corporate IT training',c5_p:'Custom modules for IT operations teams: Linux administration, Ansible automation, containers and cloud security.',c5_b:'Request a corporate batch',
     c6_h:'Ask Nehra Anything (ANA)',c6_p:'Submit your technical or career question for upcoming episodes of the Ask Nehra Anything show on YouTube.',c6_b:'Submit Question',
@@ -1568,7 +1570,7 @@ var I18N={
     ai_fab_lbl:'Ask Nehra AI'
   },
   hi:{
-    nav_more:'और देखें',nav_free:'फ्री क्लासेस',nav_meetup:'मीटअप',nav_g_comm:'कम्युनिटी',nav_g_prac:'प्रैक्टिस',nav_g_apps:'ऐप्स',nav_g_about:'परिचय',tools_page:'पूरे पेज में खोलें',btn_copy:'कॉपी',cp1:'हर 5 मिनट',cp2:'हर घंटे',cp3:'लाइव क्लास (रात 9:30)',cp4:'हर हफ़्ते बैकअप',cp5:'हर महीने की 1 तारीख',gitv_reset:'ग्राफ़ रीसेट करें',gitv_ready:'HEAD -> feature | कमिट ग्राफ़ में बदलाव देखने के लिए ऊपर कोई भी Git बटन दबाएँ।',lint_ready:'जाँच के लिए तैयार। "सिंटैक्स जांचें" दबाएँ।',lint_o_k8s:'Kubernetes मैनिफेस्ट (YAML)',lint_o_yaml:'सामान्य / Ansible YAML',yi_all:'सभी टॉपिक',yi_linux:'Enterprise Linux',yi_net:'नेटवर्किंग',yi_devops:'Ansible और Git',yi_cont:'Docker, Podman और K8s',yi_cloud:'AWS क्लाउड',ytidx_ph:'टॉपिक खोजें: SELinux, LVM, OSPF, Vault, Podman, Ingress...',cheat_ph:'खोजें: lvm, selinux, docker, git, kubectl...',nav_apps:'डाउनलोड्स',nav_install:'इंस्टॉल',nav_cyber_privacy:'साइबर सुरक्षा चैलेंज प्राइवेसी पॉलिसी',cyb_title:'नेहरा साइबर सुरक्षा चैलेंज: प्राइवेसी पॉलिसी',nav_quiz:'IT क्विज़',nav_games:'गेम्स',nav_faq:'सवाल-जवाब',
+    nav_more:'और देखें',fq_All:'सभी',fq_Courses:'कोर्स',fq_Admission:'एडमिशन',fq_NehraXterm:'NehraXterm',fq_Lab:'लैब',fq_Quiz:'क्विज़',fq_AI:'AI',fq_Career:'करियर',fq_Support:'सहायता',fq_ph:'सवाल खोजें...',fq_more:'सभी {faqs} सवाल देखें',nav_free:'फ्री क्लासेस',nav_meetup:'मीटअप',nav_g_comm:'कम्युनिटी',nav_g_prac:'प्रैक्टिस',nav_g_apps:'ऐप्स',nav_g_about:'परिचय',tools_page:'पूरे पेज में खोलें',btn_copy:'कॉपी',cp1:'हर 5 मिनट',cp2:'हर घंटे',cp3:'लाइव क्लास (रात 9:30)',cp4:'हर हफ़्ते बैकअप',cp5:'हर महीने की 1 तारीख',gitv_reset:'ग्राफ़ रीसेट करें',gitv_ready:'HEAD -> feature | कमिट ग्राफ़ में बदलाव देखने के लिए ऊपर कोई भी Git बटन दबाएँ।',lint_ready:'जाँच के लिए तैयार। "सिंटैक्स जांचें" दबाएँ।',lint_o_k8s:'Kubernetes मैनिफेस्ट (YAML)',lint_o_yaml:'सामान्य / Ansible YAML',yi_all:'सभी टॉपिक',yi_linux:'Enterprise Linux',yi_net:'नेटवर्किंग',yi_devops:'Ansible और Git',yi_cont:'Docker, Podman और K8s',yi_cloud:'AWS क्लाउड',ytidx_ph:'टॉपिक खोजें: SELinux, LVM, OSPF, Vault, Podman, Ingress...',cheat_ph:'खोजें: lvm, selinux, docker, git, kubectl...',nav_apps:'डाउनलोड्स',nav_install:'इंस्टॉल',nav_cyber_privacy:'साइबर सुरक्षा चैलेंज प्राइवेसी पॉलिसी',cyb_title:'नेहरा साइबर सुरक्षा चैलेंज: प्राइवेसी पॉलिसी',nav_quiz:'IT क्विज़',nav_games:'गेम्स',nav_faq:'सवाल-जवाब',
     foot_all_syl:'सभी कोर्स पेज',
     dl_all:'सभी इंस्टॉलर और इंस्टॉल गाइड',
     price_note:'कीमतें 23 दिसंबर 2026 को पोर्टल पर देखी गईं। पोर्टल शुल्क अलग है, अंतिम राशि पोर्टल पर दिखेगी।',
@@ -1628,7 +1630,7 @@ var I18N={
     sec_community:'पॉडकास्ट, मॉक इंटरव्यू और कम्युनिटी',comm_lead:'हमारे YouTube पॉडकास्ट में भाग लें, असली इंटरव्यू जैसा मॉक टेस्ट दें, या मीटअप और ट्रेनिंग के लिए आमंत्रित करें।',
     c1_h:'Nehra Classes® पॉडकास्ट',c1_p:'क्या आपके पास साझा करने के लिए प्रेरणादायक करियर बदलाव या ओपन-सोर्स अनुभव है? पॉडकास्ट में अतिथि बनने के लिए आवेदन करें।',c1_b:'पॉडकास्ट के लिए आवेदन करें',
     c2_h:'1-on-1 मॉक इंटरव्यू',c2_p:'Linux Admin, DevOps, SRE और System Architect इंटरव्यू की तैयारी असली परिदृश्य-आधारित मॉक इंटरव्यू के साथ करें।',c2_b:'मॉक इंटरव्यू बुक करें',
-    c3_h:'Nehra Classes® मीटअप',c3_p:'विकास नेहरा और अन्य Linux व DevOps इंजीनियर्स से व्यक्तिगत रूप से मिलें और करियर व नई तकनीकों पर चर्चा करें।',c3_b:'मीटअप अलर्ट पाएं',
+    c3_h:'Nehra Classes® मीटअप',c3_p:'विकास नेहरा और अन्य Linux व DevOps इंजीनियर्स से व्यक्तिगत रूप से मिलें और करियर व नई तकनीकों पर चर्चा करें।',c3_b:'अपना शहर बताएँ',
     c4_h:'कॉलेज कैंपस ट्रेनिंग',c4_p:'B.Tech, BCA और MCA छात्रों के लिए Linux, Git/GitHub और क्लाउड बेसिक्स पर बूटकैंप और सेमिनार।',c4_b:'कैंपस में आमंत्रित करें',
     c5_h:'कॉर्पोरेट IT ट्रेनिंग',c5_p:'IT ऑपरेशंस टीमों के लिए विशेष मॉड्यूल: Linux एडमिनिस्ट्रेशन, Ansible ऑटोमेशन, कंटेनर्स और क्लाउड सुरक्षा।',c5_b:'कॉर्पोरेट बैच का अनुरोध करें',
     c6_h:'Ask Nehra Anything (ANA)',c6_p:'YouTube पर होने वाले Ask Nehra Anything शो के आगामी एपिसोड के लिए अपना प्रश्न भेजें।',c6_b:'प्रश्न भेजें',
@@ -1776,6 +1778,9 @@ toolsDlg.addEventListener('close',function(){
 });
 function toolsHash(){if(location.hash==='#tools-hub')openTools();else if(toolsDlg.open){toolsPushed=false;closeModalSafe(toolsDlg)}}
 window.addEventListener('popstate',toolsHash);window.addEventListener('hashchange',toolsHash);toolsHash();
+
+/* ---------- Next meetup in the card: not after the day (in India) ---------- */
+document.querySelectorAll('[data-meetup-date]').forEach(function(el){if(el.dataset.meetupDate<new Date(Date.now()+198e5).toISOString().slice(0,10))el.remove()});
 
 /* ---------- Refund Policy Modal ---------- */
 var polDlg=$('polDlg');
@@ -2427,7 +2432,7 @@ var FILES={
 };
 function link(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
 function say(t,cls){if(!out)return;var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=link(t);out.appendChild(d);out.scrollTop=out.scrollHeight}
-function go(id){if(id==='tools-hub')return openTools();var el=$(id);if(el)el.scrollIntoView()}
+function go(id){if(id==='tools-hub')return openTools();if(id==='faq')document.dispatchEvent(new Event('nc-open-faq'));var el=$(id);if(el)el.scrollIntoView()}
 var STATIC={
  whoami:'student',pwd:'/home/student',hostname:'nehra-lab',id:'uid=1000(student) gid=1000(student) groups=1000(student),10(wheel)',
  date:null,uptime:' up 14 days, 6:42,  1 user,  load average: 0.06, 0.04, 0.01',
@@ -4215,8 +4220,15 @@ applyLanguage(curLang);
   .nc-q-why { color: var(--muted); }
 
   /* FAQ hub */
+  .nc-faq-tools { display: grid; gap: 10px; margin-bottom: 14px; }
+  #nc-faq-hub.short .nc-faq-tools, #nc-faq-hub.short .nc-faq-item:not(.top) { display: none; }
+  #nc-faq-more { margin-top: 8px; }
+  #nc-faq-more::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  #nc-faq-more[aria-expanded=true]::after { transform: translateY(2px) rotate(-135deg); }
   .nc-faq-item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; background: var(--paper); }
-  .nc-faq-item summary { cursor: pointer; font-weight: 600; }
+  .nc-faq-item summary { cursor: pointer; font-weight: 600; justify-content: flex-start; gap: 12px; }
+  .nc-faq-item summary::after { margin-left: auto; }
+  .nc-faq-item .nc-faq-badge { align-self: flex-start; flex-shrink: 0; margin: 1px 0 0; }
   .nc-faq-item p { margin: 8px 0 2px; }
   .nc-faq-badge { font: 700 .7rem var(--mono); padding: 2px 8px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); color: var(--green-d); margin-right: 6px; }
   .nc-muted { color: var(--muted); }

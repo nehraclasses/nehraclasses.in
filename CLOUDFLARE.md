@@ -43,3 +43,16 @@ Change plain variables in `wrangler.jsonc`, not in the dashboard, because each d
 4. Nothing to add for the redirect from `nehraclasses.in` to `https://www.nehraclasses.in`: `worker.js` does it.
 
 Keep the InfinityFree site until the new one works on the domain.
+
+## Meetup list
+
+The answers of the form on `/meetup/` are in the table `meetup` of the D1 database `nehraclasses`. Open Storage & Databases > D1 > `nehraclasses` > Console. The table exists after the first answer.
+
+| To see | Command |
+|---|---|
+| How many people in which city | `SELECT city, COUNT(DISTINCT contact) AS people FROM meetup GROUP BY city ORDER BY people DESC` |
+| Everybody, newest first | `SELECT saved, name, contact, city, role, interest, msg, meetup FROM meetup ORDER BY id DESC` |
+| People of one city | `SELECT name, contact FROM meetup WHERE city = 'Delhi NCR'` |
+| Delete a person who asks for it | `DELETE FROM meetup WHERE contact = '+919876543210'` |
+
+Phone numbers are saved as `+91…`, emails in small letters. `meetup` is the date of the meetup, or empty when no date was fixed. These are personal details: do not put the list into this public repository.

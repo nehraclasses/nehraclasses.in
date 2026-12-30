@@ -1,0 +1,25 @@
+{
+  "date": "",
+  "time": "", "time_hi": "",
+  "city": "", "city_hi": "",
+  "venue": "", "venue_hi": "",
+  "topic": "", "topic_hi": "",
+  "map": "",
+  "cities": [
+    ["Delhi NCR", "दिल्ली NCR"],
+    ["Modinagar / Meerut", "मोदीनगर / मेरठ"],
+    ["Lucknow", "लखनऊ"],
+    ["Jaipur", "जयपुर"],
+    ["Chandigarh", "चंडीगढ़"],
+    ["Dehradun", "देहरादून"],
+    ["Patna", "पटना"],
+    ["Indore / Bhopal", "इंदौर / भोपाल"],
+    ["Ahmedabad", "अहमदाबाद"],
+    ["Mumbai", "मुंबई"],
+    ["Pune", "पुणे"],
+    ["Hyderabad", "हैदराबाद"],
+    ["Bengaluru", "बेंगलुरु"],
+    ["Chennai", "चेन्नई"],
+    ["Kolkata", "कोलकाता"]
+  ]
+}
