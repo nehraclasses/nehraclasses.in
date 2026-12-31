@@ -11,6 +11,9 @@ export const T = {
     form: "Tell us you want to come", name: "Your name", contact: "WhatsApp number or email", city: "Your city", pick: "Select your city", choose: "Select", other: "Another city", otherName: "Name of your city",
     role: "You are", roles: [["student", "Student"], ["fresher", "Fresher, looking for a job"], ["working", "Working professional"], ["other", "Other"]],
     interest: "What interests you most?", interests: [["linux", "Linux"], ["devops", "DevOps and containers"], ["cloud", "Cloud"], ["networking", "Networking"], ["career", "Career and interviews"]],
+    day: "Which day suits you?", days: [["sat", "Saturday"], ["sun", "Sunday"], ["any", "Any day"]],
+    people: "How many people will come?", peoples: [["1", "Only me"], ["2", "2 people"], ["3", "3 people"], ["4", "4 or more"]],
+    help: "Can you help with the meetup?", helps: [["venue", "I can arrange a place"], ["speak", "I can speak on a topic"], ["organise", "I can help to organise"], ["no", "Not now"]],
     msg: "Message (optional)", agree: "I am 18 or older. Nehra Classes may save these details and contact me about meetups.",
     send: "Send", sending: "Sending…", ok: "Thank you! Your details are saved. We will tell you about the meetup.", again: "Fill in the form again",
     privacyH: "Your details", privacy: "We save only what you enter here and use it only to plan meetups and to tell you about them. The list is never shown on the website. To have your details deleted, write to",
@@ -25,6 +28,9 @@ export const T = {
     form: "बताएँ कि आप आना चाहते हैं", name: "आपका नाम", contact: "WhatsApp नंबर या ईमेल", city: "आपका शहर", pick: "अपना शहर चुनें", choose: "चुनें", other: "दूसरा शहर", otherName: "अपने शहर का नाम लिखें",
     role: "आप कौन हैं", roles: [["student", "छात्र"], ["fresher", "फ्रेशर, नौकरी की तलाश में"], ["working", "नौकरी में"], ["other", "अन्य"]],
     interest: "सबसे ज़्यादा रुचि किसमें है?", interests: [["linux", "Linux"], ["devops", "DevOps और कंटेनर"], ["cloud", "क्लाउड"], ["networking", "नेटवर्किंग"], ["career", "करियर और इंटरव्यू"]],
+    day: "कौन सा दिन ठीक रहेगा?", days: [["sat", "शनिवार"], ["sun", "रविवार"], ["any", "कोई भी दिन"]],
+    people: "कितने लोग आएँगे?", peoples: [["1", "सिर्फ़ मैं"], ["2", "2 लोग"], ["3", "3 लोग"], ["4", "4 या ज़्यादा"]],
+    help: "क्या आप मीटअप में मदद कर सकते हैं?", helps: [["venue", "जगह दिला सकता/सकती हूँ"], ["speak", "किसी विषय पर बोल सकता/सकती हूँ"], ["organise", "व्यवस्था में मदद कर सकता/सकती हूँ"], ["no", "अभी नहीं"]],
     msg: "संदेश (ज़रूरी नहीं)", agree: "मेरी उम्र 18 साल या उससे ज़्यादा है। Nehra Classes ये जानकारी सेव कर सकता है और मीटअप के बारे में मुझसे संपर्क कर सकता है।",
     send: "भेजें", sending: "भेजा जा रहा है…", ok: "धन्यवाद! आपकी जानकारी सेव हो गई। मीटअप के बारे में हम आपको बताएँगे।", again: "फ़ॉर्म दोबारा भरें",
     privacyH: "आपकी जानकारी", privacy: "हम सिर्फ़ वही सेव करते हैं जो आप यहाँ भरते हैं, और उसे सिर्फ़ मीटअप की योजना बनाने और आपको उसकी सूचना देने के लिए इस्तेमाल करते हैं। यह सूची वेबसाइट पर कभी नहीं दिखाई जाती। अपनी जानकारी हटवाने के लिए यहाँ लिखें:",
@@ -75,6 +81,8 @@ ${next}<section class="mt-box" id="mtSoon"${m.date ? " hidden" : ""}><h2>${esc(t
 <label>${esc(t.city)}<select name="city" required><option value="">${esc(t.pick)}</option>${cities(m, lang, opt)}<option value="other">${esc(t.other)}</option></select></label>
 <label id="mtOther" hidden>${esc(t.otherName)}<input name="other" maxlength="60" autocomplete="address-level2"></label>
 <div class="mt-two"><label>${esc(t.role)}<select name="role"><option value="">${esc(t.choose)}</option>${opt(t.roles)}</select></label><label>${esc(t.interest)}<select name="interest"><option value="">${esc(t.choose)}</option>${opt(t.interests)}</select></label></div>
+<div class="mt-two"><label id="mtDay">${esc(t.day)}<select name="day"><option value="">${esc(t.choose)}</option>${opt(t.days)}</select></label><label>${esc(t.people)}<select name="people"><option value="">${esc(t.choose)}</option>${opt(t.peoples)}</select></label></div>
+<label>${esc(t.help)}<select name="help"><option value="">${esc(t.choose)}</option>${opt(t.helps)}</select></label>
 <label>${esc(t.msg)}<textarea name="msg" rows="3" maxlength="500"></textarea></label>
 <label class="mt-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <label class="mt-agree"><input type="checkbox" name="agree"><span>${esc(t.agree)}</span></label>
@@ -91,6 +99,7 @@ var T=${JSON.stringify({ ...T[lang].bad, send: T[lang].send, sending: T[lang].se
 var $=function(i){return document.getElementById(i)},f=$('mtForm'),err=$('mtErr'),wa=$('mtWa'),btn=f.querySelector('[type=submit]'),next=$('mtNext');
 var today=new Date(Date.now()+198e5).toISOString().slice(0,10); // the day in India
 if(next&&next.dataset.meetupDate<today){next.hidden=true;$('mtSoon').hidden=false;next=null}
+if(next)$('mtDay').hidden=true; // the date is fixed: no question about the day
 function city(){return f.city.value==='other'?f.other.value.trim():f.city.value}
 f.city.onchange=function(){var o=f.city.value==='other';$('mtOther').hidden=!o;if(o)f.other.focus()};
 function bad(k,el){err.textContent=T[k];err.hidden=false;wa.hidden=k!=='fail';if(el)el.focus()}
@@ -103,14 +112,14 @@ f.onsubmit=function(e){
   if(city().length<2)return bad('city',f.city.value==='other'?f.other:f.city);
   if(!f.agree.checked)return bad('agree',f.agree);
   btn.disabled=true;btn.textContent=T.sending;
-  fetch('/meetup/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,contact:c,city:city(),role:f.role.value,interest:f.interest.value,msg:f.msg.value,agree:true,website:f.website.value,meetup:next?next.dataset.meetupDate:'',lang:document.documentElement.lang}),signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined})
+  fetch('/meetup/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,contact:c,city:city(),role:f.role.value,interest:f.interest.value,day:next?'':f.day.value,people:f.people.value,help:f.help.value,msg:f.msg.value,agree:true,website:f.website.value,meetup:next?next.dataset.meetupDate:'',lang:document.documentElement.lang}),signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined})
   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
     if(j.ok){f.hidden=true;$('mtOk').hidden=false;$('mtOk').focus();return}
     bad(r.status===429?'many':T[j.error]&&j.error!=='fail'?j.error:'fail');
   })}).catch(function(){bad('fail')}).then(function(){btn.disabled=false;btn.textContent=T.send});
 };
 wa.onclick=function(){var o=function(s){return s.value?s.options[s.selectedIndex].text:''};
-  window.open('https://api.whatsapp.com/send?phone=919410219232&text='+encodeURIComponent('Nehra Classes Meetup\\n'+f.name.value+'\\n'+f.contact.value+'\\n'+city()+'\\n'+[o(f.role),o(f.interest),f.msg.value].filter(Boolean).join('\\n')),'_blank','noopener')};
+  window.open('https://api.whatsapp.com/send?phone=919410219232&text='+encodeURIComponent('Nehra Classes Meetup\\n'+f.name.value+'\\n'+f.contact.value+'\\n'+city()+'\\n'+[o(f.role),o(f.interest),next?'':o(f.day),o(f.people),o(f.help),f.msg.value].filter(Boolean).join('\\n')),'_blank','noopener')};
 $('mtAgain').onclick=function(){f.reset();f.city.onchange();$('mtOk').hidden=true;f.hidden=false;f.name.focus()};
 })();
 </script>`;

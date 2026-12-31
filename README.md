@@ -25,7 +25,7 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | Price date shown under the courses | `price_note` in `index.html`, in both languages |
 | FAQ | `faq-data.js`. `top: true`: the questions that show before "See all questions" is pressed |
 | Next meetup (date, city, place, topic) and the list of cities | `meetup.json`. Date as `2027-02-14`; empty: the page says that the next meetup is being planned. After the day the page does that by itself. Cities by state: `["English", "हिन्दी"]`, a third text is a longer English label |
-| Meetup page and its texts | `tools/meetup.mjs`; the form is saved by `functions/meetup.js`; the list: see "Meetup list" in [CLOUDFLARE.md](CLOUDFLARE.md) |
+| Meetup page and its texts | `tools/meetup.mjs`; the form is saved by `functions/meetup.js`; the list: see "Private pages" in [CLOUDFLARE.md](CLOUDFLARE.md) |
 | NehraXterm privacy policy (all platforms) | `partials/xterm-privacy.html` and `partials/xterm-privacy.hi.html`; change both (date and first lines: `PRIV` in `tools/build.mjs`). Keep the address `/nehraxterm-privacy.html`: the app opens it |
 | NehraXterm downloads | `downloads.json`, `downloads-android.json`, and `downloads-ios.json` when the iOS app is out |
 | NehraXterm Pro: version, files, SHA-256 | `downloads-pro.json` (`released`, `size` and `sha256` may stay empty) |
@@ -49,7 +49,7 @@ Course pages, the Hindi site, the sitemap and structured data are created from t
 
 ## Hosting
 
-Cloudflare Workers: see [CLOUDFLARE.md](CLOUDFLARE.md). `worker.js` sends `/ai.php`, `/counter.php`, `/live.json` (next YouTube live stream) and `/meetup/join` (meetup form) to the code in `functions/`; everything else is a static file from `dist/`.
+Cloudflare Workers: see [CLOUDFLARE.md](CLOUDFLARE.md). `worker.js` sends `/ai.php`, `/counter.php`, `/live.json` (next YouTube live stream), `/meetup/join` (meetup form) and `/login` (private pages of the owner) to the code in `functions/`; everything else is a static file from `dist/`.
 
 `ai.php`, `counter.php`, `.htaccess` and `private/` are the versions for a PHP host. The build never copies them to `dist/`.
 

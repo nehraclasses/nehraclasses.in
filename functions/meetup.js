@@ -1,11 +1,15 @@
 // POST /meetup/join: saves an answer of the form on /meetup/ in the D1 table "meetup". Nothing reads the table for visitors.
-// See the list: Cloudflare > Storage & Databases > D1 > nehraclasses (CLOUDFLARE.md, "Meetup list").
+// See the list: /login (CLOUDFLARE.md, "Private pages").
 import { json, hashIp, withDb } from "./_shared.js";
 
 const PER_HOUR = 20; // answers from one internet connection (a whole class may share one)
 const PER_DAY = 1000; // all answers together
 const ROLES = ["student", "fresher", "working", "other"];
 const INTERESTS = ["linux", "devops", "cloud", "networking", "career"];
+const DAYS = ["sat", "sun", "any"];
+const PEOPLE = ["1", "2", "3", "4"]; // 4: four or more
+const HELP = ["venue", "speak", "organise", "no"];
+const one = (list, v) => (list.includes(v) ? v : "");
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
 export function check(b) {
@@ -21,7 +25,7 @@ export function check(b) {
   const city = clean(b.city, 60).replace(/(^|[\s/(-])([a-z])/g, (_, a, c) => a + c.toUpperCase());
   if (city.length < 2) return { error: "city" };
   if (b.agree !== true) return { error: "agree" };
-  return { row: { name, contact, city, role: ROLES.includes(b.role) ? b.role : "", interest: INTERESTS.includes(b.interest) ? b.interest : "", msg: clean(b.msg, 500),
+  return { row: { name, contact, city, role: one(ROLES, b.role), interest: one(INTERESTS, b.interest), day: one(DAYS, b.day), people: one(PEOPLE, b.people), help: one(HELP, b.help), msg: clean(b.msg, 500),
     meetup: /^\d{4}-\d\d-\d\d$/.test(b.meetup) ? b.meetup : "", lang: b.lang === "hi" ? "hi" : "en" } };
 }
 
@@ -49,9 +53,9 @@ export async function onRequest({ request, env }) {
     });
     if (limited) return json(429, { ok: false, error: "many" });
     // The same person for the same meetup: the new answer replaces the old one.
-    await env.DB.prepare(`INSERT INTO meetup (saved, meetup, name, contact, city, role, interest, msg, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(contact, meetup) DO UPDATE SET saved = excluded.saved, name = excluded.name, city = excluded.city, role = excluded.role, interest = excluded.interest, msg = excluded.msg, lang = excluded.lang`)
-      .bind(now, r.meetup, r.name, r.contact, r.city, r.role, r.interest, r.msg, r.lang).run();
+    await withDb(env, (db) => db.prepare(`INSERT INTO meetup (saved, meetup, name, contact, city, role, interest, msg, lang, day, people, help) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(contact, meetup) DO UPDATE SET saved = excluded.saved, name = excluded.name, city = excluded.city, role = excluded.role, interest = excluded.interest, msg = excluded.msg, lang = excluded.lang, day = excluded.day, people = excluded.people, help = excluded.help`)
+      .bind(now, r.meetup, r.name, r.contact, r.city, r.role, r.interest, r.msg, r.lang, r.day, r.people, r.help).run());
     return json(200, { ok: true });
   } catch (e) {
     console.error("meetup:", e && e.message); // never the answer itself

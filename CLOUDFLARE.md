@@ -25,6 +25,7 @@ Project > Settings > Variables and Secrets. Choose type **Secret** for all.
 |---|---|
 | `NEHRA_GEMINI_API_KEY` | Gemini API key |
 | `HASH_SECRET` | Any long random text |
+| `ADMIN_PASSWORD` | Password of the private pages under `/login`, 14 characters or more. Without it they stay closed. A new password logs everybody out |
 | `YOUTUBE_API_KEY` | Google Cloud API key, restricted to YouTube Data API v3. Optional: without it the live class timer uses the weekly timetable (Mon, Wed, Fri 9:30 PM IST) |
 
 Change plain variables in `wrangler.jsonc`, not in the dashboard, because each deploy replaces them.
@@ -46,13 +47,23 @@ Keep the InfinityFree site until the new one works on the domain.
 
 ## Meetup list
 
-The answers of the form on `/meetup/` are in the table `meetup` of the D1 database `nehraclasses`. Open Storage & Databases > D1 > `nehraclasses` > Console. The table exists after the first answer.
+The answers of the form on `/meetup/` are in the table `meetup` of the D1 database `nehraclasses`.
+
+Easy way: [Private pages](#private-pages).
+
+With SQL: open Storage & Databases > D1 > `nehraclasses` > Console. The table exists after the first answer.
 
 | To see | Command |
 |---|---|
 | How many people in which city | `SELECT city, COUNT(DISTINCT contact) AS people FROM meetup GROUP BY city ORDER BY people DESC` |
-| Everybody, newest first | `SELECT saved, name, contact, city, role, interest, msg, meetup FROM meetup ORDER BY id DESC` |
+| Everybody, newest first | `SELECT saved, name, contact, city, role, interest, day, people, help, msg, meetup FROM meetup ORDER BY id DESC` |
 | People of one city | `SELECT name, contact FROM meetup WHERE city = 'Delhi NCR'` |
 | Delete a person who asks for it | `DELETE FROM meetup WHERE contact = '+919876543210'` |
 
 Phone numbers are saved as `+91…`, emails in small letters. `meetup` is the date of the meetup, or empty when no date was fixed. These are personal details: do not put the list into this public repository.
+
+## Private pages
+
+`https://www.nehraclasses.in/login`, with the password from the secret `ADMIN_PASSWORD`. The menu has the meetup list: people by city, search, Excel file, delete. Do not share the password.
+
+A new list: write a file like `functions/admin-meetup.js` and add it to `PAGES` in `functions/admin.js`.

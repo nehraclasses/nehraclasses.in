@@ -1,9 +1,10 @@
-// Entry point on Cloudflare Workers. Four paths run code; pages come from dist/ after the address check.
+// Entry point on Cloudflare Workers. Five paths run code; pages come from dist/ after the address check.
 // Images, scripts and other files skip this code (run_worker_first in wrangler.jsonc).
 import { onRequest as ai } from "./functions/ai.php.js";
 import { onRequestGet as counter } from "./functions/counter.php.js";
 import { onRequestGet as live } from "./functions/live.js";
 import { onRequest as meetup } from "./functions/meetup.js";
+import { onRequest as admin } from "./functions/admin.js";
 
 const ROOT = "nehraclasses.in";
 const WWW = "www.nehraclasses.in";
@@ -32,6 +33,7 @@ export default {
       url.protocol = "https:";
       return Response.redirect(url.href, 301);
     }
+    if (pathname === "/login" || pathname.startsWith("/login/")) return admin({ request, env });
     return env.ASSETS.fetch(request);
   },
 };

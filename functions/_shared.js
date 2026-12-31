@@ -19,18 +19,26 @@ export async function hashIp(request, env) {
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Runs fn(db); creates the tables the first time they are missing.
+// Columns that came later. withDb adds them to an older table.
+const LATER = ["ALTER TABLE meetup ADD COLUMN day TEXT", "ALTER TABLE meetup ADD COLUMN people TEXT", "ALTER TABLE meetup ADD COLUMN help TEXT"];
+
+// Runs fn(db); creates the tables or adds the columns the first time they are missing.
 export async function withDb(env, fn) {
   try {
     return await fn(env.DB);
   } catch (e) {
-    if (!/no such table/i.test(String(e && e.message))) throw e;
+    const why = String(e && e.message);
+    if (/no such column|has no column named/i.test(why)) {
+      for (const sql of LATER) await env.DB.prepare(sql).run().catch((x) => { if (!/duplicate column/i.test(String(x && x.message))) throw x; });
+      return fn(env.DB);
+    }
+    if (!/no such table/i.test(why)) throw e;
     const start = Math.max(0, parseInt(env.COUNTER_START || "0", 10) || 0);
     await env.DB.batch([
       env.DB.prepare("CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY, n INTEGER NOT NULL)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS visitors (h TEXT PRIMARY KEY, t INTEGER NOT NULL)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_rate (h TEXT NOT NULL, w INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (h, w))"),
-      env.DB.prepare("CREATE TABLE IF NOT EXISTS meetup (id INTEGER PRIMARY KEY, saved TEXT NOT NULL, meetup TEXT NOT NULL, name TEXT NOT NULL, contact TEXT NOT NULL, city TEXT NOT NULL, role TEXT, interest TEXT, msg TEXT, lang TEXT, UNIQUE (contact, meetup))"),
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS meetup (id INTEGER PRIMARY KEY, saved TEXT NOT NULL, meetup TEXT NOT NULL, name TEXT NOT NULL, contact TEXT NOT NULL, city TEXT NOT NULL, role TEXT, interest TEXT, msg TEXT, lang TEXT, day TEXT, people TEXT, help TEXT, UNIQUE (contact, meetup))"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS meetup_rate (h TEXT NOT NULL, w INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (h, w))"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS live_cache (id INTEGER PRIMARY KEY, t INTEGER NOT NULL, body TEXT)"),
       env.DB.prepare("INSERT OR IGNORE INTO counter (id, n) VALUES (1, ?)").bind(start),
