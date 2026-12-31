@@ -38,7 +38,7 @@ Needs Node 18 or newer and no packages. The result goes into `dist/`. Only `dist
 | Cyber Safety Challenge download | `downloads-cyber.json`. The workflow "Publish to website" in `NehraCyberSafetyChallenge` replaces it with every version tag |
 | Downloads page and pop-up (More > Downloads) | Texts: `APPS` in `tools/pages.mjs`; styles: `partials/downloads.css`; pictures: `apps/`. Versions and links come from `downloads*.json` |
 | Demo videos of NehraXterm and NehraXterm Pro | YouTube ids in `tools/video.mjs`. They show on the home page, Downloads, Install, `/nehraxterm/` and `/pro/`; `demo-video.js` plays them |
-| Install page `/install/` (More > Install) | `tools/install.mjs` (English and Hindi). Links to the Microsoft Store and the Snap Store for all pages: `STORES` in the same file |
+| Install page `/install/` (More > Install) | `tools/install.mjs` (English and Hindi). Links to the Microsoft Store, the Snap Store and the PhonePe Appstore for all pages: `STORES` in the same file |
 | Install guides | `partials/xterm-guides.html` |
 | Lab tools (pop-up on the home page and page `/tools/`) | `index.html`: between `tools-start` and `tools-end`. The build makes `/tools/` from the same part |
 | Tool pages and page titles | `tools/pages.mjs` |

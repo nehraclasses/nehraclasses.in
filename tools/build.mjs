@@ -119,7 +119,7 @@ function privacy(lang, P = PRIV, path = PRIVACY_PATH) {
 const DL_ICON = literal(src, "var DL_ICON={");
 const dlData = (f) => (fs.existsSync(f) ? JSON.parse(read(f)) : { tool: {}, files: [] });
 const OS_NAME = { windows: "Windows", linux: "Linux", macos: "macOS", android: "Android", ios: "iPhone / iPad" };
-function platformBlock(os, data, lang, head) {
+function platformBlock(os, data, lang, head, app) {
   const d = I18N[lang], a = APPS[lang], t = data.tool ?? {};
   const files = (data.files ?? []).filter((f) => f.platform === os);
   const rows = files.map((f) => {
@@ -131,7 +131,7 @@ function platformBlock(os, data, lang, head) {
   });
   if (!rows.length) rows.push(`<div class="app-file"><div><b>${OS_NAME[os]}</b><small>${esc(os === "ios" ? d.dl_ios_soon : d.dl_none)}</small></div><span class="app-soon">${esc(d.dl_soon)}</span></div>`);
   const link = /^https:\/\//.test(t.changelog_url ?? "") ? `<a href="${esc(t.changelog_url)}" target="_blank" rel="noopener">${esc(d.dl_changelog)}</a>` : "";
-  return `<div class="app-plat"><div class="app-plat-h"><span class="dl-ico">${DL_ICON[os]}</span><${head} class="os-name">${OS_NAME[os]}</${head}>${files.length && t.version ? `<span>${esc(d.dl_version)} ${esc(t.version)}</span>${t.released ? `<span>${esc(d.dl_released)}: ${esc(t.released)}</span>` : ""}${link}` : ""}</div>${storeRow(data === PRO ? "nehraxterm-pro" : data === DL ? "nehraxterm" : "", os, lang)}${rows.join("")}</div>`;
+  return `<div class="app-plat"><div class="app-plat-h"><span class="dl-ico">${DL_ICON[os]}</span><${head} class="os-name">${OS_NAME[os]}</${head}>${files.length && t.version ? `<span>${esc(d.dl_version)} ${esc(t.version)}</span>${t.released ? `<span>${esc(d.dl_released)}: ${esc(t.released)}</span>` : ""}${link}` : ""}</div>${storeRow(app, os, lang)}${rows.join("")}</div>`;
 }
 const PRO = dlData("downloads-pro.json");
 const buyBtn = (lang, cls = "btn green") => `<a class="${cls}" href="${base(lang)}/pro/#buy">${esc(APPS[lang].pro.buy)}</a>`;
@@ -165,7 +165,7 @@ function downloadsBody(lang, popup) {
   const sec = (id, icon, x, blocks, links, extra = "") => `<section class="app-sec${x === a.pro ? " pro" : ""}" id="${pre}${id}" style="padding-block:24px">
 <div class="app-top"><img src="/apps/${icon}.webp" alt="" width="64" height="64" loading="lazy"><div><h${h} class="app-name">${esc(x.name)}</h${h}><p>${esc(x.tag)}</p></div></div>
 ${x === a.cyber ? "" : demoVideo(id, lang, esc) + "\n"}<p class="app-desc">${esc(x.desc)}</p>
-${x.chips ? `<ul class="dl-chips">${x.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>\n` : ""}${extra}${blocks.map(([os, data]) => platformBlock(os, data, lang, `h${h + 1}`)).join("\n")}
+${x.chips ? `<ul class="dl-chips">${x.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>\n` : ""}${extra}${blocks.map(([os, data]) => platformBlock(os, data, lang, `h${h + 1}`, id)).join("\n")}
 ${x.note ? `<p class="app-note">${esc(x.note)}</p>` : ""}
 <p class="app-links">${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join("")}</p>
 </section>`;

@@ -44,3 +44,4 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 ## Microsoft Store and Snap Store (2026-12-31)
 
 - Links to both stores for NehraXterm and NehraXterm Pro on the home page, Downloads, Install, `/nehraxterm/` and `/pro/`, with the emoji of the system.
+- Links to the PhonePe Appstore for the Android apps NehraXterm and Nehra Cyber Safety Challenge.

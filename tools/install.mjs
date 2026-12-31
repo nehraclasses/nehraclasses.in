@@ -11,15 +11,16 @@ const SNAP_URL = "https://snapcraft.io/nehraxterm";
 const PRO_STORE_ID = "9N7J1MQDZT98", PRO_STORE_URL = `https://apps.microsoft.com/detail/${PRO_STORE_ID}`, PRO_SNAP_URL = "https://snapcraft.io/nehraxterm-pro";
 
 // Store buttons on the home page, Downloads, /pro/, /nehraxterm/ and here. The emoji are pictures (Noto Emoji), because Windows 10 has no window emoji.
-export const STORES = { nehraxterm: { windows: STORE_URL, linux: SNAP_URL }, "nehraxterm-pro": { windows: PRO_STORE_URL, linux: PRO_SNAP_URL } };
-const STORE_NAME = { windows: "Microsoft Store", linux: "Snap Store" };
-const emoji = (os) => `<img class="st-emo" src="/apps/emoji-${os}.webp" alt="${os === "windows" ? "Windows" : "Linux"}" width="22" height="22">`;
-export const storeButtons = (app) => `<p class="st-btns">${["windows", "linux"].map((os) => `<a class="btn sm" href="${STORES[app][os]}" target="_blank" rel="noopener">${emoji(os)} ${STORE_NAME[os]}</a>`).join("")}</p>`;
+const PHONEPE = "https://www.phonepeappstore.com/apps", PHONEPE_URL = `${PHONEPE}/tools/nehraxterm/in.nehraclasses.nehraxterm/`;
+export const STORES = { nehraxterm: { windows: STORE_URL, linux: SNAP_URL, android: PHONEPE_URL }, "nehraxterm-pro": { windows: PRO_STORE_URL, linux: PRO_SNAP_URL }, "cyber-safety": { android: `${PHONEPE}/education/cyber-challenge/in.nehraclasses.cybersafetychallenge/` } };
+const STORE_NAME = { windows: "Microsoft Store", linux: "Snap Store", android: "PhonePe Appstore" }, STORE_OS = { windows: "Windows", linux: "Linux", android: "Android" };
+const emoji = (os) => `<img class="st-emo" src="/apps/emoji-${os}.webp" alt="${STORE_OS[os]}" width="22" height="22">`;
+export const storeButtons = (app) => `<p class="st-btns">${Object.keys(STORES[app]).map((os) => `<a class="btn sm" href="${STORES[app][os]}" target="_blank" rel="noopener">${emoji(os)} ${STORE_NAME[os]}</a>`).join("")}</p>`;
 /** The store as the first line of a system on the Downloads page. */
 export function storeRow(app, os, lang) {
   if (!STORES[app]?.[os]) return "";
-  const hi = lang === "hi", name = app === "nehraxterm" ? "NehraXterm" : "NehraXterm Pro";
-  const note = os === "windows" ? (hi ? "अपडेट Store से अपने-आप आते हैं" : "The Store keeps it up to date") : (hi ? "Ubuntu और snap वाले दूसरे Linux के लिए · अपडेट अपने-आप आते हैं" : "For Ubuntu and other Linux with snap · updates by itself");
+  const hi = lang === "hi", name = { nehraxterm: "NehraXterm", "nehraxterm-pro": "NehraXterm Pro", "cyber-safety": "Nehra Cyber Safety Challenge" }[app];
+  const note = os === "android" ? (hi ? "फ़ोन पर पेज खोलें, या कंप्यूटर पर पेज का QR कोड स्कैन करें" : "Open the page on your phone, or scan its QR code from a computer") : os === "windows" ? (hi ? "अपडेट Store से अपने-आप आते हैं" : "The Store keeps it up to date") : (hi ? "Ubuntu और snap वाले दूसरे Linux के लिए · अपडेट अपने-आप आते हैं" : "For Ubuntu and other Linux with snap · updates by itself");
   const wait = app === "nehraxterm-pro" && os === "windows" ? (hi ? " · Microsoft की जाँच पूरी होने पर खुलेगा" : " · opens when Microsoft has finished its check") : "";
   return `<div class="app-file"><div><b>${emoji(os)} ${STORE_NAME[os]}</b><small>${note}${wait}</small></div><a class="btn green sm" href="${STORES[app][os]}" target="_blank" rel="noopener" aria-label="${name}: ${STORE_NAME[os]}">${hi ? "Store खोलें" : "Open store"}</a></div>`;
 }
@@ -135,6 +136,10 @@ ${way(t.cli, [["Apple Silicon", dmg], ["Intel", dmgIntel]].map(([n, f]) => `<p><
 ${faq([s("“NehraXterm is damaged and can't be opened”", "“NehraXterm is damaged and can't be opened” आ रहा है"), `${s("macOS shows this for apps that are not signed with an Apple certificate. If you downloaded the file from this website, run this and open the app again:", "जिन ऐप पर Apple का certificate नहीं होता, उन पर macOS यह दिखाता है। फ़ाइल इसी वेबसाइट से ली है, तो यह चलाकर ऐप दोबारा खोलें:")}${code("xattr -cr /Applications/NehraXterm.app")}`])}`],
 
     ["android", "Android", s("Android 7.0 or newer", "Android 7.0 या नया"), `
+<h3>PhonePe Appstore</h3>
+${btn(PHONEPE_URL, emoji("android") + " " + s("Open in PhonePe Appstore", "PhonePe Appstore में खोलें"))}
+${way(s("On your phone", "अपने फ़ोन पर"), ol(s("Open the page above on your phone. On a computer, scan the QR code on that page.", "ऊपर वाला पेज फ़ोन पर खोलें। कंप्यूटर पर हों, तो उस पेज का QR कोड स्कैन करें।"), s("If you do not have the PhonePe Appstore yet, install it when the page asks.", "PhonePe Appstore फ़ोन में न हो, तो पेज के कहने पर उसे इंस्टॉल करें।"), s("Check that the app is <b>NehraXterm</b> by <b>Vikas Nehra</b>, then tap <b>Install</b>.", "देख लें कि ऐप <b>NehraXterm</b> है और नाम <b>Vikas Nehra</b> लिखा है, फिर <b>Install</b> दबाएँ।")))}
+<h3>${s("APK file from this website", "इस वेबसाइट से APK फ़ाइल")}</h3>
 ${way(t.gui, ol(s(`On your phone, download the ${link(apk.url, "APK file")}.`, `अपने फ़ोन पर ${link(apk.url, "APK फ़ाइल")} डाउनलोड करें।`), s("Open the file from the notification or the <b>Files</b> app.", "नोटिफ़िकेशन या <b>Files</b> ऐप से फ़ाइल खोलें।"), s("If Android asks, allow your browser to install apps (<b>Install unknown apps</b>). You can turn this off again afterwards.", "Android पूछे, तो अपने ब्राउज़र को ऐप इंस्टॉल करने की अनुमति दें (<b>Install unknown apps</b>)। बाद में इसे फिर बंद कर सकते हैं।"), s("Tap <b>Install</b>, then <b>Open</b>.", "<b>Install</b> दबाएँ, फिर <b>Open</b>।")))}
 ${way(`${t.cli} (adb)`, `<p>${s("From a computer with <code>adb</code>, with USB debugging turned on in the phone:", "जिस कंप्यूटर में <code>adb</code> हो, वहाँ से। फ़ोन में USB debugging चालू होना चाहिए:")}</p>${code(`curl -fLO ${apk.url}\nadb install -r ${apk.name}`)}`)}
 <h3>${t.upd}</h3>
