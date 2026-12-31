@@ -4,9 +4,25 @@
 import { VIDEO } from "./video.mjs";
 
 // Set live to true when Partner Center shows "In the Store". The button and the "Coming soon" texts then change by themselves.
-export const MS_STORE = { id: "9PMV2C4MVP07", live: false };
+export const MS_STORE = { id: "9PMV2C4MVP07", live: true };
 const STORE_URL = `https://apps.microsoft.com/detail/${MS_STORE.id}`;
 const SNAP_URL = "https://snapcraft.io/nehraxterm";
+// NehraXterm Pro in the Microsoft Store. The address opens by itself as soon as Microsoft has passed the app.
+const PRO_STORE_ID = "9N7J1MQDZT98", PRO_STORE_URL = `https://apps.microsoft.com/detail/${PRO_STORE_ID}`, PRO_SNAP_URL = "https://snapcraft.io/nehraxterm-pro";
+
+// Store buttons on the home page, Downloads, /pro/, /nehraxterm/ and here. The emoji are pictures (Noto Emoji), because Windows 10 has no window emoji.
+export const STORES = { nehraxterm: { windows: STORE_URL, linux: SNAP_URL }, "nehraxterm-pro": { windows: PRO_STORE_URL, linux: PRO_SNAP_URL } };
+const STORE_NAME = { windows: "Microsoft Store", linux: "Snap Store" };
+const emoji = (os) => `<img class="st-emo" src="/apps/emoji-${os}.webp" alt="${os === "windows" ? "Windows" : "Linux"}" width="22" height="22">`;
+export const storeButtons = (app) => `<p class="st-btns">${["windows", "linux"].map((os) => `<a class="btn sm" href="${STORES[app][os]}" target="_blank" rel="noopener">${emoji(os)} ${STORE_NAME[os]}</a>`).join("")}</p>`;
+/** The store as the first line of a system on the Downloads page. */
+export function storeRow(app, os, lang) {
+  if (!STORES[app]?.[os]) return "";
+  const hi = lang === "hi", name = app === "nehraxterm" ? "NehraXterm" : "NehraXterm Pro";
+  const note = os === "windows" ? (hi ? "अपडेट Store से अपने-आप आते हैं" : "The Store keeps it up to date") : (hi ? "Ubuntu और snap वाले दूसरे Linux के लिए · अपडेट अपने-आप आते हैं" : "For Ubuntu and other Linux with snap · updates by itself");
+  const wait = app === "nehraxterm-pro" && os === "windows" ? (hi ? " · Microsoft की जाँच पूरी होने पर खुलेगा" : " · opens when Microsoft has finished its check") : "";
+  return `<div class="app-file"><div><b>${emoji(os)} ${STORE_NAME[os]}</b><small>${note}${wait}</small></div><a class="btn green sm" href="${STORES[app][os]}" target="_blank" rel="noopener" aria-label="${name}: ${STORE_NAME[os]}">${hi ? "Store खोलें" : "Open store"}</a></div>`;
+}
 const REPO_URL = "https://www.nehraclasses.in/rpm/nehraxterm.repo";
 const KEY_URL = "https://www.nehraclasses.in/rpm/RPM-GPG-KEY-nehraclasses";
 const KEY_FPR = "C968 7937 A138 004E ABD3 7C62 08BE 91D2 7ECA 1DF5";
@@ -51,7 +67,7 @@ export function installPage(lang, { pro, proDnf, pc, android, dnfPkg, esc }) {
   const panels = [
     ["windows", "Windows", s("Windows 10 and 11, 64-bit", "Windows 10 और 11, 64-bit"), `
 <h3>Microsoft Store</h3>
-${M ? btn(STORE_URL, s("Open in Microsoft Store", "Microsoft Store में खोलें")) : `<p><span class="app-soon">Microsoft Store: ${t.soon}</span></p><p>${s("Microsoft is still checking the app. The two ways below will work as soon as it is live. Until then, use the setup file further down.", "Microsoft अभी ऐप की जाँच कर रहा है। नीचे के दोनों तरीके ऐप लाइव होते ही चलेंगे। तब तक उसके नीचे दी गई सेटअप फ़ाइल इस्तेमाल करें।")}</p>`}
+${M ? btn(STORE_URL, emoji("windows") + " " + s("Open in Microsoft Store", "Microsoft Store में खोलें")) : `<p><span class="app-soon">Microsoft Store: ${t.soon}</span></p><p>${s("Microsoft is still checking the app. The two ways below will work as soon as it is live. Until then, use the setup file further down.", "Microsoft अभी ऐप की जाँच कर रहा है। नीचे के दोनों तरीके ऐप लाइव होते ही चलेंगे। तब तक उसके नीचे दी गई सेटअप फ़ाइल इस्तेमाल करें।")}</p>`}
 ${way(t.gui, ol(s("Open <b>Microsoft Store</b> from the Start menu.", "Start मेन्यू से <b>Microsoft Store</b> खोलें।"), s("Search for <b>NehraXterm</b>. The publisher must be <b>Nehra Classes</b>.", "<b>NehraXterm</b> सर्च करें। Publisher में <b>Nehra Classes</b> लिखा होना चाहिए।"), s("Click <b>Get</b> or <b>Install</b>, then <b>Open</b>.", "<b>Get</b> या <b>Install</b> दबाएँ, फिर <b>Open</b>।")))}
 ${way(t.cli, `<p>${s("Open <b>Terminal</b> or <b>PowerShell</b> and run:", "<b>Terminal</b> या <b>PowerShell</b> खोलकर यह चलाएँ:")}</p>${code(`winget install --id ${MS_STORE.id} --source msstore`)}<p>${s("If it asks you to accept the terms, type <b>Y</b> and press Enter.", "शर्तें मानने के लिए पूछे, तो <b>Y</b> लिखकर Enter दबाएँ।")}</p>`)}
 <h3>${s("Setup file (.exe or .msi)", "सेटअप फ़ाइल (.exe या .msi)")}</h3>
@@ -67,7 +83,7 @@ ${faq([s("“winget” is not recognised", "“winget” नहीं पहच�
 
     ["ubuntu", "Ubuntu", s("Ubuntu 22.04 or newer, 64-bit (Intel or AMD)", "Ubuntu 22.04 या नया, 64-bit (Intel या AMD)"), `
 <h3>${s("App Center (Snap Store), recommended", "App Center (Snap Store), यही तरीका अपनाएँ")}</h3>
-${btn(SNAP_URL, s("Open in Snap Store", "Snap Store में खोलें"))}
+${btn(SNAP_URL, emoji("linux") + " " + s("Open in Snap Store", "Snap Store में खोलें"))}
 ${way(t.gui, ol(s("Open <b>App Center</b> (called <b>Ubuntu Software</b> on Ubuntu 22.04).", "<b>App Center</b> खोलें (Ubuntu 22.04 में इसका नाम <b>Ubuntu Software</b> है)।"), s("Search for <b>nehraxterm</b>. The publisher must be <b>Nehra Classes</b>.", "<b>nehraxterm</b> सर्च करें। Publisher में <b>Nehra Classes</b> लिखा होना चाहिए।"), s("Click <b>Install</b>, enter your password, then click <b>Open</b>.", "<b>Install</b> दबाएँ, अपना पासवर्ड डालें, फिर <b>Open</b> दबाएँ।")))}
 ${way(t.cli, `${code("sudo snap install nehraxterm")}<p>${s("Check it and start it:", "जाँचें और चलाएँ:")}</p>${code("snap list nehraxterm\nnehraxterm")}<p>${s("To use the SSH keys in your <code>~/.ssh</code> folder, run this once:", "अपने <code>~/.ssh</code> फ़ोल्डर की SSH keys इस्तेमाल करनी हों, तो यह एक बार चलाएँ:")}</p>${code("sudo snap connect nehraxterm:ssh-keys")}`)}
 <h3>${s("Package file (.deb)", "पैकेज फ़ाइल (.deb)")}</h3>
@@ -136,13 +152,19 @@ ${way(`${t.cli} (adb)`, `<p>${s("From a computer with <code>adb</code>, with USB
   const updPro = `<h3>${t.upd}</h3><p>${s("NehraXterm Pro tells you about a new version. You can also download the new file and install it over the old one.", "नया वर्ज़न आने पर NehraXterm Pro ख़ुद बताता है। नई फ़ाइल डाउनलोड करके पुराने के ऊपर भी इंस्टॉल कर सकते हैं।")}</p>`;
   const proPanels = [
     ["pro-windows", "Windows", s("Windows 10 and 11, 64-bit", "Windows 10 और 11, 64-bit"), `
+<h3>Microsoft Store</h3>
+${btn(PRO_STORE_URL, emoji("windows") + " " + s("Open in Microsoft Store", "Microsoft Store में खोलें"))}
+<p>${s("The page opens when Microsoft has finished its check. If it does not open yet, use the setup file below.", "यह पेज Microsoft की जाँच पूरी होने पर खुलेगा। अभी न खुले, तो नीचे दी गई सेटअप फ़ाइल इस्तेमाल करें।")}</p>
+${way(t.gui, ol(s("Open <b>Microsoft Store</b> and search for <b>NehraXterm Pro</b>. The publisher must be <b>Nehra Classes</b>.", "<b>Microsoft Store</b> खोलकर <b>NehraXterm Pro</b> सर्च करें। Publisher में <b>Nehra Classes</b> लिखा होना चाहिए।"), s("Click <b>Get</b> or <b>Install</b>, then <b>Open</b>. Updates come from the Store.", "<b>Get</b> या <b>Install</b> दबाएँ, फिर <b>Open</b>। अपडेट Store से आएँगे।")))}
+${way(t.cli, code(`winget install --id ${PRO_STORE_ID} --source msstore`))}
+<h3>${s("Setup file (.exe or .msi)", "सेटअप फ़ाइल (.exe या .msi)")}</h3>
 ${way(t.gui, ol(s(`Download the ${link(pExe.url, "setup file (.exe)")}. The ${link(pMsi.url, ".msi file")} is for IT admins.`, `${link(pExe.url, "सेटअप फ़ाइल (.exe)")} डाउनलोड करें। ${link(pMsi.url, ".msi फ़ाइल")} IT एडमिन के लिए है।`), s("Open the <b>Downloads</b> folder and double-click the file.", "<b>Downloads</b> फ़ोल्डर खोलकर फ़ाइल पर डबल-क्लिक करें।"), s("If you see “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. Do this only for the file from this website.", "“Windows protected your PC” दिखे, तो <b>More info</b> और फिर <b>Run anyway</b> दबाएँ। ऐसा सिर्फ़ इसी वेबसाइट की फ़ाइल के लिए करें।"), s(`Follow the steps, then open <b>${N}</b> from the Start menu.`, `स्क्रीन के स्टेप पूरे करें, फिर Start मेन्यू से <b>${N}</b> खोलें।`)))}
 ${way(t.cli, `<p>${s("In PowerShell:", "PowerShell में:")}</p>${code(`$f = "$env:USERPROFILE\\Downloads\\${pExe.name}"\nInvoke-WebRequest "${pExe.url}" -OutFile $f${pExe.sha ? `\n(Get-FileHash $f).Hash -eq "${pExe.sha}"` : ""}`)}${pExe.sha ? `<p>${s("The answer must be <b>True</b>. Then start the setup:", "जवाब <b>True</b> आना चाहिए। फिर सेटअप चलाएँ:")}</p>` : ""}${code("Start-Process $f")}`)}
 ${trial}${updPro}
 <h3>${t.rem}</h3><p>${s(`Open <b>Settings → Apps → Installed apps</b>, find <b>${N}</b> and choose <b>Uninstall</b>. Or run:`, `<b>Settings → Apps → Installed apps</b> खोलें, <b>${N}</b> ढूँढें और <b>Uninstall</b> चुनें। या यह चलाएँ:`)}</p>${code(`winget uninstall --name "${N}" --exact`)}`],
     ["pro-linux", "Linux", s("Ubuntu, Debian, AlmaLinux, Rocky Linux and Fedora, 64-bit (Intel or AMD)", "Ubuntu, Debian, AlmaLinux, Rocky Linux और Fedora, 64-bit (Intel या AMD)"), `
 ${PRO_SNAP ? `<h3>Ubuntu App Center</h3>
-${btn("https://snapcraft.io/nehraxterm-pro", s("Open in Snap Store", "Snap Store में खोलें"))}
+${btn(PRO_SNAP_URL, emoji("linux") + " " + s("Open in Snap Store", "Snap Store में खोलें"))}
 ${way(t.cli, code("sudo snap install nehraxterm-pro"))}
 ` : ""}<h3>Ubuntu / Debian (.deb)</h3>
 ${way(t.gui, ol(s(`Download the ${link(pDeb.url, ".deb file")}.`, `${link(pDeb.url, ".deb फ़ाइल")} डाउनलोड करें।`), s("Open it with your software app and click <b>Install</b>.", "उसे अपने सॉफ़्टवेयर ऐप में खोलें और <b>Install</b> दबाएँ।")))}

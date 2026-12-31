@@ -5,7 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import zlib from "node:zlib";
 import { TOOLS, UI, APPS } from "./pages.mjs";
-import { installPage } from "./install.mjs";
+import { installPage, storeButtons, storeRow } from "./install.mjs";
 import { demoVideo } from "./video.mjs";
 import { T as MEET, meetupBody, meetupLine, meetupScript } from "./meetup.mjs";
 import { lastmod } from "./lastmod.mjs";
@@ -131,7 +131,7 @@ function platformBlock(os, data, lang, head) {
   });
   if (!rows.length) rows.push(`<div class="app-file"><div><b>${OS_NAME[os]}</b><small>${esc(os === "ios" ? d.dl_ios_soon : d.dl_none)}</small></div><span class="app-soon">${esc(d.dl_soon)}</span></div>`);
   const link = /^https:\/\//.test(t.changelog_url ?? "") ? `<a href="${esc(t.changelog_url)}" target="_blank" rel="noopener">${esc(d.dl_changelog)}</a>` : "";
-  return `<div class="app-plat"><div class="app-plat-h"><span class="dl-ico">${DL_ICON[os]}</span><${head} class="os-name">${OS_NAME[os]}</${head}>${files.length && t.version ? `<span>${esc(d.dl_version)} ${esc(t.version)}</span>${t.released ? `<span>${esc(d.dl_released)}: ${esc(t.released)}</span>` : ""}${link}` : ""}</div>${rows.join("")}</div>`;
+  return `<div class="app-plat"><div class="app-plat-h"><span class="dl-ico">${DL_ICON[os]}</span><${head} class="os-name">${OS_NAME[os]}</${head}>${files.length && t.version ? `<span>${esc(d.dl_version)} ${esc(t.version)}</span>${t.released ? `<span>${esc(d.dl_released)}: ${esc(t.released)}</span>` : ""}${link}` : ""}</div>${storeRow(data === PRO ? "nehraxterm-pro" : data === DL ? "nehraxterm" : "", os, lang)}${rows.join("")}</div>`;
 }
 const PRO = dlData("downloads-pro.json");
 const buyBtn = (lang, cls = "btn green") => `<a class="${cls}" href="${base(lang)}/pro/#buy">${esc(APPS[lang].pro.buy)}</a>`;
@@ -148,14 +148,14 @@ ${demoVideo("nehraxterm-pro", lang, esc)}
 <p class="xt-plus">${esc(x.desc)}</p>
 ${proFeats(lang)}
 <div class="xt-foot"><p class="xt-price" style="margin:0"><b>${x.price}</b> ${esc(x.alt)}<small>${esc(x.per)}</small></p>${ver(PRO.tool, x.os)}
-<div class="xt-btns"><a class="btn green" ${open("nehraxterm-pro")}>${esc(x.get)}</a><a class="btn" href="${b}/pro/">${esc(x.see)}</a></div></div></article>
+<div class="xt-btns"><a class="btn green" ${open("nehraxterm-pro")}>${esc(x.get)}</a><a class="btn" href="${b}/pro/">${esc(x.see)}</a></div>${storeButtons("nehraxterm-pro")}</div></article>
 <article class="xt-card">${head("nehraxterm", a.xterm.name, x.free)}
 ${demoVideo("nehraxterm", lang, esc)}
 <p>${esc(d.dl_about_p)}</p>
 ${proFeats(lang, "freeFeats").replace("<ul ", '<ul style="margin-top:16px" ')}
 <ul class="dl-chips">${a.xterm.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
 <div class="xt-foot">${ver(DL.tool, "Windows, Linux, macOS, Android")}
-<div class="xt-btns"><a class="btn green" ${open("nehraxterm")}>${esc(x.get)}</a><a class="btn" href="${b}/install/#nehraxterm">${esc(a.install)}</a></div></div></article>
+<div class="xt-btns"><a class="btn green" ${open("nehraxterm")}>${esc(x.get)}</a><a class="btn" href="${b}/install/#nehraxterm">${esc(a.install)}</a></div>${storeButtons("nehraxterm")}</div></article>
 </div>`;
 }
 // popup: smaller headings, no screenshots
@@ -427,6 +427,7 @@ function xterm(lang) {
   const body = `${trail(lang, [[u.home, b + "/"], ["NehraXterm"]])}
 <div class="tool-head"><img src="/apps/nehraxterm.webp" alt="NehraXterm logo" width="96" height="96"><div><h1>${esc(u.xtermH)}</h1><p class="lead">${esc(d.dl_lead)}</p></div></div>
 ${demoVideo("nehraxterm", lang, esc)}
+${storeButtons("nehraxterm")}
 ${translate(inner, d).replaceAll('href="/nehraxterm-privacy.html"', `href="${b}/nehraxterm-privacy.html"`)}`;
   const js = between("/* ---- Downloads section", "applyLanguage(curLang);");
   const script = `<script type="application/json" id="downloads-json-data">${JSON.stringify(DL).replace(/</g, "\\u003c")}</script>
@@ -497,6 +498,7 @@ ${buyForm(lang)}
 <aside class="cp-box"><p class="xt-price" style="margin:0"><b>${x.price}</b> ${esc(x.alt)}<small>${esc(x.per)}</small></p>
 <p style="margin:0">${esc(x.trial)}<br>${esc(x.os)}<br>${esc(I18N[lang].dl_version)} ${esc(PRO.tool.version)}</p>
 <a class="btn green" href="${b}/downloads/#nehraxterm-pro">${esc(I18N[lang].dl_btn)}</a>
+${storeButtons("nehraxterm-pro")}
 ${buyBtn(lang, "btn")}
 <a href="${b}/install/">${esc(APPS[lang].install)}</a><a href="${b}/#refund">${esc(x.refund)}</a><a href="${b}${PRIVACY_PATH}.html">${esc(APPS[lang].privacy)}</a></aside>
 </div>`;

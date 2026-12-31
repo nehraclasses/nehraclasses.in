@@ -122,3 +122,8 @@ dialog.demo-dlg{width:min(1100px,calc(100% - 24px),calc((100vh - 110px)*16/9));m
 .buy-hint{color:var(--muted);font-size:.9rem;margin:6px 0 0}.buy-hint a{color:var(--green-d);font-weight:600}
 .buy-msg{margin:10px 0 0;font-weight:600}.buy-msg:empty{display:none}.buy-msg.bad{color:#B91C1C}html.dark .buy-msg.bad{color:#FCA5A5}.buy-msg.good{color:var(--green-d)}
 .buy-box.done>:not(.buy-msg){display:none}
+/* Microsoft Store and Snap Store (storeButtons and storeRow in tools/install.mjs) */
+.st-btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.st-btns .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.demo-v+.st-btns{margin:0 0 22px}.cp-box .st-btns{margin:0}.cp-box .st-btns .btn{flex:1 1 100%}
+img.st-emo{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin:0;border:0;border-radius:0}

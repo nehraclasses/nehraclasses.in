@@ -40,3 +40,7 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 - The name is written NehraXterm everywhere.
 - Install page: a demo video each for NehraXterm Pro and NehraXterm. The player loads after a click on the thumbnail.
 - The same videos as small thumbnails wherever the website describes the two apps: home page, download pop-up, Downloads, `/nehraxterm/` and `/pro/`. A click plays them in a pop-up.
+
+## Microsoft Store and Snap Store (2026-12-31)
+
+- Links to both stores for NehraXterm and NehraXterm Pro on the home page, Downloads, Install, `/nehraxterm/` and `/pro/`, with the emoji of the system.
