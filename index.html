@@ -766,6 +766,7 @@ footer .copy{margin-top:16px;padding-top:16px;border-top:1px solid #2A3290;displ
       <h3 id="roadTitle">Path 1: System Architect &amp; Linux Administrator</h3>
       <p id="roadDesc" style="color:var(--muted);margin:6px 0 0;font-size:.95rem">Build deep enterprise server, networking, and security mastery from the ground up.</p>
       <div class="road-steps" id="roadSteps"></div>
+      <p style="margin:20px 0 0"><a class="btn green sm" id="roadFull" href="/roadmap/" data-i18n="road_full">See the full roadmap</a></p>
     </div>
     <div class="road-box wiz-box">
       <h3 data-i18n="wiz_h">Course Recommendation Wizard</h3>
@@ -1501,7 +1502,7 @@ var I18N={
     wiz_q1:'1. Your Current Experience:',wiz_b1:'Beginner / Student',wiz_b2:'Know Basic Linux',wiz_b3:'IT / Cloud Engineer',
     wiz_q2:'2. Target Career Goal:',wiz_g1:'Linux & Server Admin',wiz_g2:'DevOps & Containers',wiz_g3:'Cloud Architect (AWS)',
     cheat_h:'Quick Command Cheat-Sheet (Linux, Git, Docker, Ansible & K8s)',cheat_p:'Search any command or topic and click Copy to use it in your lab.',
-    sec_roadmap:'Choose your career roadmap',roadmap_lead:'Not sure where to start? Select your target IT role below to see the recommended sequence of Nehra Classes® courses.',
+    road_full:'See the full roadmap',sec_roadmap:'Choose your career roadmap',roadmap_lead:'Not sure where to start? Select your target IT role below to see the recommended sequence of Nehra Classes® courses.',
     r_sysadmin:'System Architect & Linux Admin',r_devops:'DevOps Engineer',r_sre:'Site Reliability Engineer (SRE)',
     sec_about:'About Nehra Classes®',about_bar:'Igniting The Minds • Est. 2018 • “शिक्षा व्यापार नहीं सेवा है” (Education is Service, Not Business)',
     about_p1:'Established in January 2018 by Vikas Nehra (M.Tech, B.Tech) and headquartered in Modinagar, Uttar Pradesh, Nehra Classes® is a premier open-source IT training institute and digital learning platform. Built on the guiding philosophy of “शिक्षा व्यापार नहीं सेवा है”, Nehra Classes® was founded to bridge the gap between theoretical college education and real-world industry demands.',
@@ -1600,7 +1601,7 @@ var I18N={
     wiz_q1:'1. आपका वर्तमान अनुभव:',wiz_b1:'शुरुआती / छात्र',wiz_b2:'बेसिक Linux आता है',wiz_b3:'IT / क्लाउड इंजीनियर',
     wiz_q2:'2. आपका करियर लक्ष्य:',wiz_g1:'Linux और सर्वर एडमिन',wiz_g2:'DevOps और कंटेनर्स',wiz_g3:'क्लाउड आर्किटेक्ट (AWS)',
     cheat_h:'क्विक कमांड चीट-शीट (Linux, Git, Docker, Ansible व K8s)',cheat_p:'किसी भी कमांड या टॉपिक को सर्च करें और लैब में उपयोग करने के लिए Copy पर क्लिक करें।',
-    sec_roadmap:'अपना करियर रोडमैप चुनें',roadmap_lead:'समझ नहीं आ रहा कहाँ से शुरू करें? अपनी पसंदीदा IT जॉब प्रोफ़ाइल चुनें और Nehra Classes® के कोर्सेज का सही क्रम देखें।',
+    road_full:'पूरा रोडमैप देखें',sec_roadmap:'अपना करियर रोडमैप चुनें',roadmap_lead:'समझ नहीं आ रहा कहाँ से शुरू करें? अपनी पसंदीदा IT जॉब प्रोफ़ाइल चुनें और Nehra Classes® के कोर्सेज का सही क्रम देखें।',
     r_sysadmin:'सिस्टम आर्किटेक्ट और Linux एडमिन',r_devops:'DevOps इंजीनियर',r_sre:'साइट रिलायबिलिटी इंजीनियर (SRE)',
     sec_about:'Nehra Classes® के बारे में',about_bar:'Igniting The Minds • स्थापना 2018 • “शिक्षा व्यापार नहीं सेवा है”',
     about_p1:'जनवरी 2018 में विकास नेहरा (M.Tech, B.Tech) द्वारा स्थापित और मोदीनगर, उत्तर प्रदेश में स्थित Nehra Classes® एक अग्रणी ओपन-सोर्स IT ट्रेनिंग संस्थान और डिजिटल लर्निंग प्लेटफॉर्म है। “शिक्षा व्यापार नहीं सेवा है” के सिद्धांत पर आधारित यह संस्थान कॉलेज की थ्योरी और असली इंडस्ट्री की ज़रूरतों के बीच की दूरी को पाटता है।',
@@ -2301,8 +2302,8 @@ var ROADS={
     steps:[
       {n:'STEP 1',t:'Computer Networking',t_hi:'कंप्यूटर नेटवर्किंग',p:'Master IPv4/IPv6 subnetting, routing, switching, DNS, DHCP, and packet diagnostics.',p_hi:'IPv4/IPv6 सबनेटिंग, रूटिंग, स्विचिंग, DNS, DHCP और पैकेट डायग्नोस्टिक्स सीखें।'},
       {n:'STEP 2',t:'Enterprise Linux System Administration',t_hi:'एंटरप्राइज़ Linux सिस्टम एडमिनिस्ट्रेशन',p:'Command line, LVM storage, users, firewalld, SELinux, and systemd service management.',p_hi:'कमांड लाइन, LVM स्टोरेज, यूज़र्स, firewalld, SELinux और systemd प्रबंधन।'},
-      {n:'STEP 3',t:'Linux Servers & Ansible Automation',t_hi:'Linux सर्वर्स और Ansible ऑटोमेशन',p:'Configure production network services and automate server fleets with Ansible playbooks.',p_hi:'प्रोडक्शन नेटवर्क सेवाएं सेटअप करें और Ansible प्लेबुक्स से सर्वर्स ऑटोमेट करें।'},
-      {n:'STEP 4',t:'AWS Cloud & Mock Interviews',t_hi:'AWS क्लाउड और मॉक इंटरव्यू',p:'Architect hybrid/cloud workloads on AWS and validate skills in 1-on-1 mock interviews.',p_hi:'AWS पर क्लाउड आर्किटेक्चर डिज़ाइन करें और 1-on-1 मॉक इंटरव्यू से तैयारी परखें।'}
+      {n:'STEP 3',t:'Linux Servers',t_hi:'Linux सर्वर्स',p:'Set up web, DNS, DHCP, file sharing and mail servers.',p_hi:'वेब, DNS, DHCP, फ़ाइल शेयरिंग और मेल सर्वर सेटअप करें।'},
+      {n:'STEP 4',t:'Git & Ansible Automation',t_hi:'Git और Ansible ऑटोमेशन',p:'Keep your scripts on GitHub and automate many servers with Ansible playbooks.',p_hi:'अपनी स्क्रिप्ट GitHub पर रखें और Ansible प्लेबुक्स से कई सर्वर ऑटोमेट करें।'}
     ]
   },
   devops:{
@@ -2312,9 +2313,9 @@ var ROADS={
     desc_hi:'कोड डिलीवरी, कॉन्फ़िगरेशन प्रबंधन और कंटेनराइज़्ड डिप्लॉयमेंट को ऑटोमेट करें।',
     steps:[
       {n:'STEP 1',t:'Linux (Enterprise Linux) & Git/GitHub',t_hi:'एंटरप्राइज़ Linux और Git/GitHub',p:'Solidify Linux CLI fundamentals alongside Git branching, rebasing, and PR workflows.',p_hi:'Git ब्रांचिंग, रीबेसिंग और PR वर्कफ़्लो के साथ Linux CLI की नींव मजबूत करें।'},
-      {n:'STEP 2',t:'Ansible Infrastructure Automation',t_hi:'Ansible इन्फ्रास्ट्रक्चर ऑटोमेशन',p:'Write reusable YAML playbooks, roles, and Vault secrets for zero-touch provisioning.',p_hi:'ज़ीरो-टच प्रोविज़निंग के लिए YAML प्लेबुक्स, रोल्स और Vault सीक्रेट्स लिखें।'},
-      {n:'STEP 3',t:'Docker & Podman Containers',t_hi:'Docker और Podman कंटेनर्स',p:'Build multi-stage container images, rootless pods, and multi-service Compose stacks.',p_hi:'मल्टी-स्टेज कंटेनर इमेज, रूटलेस पॉड्स और Compose स्टैक्स तैयार करें।'},
-      {n:'STEP 4',t:'Kubernetes & Upcoming CI/CD',t_hi:'Kubernetes और आगामी CI/CD टूल्स',p:'Orchestrate containers on Kubernetes and prepare for upcoming Jenkins & Terraform modules.',p_hi:'Kubernetes पर कंटेनर्स ऑर्केस्ट्रेट करें और आगामी Jenkins व Terraform मॉड्यूल के लिए तैयार हों।'}
+      {n:'STEP 2',t:'Docker, Podman & Kubernetes',t_hi:'Docker, Podman और Kubernetes',p:'Build container images and Compose stacks, then run them on Kubernetes.',p_hi:'कंटेनर इमेज और Compose स्टैक्स तैयार करें, फिर उन्हें Kubernetes पर चलाएं।'},
+      {n:'STEP 3',t:'Ansible Infrastructure Automation',t_hi:'Ansible इन्फ्रास्ट्रक्चर ऑटोमेशन',p:'Write reusable YAML playbooks, roles, and Vault secrets for zero-touch provisioning.',p_hi:'ज़ीरो-टच प्रोविज़निंग के लिए YAML प्लेबुक्स, रोल्स और Vault सीक्रेट्स लिखें।'},
+      {n:'STEP 4',t:'AWS Cloud & Upcoming CI/CD',t_hi:'AWS क्लाउड और आगामी CI/CD टूल्स',p:'Run your applications on AWS and prepare for upcoming Jenkins & Terraform modules.',p_hi:'AWS पर अपने एप्लिकेशन चलाएं और आगामी Jenkins व Terraform मॉड्यूल के लिए तैयार हों।'}
     ]
   },
   sre:{
@@ -2323,10 +2324,10 @@ var ROADS={
     desc:'Design resilient, scalable, automated cloud-native systems with high availability.',
     desc_hi:'उच्च उपलब्धता (High Availability) वाले सुरक्षित और स्केलेबल क्लाउड-नेटिव सिस्टम डिज़ाइन करें।',
     steps:[
-      {n:'STEP 1',t:'Networking & Linux Internals',t_hi:'नेटवर्किंग और Linux इंटरनल्स',p:'Deep-dive into TCP/IP troubleshooting, kernel tuning, systemd, and server reliability.',p_hi:'TCP/IP ट्रबलशूटिंग, कर्नेल ट्यूनिंग, systemd और सर्वर रिलायबिलिटी की गहराई से समझ।'},
-      {n:'STEP 2',t:'AWS Solution Architect',t_hi:'AWS सॉल्यूशन आर्किटेक्ट',p:'Design multi-AZ high-availability architectures with VPC, ELB, Auto Scaling, and IAM.',p_hi:'VPC, ELB, ऑटो स्केलिंग और IAM के साथ मल्टी-AZ हाई-अवेलेबिलिटी आर्किटेक्चर बनाएं।'},
-      {n:'STEP 3',t:'Kubernetes & Containers',t_hi:'Kubernetes और कंटेनर्स',p:'Manage production Kubernetes clusters, rolling deployments, ingress, and self-healing pods.',p_hi:'प्रोडक्शन Kubernetes क्लस्टर, रोलिंग डिप्लॉयमेंट, इंग्रेस और सेल्फ-हीलिंग पॉड्स प्रबंधित करें।'},
-      {n:'STEP 4',t:'GitOps & Infrastructure Automation',t_hi:'GitOps और इन्फ्रास्ट्रक्चर ऑटोमेशन',p:'Combine Git & GitHub with Ansible automation and upcoming Terraform & observability tools.',p_hi:'Git और GitHub को Ansible ऑटोमेशन और आगामी Terraform टूल्स के साथ जोड़ें।'}
+      {n:'STEP 1',t:'Linux & Git/GitHub',t_hi:'Linux और Git/GitHub',p:'Learn systemd, server reliability and troubleshooting, and keep every change in Git.',p_hi:'systemd, सर्वर रिलायबिलिटी और ट्रबलशूटिंग सीखें और हर बदलाव Git में रखें।'},
+      {n:'STEP 2',t:'Containers & Kubernetes',t_hi:'कंटेनर्स और Kubernetes',p:'Manage production Kubernetes clusters, rolling deployments, ingress, and self-healing pods.',p_hi:'प्रोडक्शन Kubernetes क्लस्टर, रोलिंग डिप्लॉयमेंट, इंग्रेस और सेल्फ-हीलिंग पॉड्स प्रबंधित करें।'},
+      {n:'STEP 3',t:'Ansible & AWS Cloud',t_hi:'Ansible और AWS क्लाउड',p:'Automate servers and design high-availability setups with VPC, ELB, Auto Scaling, and IAM.',p_hi:'सर्वर ऑटोमेट करें और VPC, ELB, ऑटो स्केलिंग और IAM से हाई-अवेलेबिलिटी सिस्टम बनाएं।'},
+      {n:'STEP 4',t:'Upcoming: Monitoring & Troubleshooting',t_hi:'आगामी: मॉनिटरिंग और ट्रबलशूटिंग',p:'Prometheus & Grafana monitoring and production troubleshooting. Coming soon.',p_hi:'Prometheus और Grafana से मॉनिटरिंग और प्रोडक्शन ट्रबलशूटिंग। जल्द आ रहा है।'}
     ]
   }
 };
@@ -2335,6 +2336,7 @@ function renderRoad(key){
   var isHi=curLang==='hi';
   $('roadTitle').textContent=isHi?r.title_hi:r.title;
   $('roadDesc').textContent=isHi?r.desc_hi:r.desc;
+  if($('roadFull'))$('roadFull').href=(isHi?'/hi':'')+'/roadmap/#'+(key==='sysadmin'?'linux-admin':key);
   $('roadSteps').innerHTML=r.steps.map(function(s){
     return '<div class="r-step"><span class="r-num">'+(curLang==='hi'?s.n.replace('STEP','चरण'):s.n)+'</span><h4>'+esc(isHi?s.t_hi:s.t)+'</h4><p>'+esc(isHi?s.p_hi:s.p)+'</p></div>';
   }).join('');

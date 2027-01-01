@@ -8,6 +8,7 @@ import { TOOLS, UI, APPS } from "./pages.mjs";
 import { installPage, storeButtons, storeRow } from "./install.mjs";
 import { demoVideo } from "./video.mjs";
 import { T as MEET, meetupBody, meetupLine, meetupScript } from "./meetup.mjs";
+import { roadmapBody, roadmapScript, T as ROAD } from "./roadmap.mjs";
 import { lastmod } from "./lastmod.mjs";
 
 process.chdir(path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), ".."));
@@ -227,7 +228,7 @@ function home(lang) {
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|tools|meetup|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
+    h = h.replace(/href="\/(courses|tools|roadmap|meetup|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -250,7 +251,7 @@ function home(lang) {
 const fonts = src.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
 function layout({ p, lang, title, desc, graph, body, script = "" }) {
   const u = UI[lang], b = base(lang), d = I18N[lang], other = lang === "hi" ? "" : "/hi";
-  const nav = [["/courses/", d.nav_courses], ["/#free-videos", d.nav_free], ["/#roadmap", d.nav_roadmap], ["/tools/", d.nav_tools], ["/nehraxterm/", d.nav_downloads], ["/#contact", d.nav_contact]];
+  const nav = [["/courses/", d.nav_courses], ["/#free-videos", d.nav_free], ["/roadmap/", d.nav_roadmap], ["/tools/", d.nav_tools], ["/nehraxterm/", d.nav_downloads], ["/#contact", d.nav_contact]];
   // the same groups as in the menu of index.html
   const more = [
     [d.nav_g_comm, [["/meetup/", d.nav_meetup], ["/#community", d.nav_podcast], ["/#testimonials", d.nav_reviews]]],
@@ -513,6 +514,13 @@ function meetupPage(lang) {
   page(p, lang, layout({ p, lang, title: t.title, desc: t.lead, graph: [crumbs([[home, b + "/"], [name, b + p]])], body: `${trail(lang, [[home, b + "/"], [name]])}\n${meetupBody(lang, esc)}`, script: meetupScript(lang) }));
 }
 
+// ---------- career roadmap (tools/roadmap.mjs) ----------
+function roadmapPage(lang) {
+  const t = ROAD[lang], b = base(lang), p = "/roadmap/", home = UI[lang].home, name = I18N[lang].nav_roadmap;
+  const body = `${trail(lang, [[home, b + "/"], [name]])}\n${roadmapBody(lang, { esc, base: b, FREE, courses: COURSES, d: I18N[lang] })}`;
+  page(p, lang, layout({ p, lang, title: t.title, desc: t.lead, graph: [crumbs([[home, b + "/"], [name, b + p]])], body, script: roadmapScript(lang) }));
+}
+
 // ---------- run ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const lang of ["en", "hi"]) {
@@ -522,6 +530,7 @@ for (const lang of ["en", "hi"]) {
   COURSES.forEach((c) => course(c, lang));
   toolsPage(lang);
   TOOLS.forEach((t) => tool(t, lang));
+  roadmapPage(lang);
   meetupPage(lang);
   xterm(lang);
   pro(lang);
