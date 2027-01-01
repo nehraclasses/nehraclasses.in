@@ -758,12 +758,12 @@ footer .copy{margin-top:16px;padding-top:16px;border-top:1px solid #2A3290;displ
     <h2 data-i18n="sec_roadmap">Choose your career roadmap</h2>
     <p class="lead" data-i18n="roadmap_lead">Not sure where to start? Select your target IT role below to see the recommended sequence of Nehra Classes® courses.</p>
     <div class="pills" id="roadPills" role="group" aria-label="Select career path">
-      <button type="button" data-road="sysadmin" aria-pressed="true" data-i18n="r_sysadmin">System Architect &amp; Linux Admin</button>
+      <button type="button" data-road="sysadmin" aria-pressed="true" data-i18n="r_sysadmin">Linux Administrator</button>
       <button type="button" data-road="devops" aria-pressed="false" data-i18n="r_devops">DevOps Engineer</button>
       <button type="button" data-road="sre" aria-pressed="false" data-i18n="r_sre">Site Reliability Engineer (SRE)</button>
     </div>
     <div class="road-box">
-      <h3 id="roadTitle">Path 1: System Architect &amp; Linux Administrator</h3>
+      <h3 id="roadTitle">Path 1: Linux Administrator</h3>
       <p id="roadDesc" style="color:var(--muted);margin:6px 0 0;font-size:.95rem">Build deep enterprise server, networking, and security mastery from the ground up.</p>
       <div class="road-steps" id="roadSteps"></div>
       <p style="margin:20px 0 0"><a class="btn green sm" id="roadFull" href="/roadmap/" data-i18n="road_full">See the full roadmap</a></p>
@@ -1503,7 +1503,7 @@ var I18N={
     wiz_q2:'2. Target Career Goal:',wiz_g1:'Linux & Server Admin',wiz_g2:'DevOps & Containers',wiz_g3:'Cloud Architect (AWS)',
     cheat_h:'Quick Command Cheat-Sheet (Linux, Git, Docker, Ansible & K8s)',cheat_p:'Search any command or topic and click Copy to use it in your lab.',
     road_full:'See the full roadmap',sec_roadmap:'Choose your career roadmap',roadmap_lead:'Not sure where to start? Select your target IT role below to see the recommended sequence of Nehra Classes® courses.',
-    r_sysadmin:'System Architect & Linux Admin',r_devops:'DevOps Engineer',r_sre:'Site Reliability Engineer (SRE)',
+    r_sysadmin:'Linux Administrator',r_devops:'DevOps Engineer',r_sre:'Site Reliability Engineer (SRE)',
     sec_about:'About Nehra Classes®',about_bar:'Igniting The Minds • Est. 2018 • “शिक्षा व्यापार नहीं सेवा है” (Education is Service, Not Business)',
     about_p1:'Established in January 2018 by Vikas Nehra (M.Tech, B.Tech) and headquartered in Modinagar, Uttar Pradesh, Nehra Classes® is a premier open-source IT training institute and digital learning platform. Built on the guiding philosophy of “शिक्षा व्यापार नहीं सेवा है”, Nehra Classes® was founded to bridge the gap between theoretical college education and real-world industry demands.',
     about_p2:'Nehra Classes® teaches enterprise Linux and open-source technology in both Hindi and English on YouTube, and has helped thousands of students and working professionals.',
@@ -1602,7 +1602,7 @@ var I18N={
     wiz_q2:'2. आपका करियर लक्ष्य:',wiz_g1:'Linux और सर्वर एडमिन',wiz_g2:'DevOps और कंटेनर्स',wiz_g3:'क्लाउड आर्किटेक्ट (AWS)',
     cheat_h:'क्विक कमांड चीट-शीट (Linux, Git, Docker, Ansible व K8s)',cheat_p:'किसी भी कमांड या टॉपिक को सर्च करें और लैब में उपयोग करने के लिए Copy पर क्लिक करें।',
     road_full:'पूरा रोडमैप देखें',sec_roadmap:'अपना करियर रोडमैप चुनें',roadmap_lead:'समझ नहीं आ रहा कहाँ से शुरू करें? अपनी पसंदीदा IT जॉब प्रोफ़ाइल चुनें और Nehra Classes® के कोर्सेज का सही क्रम देखें।',
-    r_sysadmin:'सिस्टम आर्किटेक्ट और Linux एडमिन',r_devops:'DevOps इंजीनियर',r_sre:'साइट रिलायबिलिटी इंजीनियर (SRE)',
+    r_sysadmin:'Linux एडमिनिस्ट्रेटर',r_devops:'DevOps इंजीनियर',r_sre:'साइट रिलायबिलिटी इंजीनियर (SRE)',
     sec_about:'Nehra Classes® के बारे में',about_bar:'Igniting The Minds • स्थापना 2018 • “शिक्षा व्यापार नहीं सेवा है”',
     about_p1:'जनवरी 2018 में विकास नेहरा (M.Tech, B.Tech) द्वारा स्थापित और मोदीनगर, उत्तर प्रदेश में स्थित Nehra Classes® एक अग्रणी ओपन-सोर्स IT ट्रेनिंग संस्थान और डिजिटल लर्निंग प्लेटफॉर्म है। “शिक्षा व्यापार नहीं सेवा है” के सिद्धांत पर आधारित यह संस्थान कॉलेज की थ्योरी और असली इंडस्ट्री की ज़रूरतों के बीच की दूरी को पाटता है।',
     about_p2:'Nehra Classes® YouTube पर हिन्दी और अंग्रेज़ी दोनों में एंटरप्राइज़ Linux और ओपन-सोर्स तकनीक सिखाता है, और हज़ारों छात्रों व प्रोफेशनल्स की मदद कर चुका है।',
@@ -2295,8 +2295,8 @@ if($('cheatList'))$('cheatList').addEventListener('click',function(e){
 /* ---------- Career Roadmap Data (Bilingual EN + HI) ---------- */
 var ROADS={
   sysadmin:{
-    title:'Path 1: System Architect & Linux Administrator',
-    title_hi:'पथ 1: सिस्टम आर्किटेक्ट और Linux एडमिनिस्ट्रेटर',
+    title:'Path 1: Linux Administrator',
+    title_hi:'पथ 1: Linux एडमिनिस्ट्रेटर',
     desc:'Build deep enterprise server, networking, and security mastery from the ground up.',
     desc_hi:'बुनियादी स्तर से एंटरप्राइज़ सर्वर, नेटवर्किंग और सुरक्षा में गहरी महारत हासिल करें।',
     steps:[

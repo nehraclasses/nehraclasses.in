@@ -44,6 +44,8 @@ body .inner~footer{padding-bottom:26px}
 /* Career roadmap page */
 .rm-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
 .inner .rm-pick h2{margin:0;font-size:1.15rem}.rm-pick .pills{margin:14px 0 0}.rm-pick .pills button{text-align:left;min-height:42px}
+.rm-pick .rm-g{margin:14px 0 0;color:var(--muted);font-size:.93rem}.rm-pick .rm-g+.pills{margin-top:8px}
+.rm-exp{margin:14px 0 0;max-width:75ch;background:var(--tint);border-left:4px solid var(--green);border-radius:8px;padding:12px 16px}
 .inner .rm-path{padding:0}.inner .rm-path>h2{margin:20px 0 8px}.rm-sum{margin:0}
 .rm-route{overflow-x:auto;padding:34px 0 10px}
 .rm-route ol{list-style:none;display:flex;margin:0;padding:8px 0;min-width:max-content;isolation:isolate}

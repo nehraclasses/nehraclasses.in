@@ -32,21 +32,28 @@ export const STEPS = {
     learn: [["IAM, EC2 and storage", "IAM, EC2 और स्टोरेज"], ["VPC networking", "VPC नेटवर्किंग"], ["Load balancing and auto scaling", "लोड बैलेंसिंग और ऑटो स्केलिंग"]],
     project: ["Run a website on two servers behind a load balancer, and delete everything afterwards to avoid charges.", "लोड बैलेंसर के पीछे दो सर्वर पर वेबसाइट चलाएं और बाद में सब डिलीट करें, ताकि बिल न आए।"] },
   cicd: { t: ["Jenkins and Terraform", "Jenkins और Terraform"], about: ["Automatic builds and releases, and infrastructure written as code.", "ऑटोमैटिक बिल्ड और रिलीज़, और कोड से इन्फ्रास्ट्रक्चर बनाना।"] },
+  terraform: { t: ["Terraform", "Terraform"], about: ["Cloud infrastructure written as code, so that you can create it again at any time.", "कोड से क्लाउड इन्फ्रास्ट्रक्चर बनाना, ताकि उसे कभी भी दोबारा तैयार किया जा सके।"] },
   monitoring: { t: ["Prometheus and Grafana", "Prometheus और Grafana"], about: ["Monitoring: metrics, dashboards and alerts for live systems.", "मॉनिटरिंग: चालू सिस्टम के मेट्रिक, डैशबोर्ड और अलर्ट।"] },
   incidents: { t: ["Production troubleshooting", "प्रोडक्शन ट्रबलशूटिंग"], about: ["Finding the cause of an outage, fixing it, and stopping it from happening again.", "सिस्टम बंद होने की वजह ढूंढना, ठीक करना और दोबारा होने से रोकना।"] },
 };
-// start: where each of the three levels begins (0 = first step)
+// start: where each of the three levels begins (0 = first step). after: jobs that usually need experience first.
 export const PATHS = [
   { id: "linux-admin", t: ["Linux Administrator", "Linux एडमिनिस्ट्रेटर"], steps: ["networking", "linux", "servers", "git", "ansible"], start: [0, 2, 3] },
+  { id: "cloud-engineer", t: ["Cloud Engineer (AWS)", "क्लाउड इंजीनियर (AWS)"], steps: ["networking", "linux", "aws", "git", "containers", "terraform"], start: [0, 2, 2] },
   { id: "devops", t: ["DevOps Engineer", "DevOps इंजीनियर"], steps: ["linux", "git", "containers", "kubernetes", "ansible", "aws", "cicd"], start: [0, 1, 2] },
-  { id: "sre", t: ["Site Reliability Engineer (SRE)", "साइट रिलायबिलिटी इंजीनियर (SRE)"], steps: ["linux", "git", "containers", "kubernetes", "ansible", "aws", "monitoring", "incidents"], start: [0, 1, 2] },
+  { id: "kubernetes-admin", after: true, t: ["Kubernetes Administrator", "Kubernetes एडमिनिस्ट्रेटर"], steps: ["linux", "git", "containers", "kubernetes", "monitoring"], start: [0, 1, 2] },
+  { id: "sre", after: true, t: ["Site Reliability Engineer (SRE)", "साइट रिलायबिलिटी इंजीनियर (SRE)"], steps: ["linux", "git", "containers", "kubernetes", "ansible", "aws", "monitoring", "incidents"], start: [0, 1, 2] },
+  { id: "cloud-architect", after: true, t: ["Cloud Architect", "क्लाउड आर्किटेक्ट"], steps: ["networking", "linux", "aws", "containers", "kubernetes", "terraform"], start: [0, 2, 2],
+    note: ["Architect jobs usually need some years of experience. Become a Cloud Engineer first, then grow into this role.", "आर्किटेक्ट की जॉब के लिए आमतौर पर कुछ साल का अनुभव चाहिए। पहले क्लाउड इंजीनियर बनें, फिर इस पद की ओर बढ़ें।"] },
+  { id: "system-architect", after: true, t: ["System Architect", "सिस्टम आर्किटेक्ट"], steps: ["networking", "linux", "servers", "ansible", "containers", "kubernetes"], start: [0, 2, 3],
+    note: ["Architect jobs usually need some years of experience. Become a Linux Administrator first, then grow into this role.", "आर्किटेक्ट की जॉब के लिए आमतौर पर कुछ साल का अनुभव चाहिए। पहले Linux एडमिनिस्ट्रेटर बनें, फिर इस पद की ओर बढ़ें।"] },
 ];
 
 export const T = {
   en: {
-    title: "Linux, DevOps and SRE Career Roadmap | Nehra Classes", h1: "Your IT career roadmap",
+    title: "Linux, Cloud and DevOps Career Roadmap | Nehra Classes", h1: "Your IT career roadmap",
     lead: "Choose a goal and your current level. The roadmap shows which course to start with, what comes next, and a practical project for every step.",
-    goal: "What do you want to become?", level: "Where are you now?",
+    goal: "What do you want to become?", first: "To start with", after: "After some experience", level: "Where are you now?",
     levels: ["New to IT", "I can use Linux: files, users, services", "I have experience with servers at work"],
     step: "STEP", weeks: "weeks", here: "Start here", soon: "Coming soon", known: "You may know this already",
     learn: "What you will learn", project: "Practical project", free: "Watch free on YouTube", course: "See the full course",
@@ -55,9 +62,9 @@ export const T = {
     wa: "Hi Nehra Classes, my goal: {g}. My level: {l}. Please guide me on where to start.",
   },
   hi: {
-    title: "Linux, DevOps और SRE करियर रोडमैप हिन्दी में | Nehra Classes", h1: "आपका IT करियर रोडमैप",
+    title: "Linux, क्लाउड और DevOps करियर रोडमैप हिन्दी में | Nehra Classes", h1: "आपका IT करियर रोडमैप",
     lead: "अपना लक्ष्य और अभी का स्तर चुनें। रोडमैप बताएगा कि किस कोर्स से शुरू करना है, उसके बाद क्या सीखना है, और हर चरण का प्रैक्टिकल प्रोजेक्ट क्या है।",
-    goal: "आप क्या बनना चाहते हैं?", level: "आप अभी कहां हैं?",
+    goal: "आप क्या बनना चाहते हैं?", first: "शुरुआत के लिए", after: "कुछ अनुभव के बाद", level: "आप अभी कहां हैं?",
     levels: ["IT में बिल्कुल नए", "Linux आता है: फ़ाइल, यूज़र, सर्विस", "जॉब में सर्वर संभालने का अनुभव है"],
     step: "चरण", weeks: "हफ्ते", here: "यहां से शुरू करें", soon: "जल्द आ रहा है", known: "शायद यह आपको आता है",
     learn: "आप क्या सीखेंगे", project: "प्रैक्टिकल प्रोजेक्ट", free: "YouTube पर फ्री देखें", course: "पूरा कोर्स देखें",
@@ -80,12 +87,15 @@ export function roadmapBody(lang, { esc, base, FREE, courses, d }) {
 <div class="links">${s.pl ? `<a class="btn green sm" href="${YT}${s.pl}" target="_blank" rel="noopener">${esc(t.free)}</a>` : ""}<a class="btn sm" href="${base}/courses/${s.slug}/">${esc(t.course)}</a></div>${note.length ? `<p class="rm-note">${note.map(esc).join(" ")}</p>` : ""}` : `<p>${esc(s.about[k])}</p>`;
     return `<li class="road-box${s.weeks ? "" : " soon"}"><details open>${head}\n${body}</details></li>`;
   };
-  const pills = (id, list) => `<div class="pills" id="${id}" role="group" aria-labelledby="${id}H">${list.map((x, i) => `<button type="button" aria-pressed="${!i}">${esc(x)}</button>`).join("")}</div>`;
+  const button = (x, on) => `<button type="button" aria-pressed="${on}">${esc(x)}</button>`;
+  // The script counts the buttons in the order of PATHS.
+  if (PATHS.some((p, i) => i && PATHS[i - 1].after && !p.after)) throw new Error("roadmap: paths with after: true come last");
+  const goals = (after) => `<p class="rm-g" id="rmG${+after}">${esc(after ? t.after : t.first)}</p><div class="pills" role="group" aria-labelledby="rmGoalH rmG${+after}">${PATHS.filter((p) => !!p.after === after).map((p) => button(p.t[k], p === PATHS[0])).join("")}</div>`;
   return `<h1>${esc(t.h1)}</h1><p class="lead">${esc(t.lead)}</p>
-<div class="road-box rm-pick"><div><h2 id="rmGoalH">${esc(t.goal)}</h2>${pills("rmGoal", PATHS.map((p) => p.t[k]))}</div><div><h2 id="rmLevelH">${esc(t.level)}</h2>${pills("rmLevel", t.levels)}</div></div>
+<div class="road-box rm-pick"><div><h2 id="rmGoalH">${esc(t.goal)}</h2><div id="rmGoal">${goals(false)}${goals(true)}</div></div><div><h2 id="rmLevelH">${esc(t.level)}</h2><div class="pills" id="rmLevel" role="group" aria-labelledby="rmLevelH">${t.levels.map((x, i) => button(x, !i)).join("")}</div></div></div>
 ${PATHS.map((p, n) => `<section class="rm-path" data-path="${p.id}"${n ? " hidden" : ""}>
 <div class="rm-route" tabindex="0" role="group" aria-label="${esc(p.t[k])}"><ol>${p.steps.map((s, i) => `<li${STEPS[s].weeks ? "" : ' class="soon"'}><a href="#"><i>${i + 1}</i>${esc(STEPS[s].t[k])}</a></li>`).join("")}</ol></div>
-<h2>${esc(p.t[k])}</h2><p class="lead rm-sum" aria-live="polite"></p>
+<h2>${esc(p.t[k])}</h2><p class="lead rm-sum" aria-live="polite"></p>${p.note ? `<p class="rm-exp">${esc(p.note[k])}</p>` : ""}
 <ol class="rm-steps">
 ${p.steps.map(one).join("\n")}
 </ol></section>`).join("\n")}
@@ -100,7 +110,7 @@ export function roadmapScript(lang) {
   return `<script>
 (function(){
 var D=${JSON.stringify(data).replace(/</g, "\\u003c")},T=D.t,$=function(i){return document.getElementById(i)},goal=0,level=0;
-var paths=[].slice.call(document.querySelectorAll('.rm-path')),gb=[].slice.call($('rmGoal').children),lb=[].slice.call($('rmLevel').children);
+var paths=[].slice.call(document.querySelectorAll('.rm-path')),gb=[].slice.call($('rmGoal').querySelectorAll('button')),lb=[].slice.call($('rmLevel').children);
 function fromHash(){for(var i=0;i<D.p.length;i++)if('#'+D.p[i].id===location.hash){goal=i;return true}}
 function show(){
   var p=D.p[goal],st=p.start[level],el=paths[goal],left=p.s.slice(st).filter(function(s){return s.w}),weeks=left.reduce(function(a,s){return a+s.w},0);
