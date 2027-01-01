@@ -1,10 +1,10 @@
 {
   "tool": {
     "name": "NehraXterm Pro",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "NehraXterm Pro - the paid edition of NehraXterm for managing many servers, by Nehra Classes.",
-    "released": "2026-12-27",
-    "changelog_url": "https://github.com/nehraclasses/Nehra-Releases/releases/tag/pro-v1.0.0"
+    "released": "2027-01-01",
+    "changelog_url": "https://github.com/nehraclasses/Nehra-Releases/releases/tag/pro-v1.1.0"
   },
   "files": [
     {
@@ -12,72 +12,72 @@
       "type": "exe",
       "label": "Windows Setup (.exe)",
       "note": "Recommended for most users (Auto-updater enabled)",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/NehraXterm-Pro_1.0.0_x64-setup.exe",
-      "size": "14.4 MB",
-      "sha256": "6cd8a4f4f62b093d6cec781eae775055536b4b11f6b16aca358fd964a8a280bb"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/NehraXterm-Pro_1.1.0_x64-setup.exe",
+      "size": "16.2 MB",
+      "sha256": "780732fc4c826e11ed3bba3f99646fa4c835ae7ab37ab2e77e320f7e9208bc42"
     },
     {
       "platform": "windows",
       "type": "msi",
       "label": "Windows Installer (.msi)",
       "note": "For IT admins and managed deployment",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/NehraXterm-Pro_1.0.0_x64.msi",
-      "size": "18.9 MB",
-      "sha256": "6a1af33c19c5f983e764c448b879ec42057a6a807f9840557f011b5ef97be53c"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/NehraXterm-Pro_1.1.0_x64.msi",
+      "size": "20.7 MB",
+      "sha256": "c245c61786e7ba868968f2cd0849bd68c071ecb1c5aa52e353a8f633e6a212ed"
     },
     {
       "platform": "linux",
       "type": "deb",
       "label": "Linux Debian / Ubuntu (.deb)",
       "note": "For Debian, Ubuntu and other DEB-based distributions",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/nehraxterm-pro_1.0.0_amd64.deb",
-      "size": "21.3 MB",
-      "sha256": "b17bf9af2178db8baaa48f06ff999690a1a27df819aa7d44c06b8a0f7ed821e9"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/nehraxterm-pro_1.1.0_amd64.deb",
+      "size": "23.1 MB",
+      "sha256": "cf7a3bf9c470f75b783d8e7bccca6029b7ca5268be50f1a4a5b995d3acaef1df"
     },
     {
       "platform": "linux",
       "type": "rpm",
       "label": "Linux Fedora / Enterprise Linux (.rpm)",
       "note": "For Fedora, AlmaLinux and other RPM-based distributions",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/nehraxterm-pro-1.0.0-1.x86_64.rpm",
-      "size": "21.3 MB",
-      "sha256": "ec6f2544aeedc63b6f00efa74f6fef9f1cdbbd211e16195b289c864521d643e3"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/nehraxterm-pro-1.1.0-1.x86_64.rpm",
+      "size": "23.1 MB",
+      "sha256": "6c80ebee67dacce38be6df1feaa48f73bdbd92356a8d6e3a021f720cf4177767"
     },
     {
       "platform": "macos",
       "type": "dmg",
       "label": "macOS Disk Image (.dmg)",
       "note": "macOS installer (Apple Silicon)",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/NehraXterm-Pro_1.0.0_aarch64.dmg",
-      "size": "20.0 MB",
-      "sha256": "45f15c5f31c6fef0209980bdf169aea57aa08184d1d5cf001dcbdd6669095358"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/NehraXterm-Pro_1.1.0_aarch64.dmg",
+      "size": "21.8 MB",
+      "sha256": "cf90e9567d6921cee902c531f227d785df817d668b81bbe959b5185dcff5dd18"
     },
     {
       "platform": "macos",
       "type": "zip",
       "label": "macOS Application (.app.zip)",
       "note": "Compressed macOS app bundle (Apple Silicon)",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/NehraXterm-Pro_1.0.0_aarch64.app.zip",
-      "size": "19.6 MB",
-      "sha256": "36ed78079e2fa947211bca1ca15be51b192f4a5ed200d7be31eb1d32ab46f5a1"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/NehraXterm-Pro_1.1.0_aarch64.app.zip",
+      "size": "21.4 MB",
+      "sha256": "b2f302eae9dc25d1b0464be9cf28a13a5b44625df3c95621abda9f43f7219d40"
     },
     {
       "platform": "macos",
       "type": "dmg",
       "label": "macOS Disk Image for Intel (.dmg)",
       "note": "macOS installer (Intel Macs)",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/NehraXterm-Pro_1.0.0_x64.dmg",
-      "size": "20.3 MB",
-      "sha256": "215ceff21d16d8cd3daa4ee5bff908c1bd6e3bd7af5435c3a9ceaddbd9d0478f"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/NehraXterm-Pro_1.1.0_x64.dmg",
+      "size": "22.0 MB",
+      "sha256": "fd3965b2a37337219da7b7013ce5d8629187fcee7c711e21299b320c6eecd85c"
     },
     {
       "platform": "macos",
       "type": "zip",
       "label": "macOS Application for Intel (.app.zip)",
       "note": "Compressed macOS app bundle (Intel Macs)",
-      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.0.0/NehraXterm-Pro_1.0.0_x64.app.zip",
-      "size": "19.9 MB",
-      "sha256": "fa43fd031f504d022038eae0ed5326281de74e8980cb883dbda4e6cb8a5e4949"
+      "url": "https://github.com/nehraclasses/Nehra-Releases/releases/download/pro-v1.1.0/NehraXterm-Pro_1.1.0_x64.app.zip",
+      "size": "21.6 MB",
+      "sha256": "f9696feaa8c6d8ab0112388b16adc05c64a958b823fdda1aba5450197af0103b"
     }
   ]
 }
