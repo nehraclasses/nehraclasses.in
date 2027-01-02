@@ -45,3 +45,10 @@ A strict CSP needs migration of inline scripts/styles. The PHP endpoints need te
 
 - Links to both stores for NehraXterm and NehraXterm Pro on the home page, Downloads, Install, `/nehraxterm/` and `/pro/`, with the emoji of the system.
 - Links to the PhonePe Appstore for the Android apps NehraXterm and Nehra Cyber Safety Challenge.
+
+## Website privacy policy and footer (2027-01-02)
+
+- New page `/privacy` in English and Hindi for the website itself. Its text is in `partials/site-privacy.html` and `.hi.html`.
+- Footer: all privacy policies are under one "Privacy policies +" line. The addresses of the app policies are the same as before.
+- Footer: "Designed and Developed by: Vikas Nehra" on every page.
+- Git & GitHub course: 20 topics in 50+ classes (was 20 sessions).

@@ -103,6 +103,16 @@ const CYBER = {
     desc: "Nehra Classes के Nehra Cyber Safety Challenge ऐप की प्राइवेसी पॉलिसी: कोई डेटा कलेक्शन, लॉगिन, विज्ञापन या एनालिटिक्स नहीं।" },
 };
 const CYBER_PATH = "/cybersafety-privacy";
+// ---------- privacy policy of this website ----------
+const SITE_PRIV = {
+  en: { t: "Nehra Classes Website: Privacy Policy", date: "Effective date: 2 January 2027", file: "partials/site-privacy.html",
+    intro: "This policy covers the website www.nehraclasses.in, run by Nehra Classes. Our apps have their own policies. Contact:", end: ".",
+    desc: "Privacy policy of the website nehraclasses.in: what the meetup form, Nehra AI and the visitor counter save, and how to have your details deleted." },
+  hi: { t: "Nehra Classes वेबसाइट: प्राइवेसी पॉलिसी", date: "लागू होने की तारीख़: 2 जनवरी 2027", file: "partials/site-privacy.hi.html",
+    intro: "यह पॉलिसी Nehra Classes की वेबसाइट www.nehraclasses.in पर लागू है। हमारे ऐप्स की पॉलिसी अलग हैं। यह अंग्रेज़ी पॉलिसी का अनुवाद है; अंतर होने पर अंग्रेज़ी वाली मान्य होगी। संपर्क:", end: "",
+    desc: "nehraclasses.in की प्राइवेसी पॉलिसी: मीटअप फ़ॉर्म, Nehra AI और विज़िटर काउंटर क्या सेव करते हैं, और अपनी जानकारी कैसे हटवाएँ।" },
+};
+const SITE_PRIV_PATH = "/privacy";
 const privacyText = (lang, P = PRIV) => { const v = P[lang]; return `<p style="color:var(--muted)">${v.date}</p>
 <p style="color:var(--muted)">${v.intro} <a href="mailto:nehraclasses@gmail.com">nehraclasses@gmail.com</a>${v.end}</p>
 <div class="pol-list">
@@ -228,7 +238,7 @@ function home(lang) {
   h = h.replace(/(<script type="application\/json" id="downloads-json-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(DL).replace(/</g, "\\u003c") + b);
   h = h.replace('id="langBtn" title="Switch between English and Hindi">हिन्दी<', `id="langBtn" title="Switch between English and Hindi">${hi ? "EN" : "हिन्दी"}<`);
   if (hi) {
-    h = h.replace(/href="\/(courses|tools|roadmap|meetup|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"')
+    h = h.replace(/href="\/(courses|tools|roadmap|meetup|nehraxterm|downloads|install|pro)\//g, 'href="/hi/$1/').replaceAll('href="/nehraxterm-privacy.html"', 'href="/hi/nehraxterm-privacy.html"').replaceAll('href="/cybersafety-privacy.html"', 'href="/hi/cybersafety-privacy.html"').replaceAll('href="/privacy.html"', 'href="/hi/privacy.html"')
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(UI.hi.homeTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeDesc))
       .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(UI.hi.homeTitle))
@@ -312,8 +322,8 @@ ${body}
       <details open><summary>${esc(u.toolsApps)}</summary><ul><li><a href="${b}/tools/">${esc(u.allTools)}</a></li>${TOOLS.map((t) => `<li><a href="${b}/tools/${t.slug}/">${esc(t[lang].name)}</a></li>`).join("")}<li><a href="${b}/pro/">NehraXterm Pro</a></li><li><a href="${b}/nehraxterm/">NehraXterm</a></li><li><a href="${b}/downloads/">${esc(d.nav_apps)}</a></li></ul></details>
     </div>
     ${between("<!-- foot-js-start -->", "<!-- foot-js-end -->")}
-    <div class="foot-pol"><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a><a href="${b}/#refund">${esc(d.nav_refund)}</a><a href="${b}/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a><a href="${b}${CYBER_PATH}.html">${esc(d.nav_cyber_privacy)}</a></div>
-    <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span><span>शिक्षा व्यापार नहीं सेवा है</span></div>
+    <div class="foot-pol"><a href="https://api.whatsapp.com/send?phone=919410219232&amp;text=Hi%20Nehra%20Classes" target="_blank" rel="noopener">WhatsApp +91 94102 19232</a><a href="${b}/#refund">${esc(d.nav_refund)}</a><details><summary>${esc(d.nav_privacies)}</summary><div><a href="${b}${SITE_PRIV_PATH}.html">${esc(d.nav_site_privacy)}</a><a href="${b}/nehraxterm-privacy.html">${esc(d.nav_privacy)}</a><a href="${b}${CYBER_PATH}.html">${esc(d.nav_cyber_privacy)}</a></div></details></div>
+    <div class="copy"><span>&copy; 2027 Nehra Classes®. All rights reserved.</span>${between("<!-- credit-start -->", "<!-- credit-end -->")}<span>शिक्षा व्यापार नहीं सेवा है</span></div>
   </div>
 </footer>
 ${body.includes("data-demo=") ? '<script src="/demo-video.js" defer></script>\n' : ""}<script>
@@ -541,12 +551,14 @@ privacy("en");
 privacy("hi");
 privacy("en", CYBER, CYBER_PATH);
 privacy("hi", CYBER, CYBER_PATH);
+privacy("en", SITE_PRIV, SITE_PRIV_PATH);
+privacy("hi", SITE_PRIV, SITE_PRIV_PATH);
 write("404.html", layout({ p: "", lang: "en", title: "Page not found | Nehra Classes", desc: "Page not found.", body: '<h1>Page not found</h1><p class="lead">This page does not exist or has moved.</p><p class="links"><a class="btn green" href="/">Home</a> <a class="btn" href="/courses/">Courses</a> <a class="btn" href="/nehraxterm/">NehraXterm</a></p>' }));
 write("assets/site.css", css + read("partials/inner.css") + read("partials/downloads.css"));
 const pdfs = fs.readdirSync("syllabus").filter((f) => f.endsWith(".pdf"));
 // Sitemap: made new in every build, with every page, the privacy policies and the syllabus files.
 const listed = [...urls.map(({ p, lang }) => ({ p, lang, file: `${OUT}${base(lang)}${p}index.html` })),
-  ...[PRIVACY_PATH, CYBER_PATH].flatMap((p) => ["en", "hi"].map((lang) => ({ p, lang, file: `${OUT}${base(lang)}${p}.html` })))];
+  ...[PRIVACY_PATH, CYBER_PATH, SITE_PRIV_PATH].flatMap((p) => ["en", "hi"].map((lang) => ({ p, lang, file: `${OUT}${base(lang)}${p}.html` })))];
 const dates = await lastmod(Object.fromEntries([...listed.map((u) => [base(u.lang) + u.p, u.file]), ...pdfs.map((f) => [`/syllabus/${f}`, `syllabus/${f}`])]), SITE + "/lastmod.json", "lastmod.json");
 const changed = (k) => (dates[k].date ? `<lastmod>${dates[k].date}</lastmod>` : "");
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

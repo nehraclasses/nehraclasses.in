@@ -535,6 +535,12 @@ footer ul a:hover{color:#8CF07C;text-decoration:underline}
 .foot-soc svg{width:19px;height:19px}
 .foot-pol{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:26px;font-size:.88rem}
 .foot-pol a{text-underline-offset:3px}
+footer .foot-pol details{flex:1;border:0}
+footer .foot-pol summary{display:inline-block;vertical-align:top;margin:0;padding:0;font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+footer .foot-pol summary:hover{color:#8CF07C}
+footer .foot-pol details summary::after{content:"+";display:inline-block;width:auto;height:auto;margin:0 0 0 7px;border:0;transform:none;color:#8CF07C;font-weight:700}
+footer .foot-pol details[open] summary::after{content:"\2212";transform:none}
+.foot-pol details div{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:10px}
 footer .copy{margin-top:16px;padding-top:16px;border-top:1px solid #2A3290;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .vc-badge{display:inline-flex;align-items:center;gap:7px;background:#121A6E;border:1px solid #3B46B8;color:#E2E8F0;padding:4px 12px;border-radius:999px;font:500 .82rem var(--mono)}
 .vc-badge i{width:8px;height:8px;border-radius:50%;background:#6BEA58;display:inline-block;box-shadow:0 0 8px #6BEA58}
@@ -1156,15 +1162,19 @@ Years of experience / Fresher:" data-i18n="c2_b">Book Mock Interview</button>
       </ul></details>
     </div>
     <!-- On phones the lists start closed. Without JavaScript they stay open. -->
-    <!-- foot-js-start --><script>(function(q){var d=document.querySelectorAll('footer details');function f(){d.forEach(function(x){x.open=!q.matches;x.firstElementChild.tabIndex=q.matches?0:-1})}f();q.addEventListener('change',f);d.forEach(function(x){x.firstElementChild.addEventListener('click',function(e){if(!q.matches)e.preventDefault()})})})(matchMedia('(max-width:760px)'))</script><!-- foot-js-end -->
+    <!-- foot-js-start --><script>(function(q){var d=document.querySelectorAll('footer .cols details');function f(){d.forEach(function(x){x.open=!q.matches;x.firstElementChild.tabIndex=q.matches?0:-1})}f();q.addEventListener('change',f);d.forEach(function(x){x.firstElementChild.addEventListener('click',function(e){if(!q.matches)e.preventDefault()})})})(matchMedia('(max-width:760px)'))</script><!-- foot-js-end -->
     <div class="foot-pol">
       <a href="#refund" data-open-policy data-i18n="nav_refund">Refund policy</a>
-      <a href="/nehraxterm-privacy.html" data-open-privacy data-i18n="nav_privacy">NehraXterm and Pro privacy policy</a>
-      <a href="/cybersafety-privacy.html" data-open-cyber-privacy data-i18n="nav_cyber_privacy">Cyber Safety Challenge privacy policy</a>
+      <details><summary data-i18n="nav_privacies">Privacy policies</summary><div>
+          <a href="/privacy.html" data-i18n="nav_site_privacy">Website privacy policy</a>
+          <a href="/nehraxterm-privacy.html" data-open-privacy data-i18n="nav_privacy">NehraXterm and Pro privacy policy</a>
+          <a href="/cybersafety-privacy.html" data-open-cyber-privacy data-i18n="nav_cyber_privacy">Cyber Safety Challenge privacy policy</a>
+      </div></details>
     </div>
     <div class="copy">
       <span>&copy; <span id="yr">2027</span> Nehra Classes®. All rights reserved.</span>
       <span class="vc-badge" title="Live website visitor counter" hidden><i></i><span data-i18n="visitors_lbl">Visitors</span>: <b id="vc-foot">0</b></span>
+      <!-- credit-start --><span class="credit">Designed and Developed by: <a href="https://www.linkedin.com/in/ervikasnehra/" target="_blank" rel="noopener">Vikas Nehra</a></span><!-- credit-end -->
       <span>शिक्षा व्यापार नहीं सेवा है</span>
     </div>
   </div>
@@ -1560,7 +1570,7 @@ var I18N={
     pol7_h:'8. Policy Changes',pol7_p:'Our refund policy is subject to change without prior notice. Any updates or modifications will be communicated through our official website or via email to enrolled students and customers.',
     pol8_h:'9. Contact Information',pol8_p:'For refund inquiries or assistance, please contact our support team at nehraclasses@gmail.com or on WhatsApp at +91-9410219232.',
     pol_note:'By enrolling in our courses, or by buying or using our software, apps or services, you agree to abide by the terms and conditions outlined in this refund policy. We reserve the right to refuse or limit refunds in cases of suspected abuse or fraudulent activity. Thank you for choosing Nehra Classes®.',
-    btn_req_ref:'Request a refund',nav_privacy:'NehraXterm and Pro privacy policy',prv_title:'NehraXterm and NehraXterm Pro: Privacy Policy',prv_page:'Open as a page',btn_close:'Close',
+    btn_req_ref:'Request a refund',nav_privacies:'Privacy policies',nav_site_privacy:'Website privacy policy',nav_privacy:'NehraXterm and Pro privacy policy',prv_title:'NehraXterm and NehraXterm Pro: Privacy Policy',prv_page:'Open as a page',btn_close:'Close',
     tt_all:'All Tools (7)',tt_linux:'Linux & Permissions',tt_devops:'DevOps & Validators',tt_git:'Git Visualizer',tt_yt:'YouTube & Notes Index',
     perm_h:'Linux chmod, chown & umask Calculator',perm_p:'Toggle Read, Write, Execute and Special bits to generate octal/symbolic permissions and simulate default file/directory creation with umask.',
     perm_role:'Role',perm_u:'Owner (u)',perm_g:'Group (g)',perm_o:'Others (o)',
@@ -1659,7 +1669,7 @@ var I18N={
     pol7_h:'8. नीति में परिवर्तन',pol7_p:'हमारी रिफंड पॉलिसी बिना पूर्व सूचना के परिवर्तन के अधीन है। कोई भी अपडेट आधिकारिक वेबसाइट या ईमेल द्वारा सूचित किया जाएगा।',
     pol8_h:'9. संपर्क जानकारी',pol8_p:'रिफंड संबंधी सहायता के लिए nehraclasses@gmail.com पर ईमेल करें या WhatsApp (+91-9410219232) पर संपर्क करें।',
     pol_note:'हमारे कोर्स में नामांकन करके, या हमारे सॉफ़्टवेयर, ऐप्स या सेवाएं खरीदकर या इस्तेमाल करके आप इस रिफंड पॉलिसी की शर्तों से सहमत होते हैं। दुरुपयोग या धोखाधड़ी की स्थिति में रिफंड अस्वीकार करने का अधिकार सुरक्षित है। Nehra Classes® चुनने के लिए धन्यवाद।',
-    btn_req_ref:'रिफंड का अनुरोध करें',nav_privacy:'NehraXterm और Pro प्राइवेसी पॉलिसी',prv_title:'NehraXterm और NehraXterm Pro: प्राइवेसी पॉलिसी',prv_page:'अलग पेज पर खोलें',btn_close:'बंद करें',
+    btn_req_ref:'रिफंड का अनुरोध करें',nav_privacies:'प्राइवेसी पॉलिसी',nav_site_privacy:'वेबसाइट की प्राइवेसी पॉलिसी',nav_privacy:'NehraXterm और Pro प्राइवेसी पॉलिसी',prv_title:'NehraXterm और NehraXterm Pro: प्राइवेसी पॉलिसी',prv_page:'अलग पेज पर खोलें',btn_close:'बंद करें',
     tt_all:'सभी टूल्स (7)',tt_linux:'Linux और परमिशन',tt_devops:'DevOps और वैलिडेटर',tt_git:'Git विज़ुअलाइज़र',tt_yt:'YouTube और नोट्स इंडेक्स',
     perm_h:'Linux chmod, chown और umask कैलकुलेटर',perm_p:'ऑक्टल/सिंबॉलिक परमिशन जनरेट करने और umask के साथ नई फ़ाइल/डायरेक्टरी की डिफ़ॉल्ट परमिशन देखने के लिए चेकबॉक्स चुनें।',
     perm_role:'भूमिका',perm_u:'मालिक (Owner)',perm_g:'समूह (Group)',perm_o:'अन्य (Others)',
@@ -2106,25 +2116,25 @@ var C=[
     t_hi:'Git और GitHub मास्टर कोर्स (80+ लैब्स व प्रोजेक्ट्स)',
     url:'https://www.youtube.com/playlist?list=PLZLDm-DQcr60',
     pdf:'/syllabus/Git-GitHub.pdf',
-    s:'9-module, 20-session Git & GitHub Master Course with 80+ hands-on labs, 20+ assignments, 8 mini projects, GitHub Actions CI/CD, Git internals, DevOps integrations & capstone project.',
-    s_hi:'9 मॉड्यूल और 20 सत्रों का Git और GitHub मास्टर कोर्स: 80+ लैब्स, 20+ असाइनमेंट्स, 8 मिनी प्रोजेक्ट्स, GitHub Actions CI/CD, Git इंटरनल्स, DevOps इंटीग्रेशन और कैपस्टोन प्रोजेक्ट।',
-    f:'20 Sessions + 80+ Labs',
-    f_hi:'20 सत्र + 80+ लैब्स',
+    s:'9-module Git & GitHub Master Course with 20 topics in 50+ classes, 80+ hands-on labs, 20+ assignments, 8 mini projects, GitHub Actions CI/CD, Git internals, DevOps integrations & capstone project.',
+    s_hi:'9 मॉड्यूल का Git और GitHub मास्टर कोर्स: 50+ क्लास में 20 टॉपिक, 80+ लैब्स, 20+ असाइनमेंट्स, 8 मिनी प्रोजेक्ट्स, GitHub Actions CI/CD, Git इंटरनल्स, DevOps इंटीग्रेशन और कैपस्टोन प्रोजेक्ट।',
+    f:'50+ Classes, 80+ Labs',
+    f_hi:'50+ क्लास, 80+ लैब्स',
     l:'All Levels',
     l_hi:'सभी स्तर',
     m:[
-      'Module 1 & 2 (Sessions 1–8): VCS Fundamentals, Repository Lifecycle, Undo/Recovery (restore, reset, revert), Branching, Merge Conflicts, Stash, Tags & Git Internals (Blob, Tree, Commit, SHA)',
-      'Module 3 & 4 (Sessions 9–13): Remote Workflows (Clone, Push, Pull, Fetch), Forks, Pull Requests, Code Reviews, GitHub Issues/Kanban Projects, Markdown & GitHub Pages',
-      'Module 5 & 6 (Sessions 14–16): GitHub Actions CI/CD Pipelines (Workflows, Runners, Matrix Builds, Secrets, Artifacts) & Security (SSH, PAT, Branch Protection, CODEOWNERS, Signed Commits)',
-      'Module 7 & 8 (Sessions 17–19): Interactive Rebase, Squash, Cherry-Pick, Bisect, Reflog, Git Flow & Integration with Docker, Kubernetes, Terraform, Ansible & Jenkins',
-      'Module 9 (Session 20): End-to-End Capstone Project + 100+ Git & 50+ GitHub Interview Questions & Troubleshooting Scenarios'
+      'Module 1 & 2 (Topics 1–8): VCS Fundamentals, Repository Lifecycle, Undo/Recovery (restore, reset, revert), Branching, Merge Conflicts, Stash, Tags & Git Internals (Blob, Tree, Commit, SHA)',
+      'Module 3 & 4 (Topics 9–13): Remote Workflows (Clone, Push, Pull, Fetch), Forks, Pull Requests, Code Reviews, GitHub Issues/Kanban Projects, Markdown & GitHub Pages',
+      'Module 5 & 6 (Topics 14–16): GitHub Actions CI/CD Pipelines (Workflows, Runners, Matrix Builds, Secrets, Artifacts) & Security (SSH, PAT, Branch Protection, CODEOWNERS, Signed Commits)',
+      'Module 7 & 8 (Topics 17–19): Interactive Rebase, Squash, Cherry-Pick, Bisect, Reflog, Git Flow & Integration with Docker, Kubernetes, Terraform, Ansible & Jenkins',
+      'Module 9 (Topic 20): End-to-End Capstone Project + 100+ Git & 50+ GitHub Interview Questions & Troubleshooting Scenarios'
     ],
     m_hi:[
-      'मॉड्यूल 1 और 2 (सत्र 1–8): VCS फंडामेंटल्स, रिपॉजिटरी लाइफसाइकिल, Undo/रिकवरी (restore, reset, revert), ब्रांचिंग, मर्ज कॉन्फ्लिक्ट्स, Stash, टैग्स और Git इंटरनल्स',
-      'मॉड्यूल 3 और 4 (सत्र 9–13): रिमोट वर्कफ़्लो (Clone, Push, Pull, Fetch), फोर्क्स, पुल रिक्वेस्ट, कोड रिव्यू, GitHub इश्यू/कैनबन प्रोजेक्ट्स, मार्कडाउन और GitHub Pages',
-      'मॉड्यूल 5 और 6 (सत्र 14–16): GitHub Actions CI/CD पाइपलाइन (Workflows, Runners, Matrix Builds, Secrets, Artifacts) और सुरक्षा (SSH, PAT, Branch Protection, CODEOWNERS, Signed Commits)',
-      'मॉड्यूल 7 और 8 (सत्र 17–19): इंटरैक्टिव रीबेस, स्क्वैश, चेरी-पिक, बाइसेक्ट, रिफलॉग, Git Flow और Docker, Kubernetes, Terraform, Ansible व Jenkins के साथ इंटीग्रेशन',
-      'मॉड्यूल 9 (सत्र 20): एंड-टू-एंड कैपस्टोन प्रोजेक्ट + 100+ Git और 50+ GitHub इंटरव्यू प्रश्न व ट्रबलशूटिंग परिदृश्य'
+      'मॉड्यूल 1 और 2 (टॉपिक 1–8): VCS फंडामेंटल्स, रिपॉजिटरी लाइफसाइकिल, Undo/रिकवरी (restore, reset, revert), ब्रांचिंग, मर्ज कॉन्फ्लिक्ट्स, Stash, टैग्स और Git इंटरनल्स',
+      'मॉड्यूल 3 और 4 (टॉपिक 9–13): रिमोट वर्कफ़्लो (Clone, Push, Pull, Fetch), फोर्क्स, पुल रिक्वेस्ट, कोड रिव्यू, GitHub इश्यू/कैनबन प्रोजेक्ट्स, मार्कडाउन और GitHub Pages',
+      'मॉड्यूल 5 और 6 (टॉपिक 14–16): GitHub Actions CI/CD पाइपलाइन (Workflows, Runners, Matrix Builds, Secrets, Artifacts) और सुरक्षा (SSH, PAT, Branch Protection, CODEOWNERS, Signed Commits)',
+      'मॉड्यूल 7 और 8 (टॉपिक 17–19): इंटरैक्टिव रीबेस, स्क्वैश, चेरी-पिक, बाइसेक्ट, रिफलॉग, Git Flow और Docker, Kubernetes, Terraform, Ansible व Jenkins के साथ इंटीग्रेशन',
+      'मॉड्यूल 9 (टॉपिक 20): एंड-टू-एंड कैपस्टोन प्रोजेक्ट + 100+ Git और 50+ GitHub इंटरव्यू प्रश्न व ट्रबलशूटिंग परिदृश्य'
     ]
   }
 ];
